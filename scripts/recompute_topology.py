@@ -126,8 +126,8 @@ def main():
                bigram_types=len(big), forbidden=len(ph) ** 2 - len(big),
                simple_edges=len(und), simple_beta1=simple_beta1)
     print(f"words={got['words']} phonemes={got['phonemes']} tokens={got['tokens']}")
-    print(f"bigram types={got['bigram_types']} forbidden={got['forbidden']} "
-          f"({100 * got['forbidden'] / len(ph) ** 2:.1f}%)")
+    pct = f"{100 * got['forbidden'] / len(ph) ** 2:.1f}%" if ph else "n/a"
+    print(f"bigram types={got['bigram_types']} forbidden={got['forbidden']} ({pct})")
     print(f"simple graph: |V|={len(ph)} |E|={len(und)} loops={len(loops)} "
           f"components={n_comp} cycle_rank={simple_beta1}")
     prev = None

@@ -107,7 +107,7 @@ Universal Constraint Extraction in Combinatorial Symbol Systems
 </div>
 <div class="paper-meta">
 Shin UOTA<br>
-June 2026
+June 2026 · revised 2026-12-24
 </div>
 
 <div class="abstract">
@@ -597,7 +597,8 @@ the compression step that distinguishes Forb from McNaughton–Papert local
 languages. The dimension <span class="math-inline">n</span> is a
 domain-specific choice; empirically <span class="math-inline">n = 7</span>
 suffices for chemistry (seven EEE generators) and <span class="math-inline">n = 6</span>
-for phonology (six articulatory features), but no proof of minimality currently exists
+for phonology (four articulatory features — C/V, voicing, place (2), manner (2) —
+encoded in 6 bits), but no proof of minimality currently exists
 (Open Problem 2, §7).
 </p>
 
@@ -1283,7 +1284,7 @@ empty-extent attribute sets bijectively onto the maximal forbidden boxes
 <p style="font-size:0.85em;color:#888;">
 <em>What is <strong>not</strong> claimed.</em> (a) The pseudo-intents of
 <span class="math-inline">L(K_C)</span> do not enumerate the minimal
-forbidden constraints (counterexample above). (d) The feature projection
+forbidden constraints (counterexample above). (b) The feature projection
 <span class="math-inline">(s₁,s₂) ↦ (F(s₁),F(s₂))</span> does <em>not</em> map
 the forbidden bigram set onto <span class="math-inline">𝔉₂</span> in general.
 Counterexample: <span class="math-inline">S = {a,b}</span> with both signs
@@ -1291,10 +1292,10 @@ having feature vector 0 and corpus <span class="math-inline">{aa}</span>: the
 forbidden sign pairs <span class="math-inline">ab, ba, bb</span> all project to
 <span class="math-inline">(0,0)</span>, while
 <span class="math-inline">𝔉₂ = {(0,1),(1,0),(1,1)}</span>. Equality holds when
-<span class="math-inline">F</span> is injective. (b) The Dowker complex
+<span class="math-inline">F</span> is injective. (c) The Dowker complex
 <span class="math-inline">K(R_C)</span> is a different object (Definition 4.3):
 its 1-simplices are pairs with a common successor, not observed bigrams, and
-no equivalence with the bigram set is asserted. (c) The diagram drawn in the
+no equivalence with the bigram set is asserted. (d) The diagram drawn in the
 earlier version of this theorem (with "missing edges of K(C)" and
 "pseudo-intents") was incorrect on both counts and has been withdrawn.
 </p>
@@ -1303,11 +1304,13 @@ earlier version of this theorem (with "missing edges of K(C)" and
 <div class="finding">
 <div class="label">FINDING 4 — WHAT SURVIVES <span class="status-tag status-DEDUCTIVE">DEDUCTIVE</span></div>
 <p>
-<strong>The three descriptions are three views of the same forbidden bigram
-set:</strong> the coalgebra gives the operational reading (undefined
-transitions), the directed graph gives the combinatorial reading (non-arcs),
-and the FCA context gives the feature-compressed reading (minimal empty-extent
-attribute sets). The feature-level compression is many-to-one on bigrams (the
+<strong>Two descriptions of the same forbidden bigram set — coalgebra and
+directed graph — and one feature-level description of
+<span class="math-inline">𝔉₂</span>:</strong> the coalgebra gives the
+operational reading (undefined transitions), the directed graph gives the
+combinatorial reading (non-arcs), and the FCA context gives the
+feature-compressed reading (maximal forbidden boxes, images of minimal
+consistent empty-extent attribute sets; Theorem 4.1). The feature-level compression is many-to-one on bigrams (the
 projection <span class="math-inline">(s₁,s₂) ↦ (F(s₁),F(s₂))</span> is not
 injective), while on the feature side minimal consistent empty-extent
 attribute sets correspond bijectively to maximal forbidden boxes (the
@@ -1653,10 +1656,9 @@ administrative notation.
 <p>
 To our knowledge this is an early automated, corpus-driven extraction of candidate constraints from an undeciphered script; the "first fully automated" claim of the June version is withdrawn. It demonstrates
 that the Forb functor's domain-neutrality is not merely formal but
-operationally realisable: the same pipeline that extracted Axiom A from BOC chemistry and candidate phonotactic patterns from English (each with measured exceptions on the full dictionary, §1.3) produced
-functional sign classes from Proto-Elamite — with no domain-specific
-modification beyond the choice of feature encoding (numeral co-occurrence
-in lieu of visual-structural features).
+operationally realisable: the same scheme that extracted Axiom A from BOC chemistry and candidate phonotactic patterns from English (each with measured exceptions on the full dictionary, §1.3) was applied to Proto-Elamite with a
+domain-specific feature encoding — the 22 sign clusters come from clustering
+numeral co-occurrence (presence) profiles, not from bigram absence (§6.3).
 </p>
 </div>
 
@@ -2084,8 +2086,10 @@ Cantor-like sparse structure with non-integer effective dimension.
 
 <p>
 The numerical value of <span class="math-inline">D_C(F)</span> is not merely
-non-integer; it—and the Cantor dimension of Forb sets computed for many
-combinatorial symbol systems—is <strong>transcendental</strong>.
+non-integer; when <span class="math-inline">|F|</span> is not a power of 2 it is
+<strong>transcendental</strong> (Theorem 6.2). This is an arithmetic fact about
+<span class="math-inline">|F|</span>; only a handful of domains are computed
+here (§6.8.6).
 </p>
 
 <div class="theorem">

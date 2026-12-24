@@ -41,8 +41,10 @@ reproduce each number.
   simple graph |V| = 39, |E| = 700 (18 self-bigrams separate), cycle rank 662;
   de Bruijn β₀ = (1, 1, 260, 5,358, 25,362) and β₁/|V| = (31.62, 12.94, 3.41,
   0.70, 0.11) for k = 2..6. The cmudict master snapshot was downloaded
-  2026-12-24; no commit hash of the cmudict repository is pinned (the script
-  checks its counts against this file and exits 1 on mismatch).
+  2026-12-24; no commit hash of the cmudict repository is pinned (the script compares its word/phoneme/token counts, bigram-type and
+  forbidden-bigram counts, simple-graph edge count and cycle rank, and the β₀
+  sequence with hard-coded expected values matching this file, exiting 1 on
+  mismatch; |E_k|, the de Bruijn β₁ and β₁/|V| are not checked).
 - BOC graph: 111 observed r-vectors, 362 edges of the induced Q₇ subgraph
   (Hamming distance 1), cycle rank 252 (Q₇ has 321; 69 lost).
 
@@ -57,5 +59,8 @@ reproduce each number.
 
 Single source of truth: `data/op_status.json`. `scripts/verify_op_consistency.py`
 reads it and checks all 28 HTML files (7 papers + 7 News, English and `ja/`):
-status table rows, bracket tags, English prose (`is/are/was/were/has been/=
-STATUS`), Japanese prose (`OPn は/が STATUS`), and OP12 numbering.
+status table rows (exactly one status word per status cell), bracket tags
+(retired words such as UNRESOLVED, CLOSED, SETTLED are rejected), English
+prose (`is/are/was/were/has been/remains/=/:/parenthesis STATUS`), Japanese
+prose (`OPn は/が STATUS`, Japanese status words mapped; `未解決` rejected),
+and OP12 numbering.

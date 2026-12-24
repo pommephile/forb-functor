@@ -99,12 +99,13 @@ invariant with a forbidden-bigram count; no such computation is used here);
 dichotomy (broken by the Atomic E1 row, β₁ = 31); (c) the use of "flag complex
 β₁" for graphs where triangles exist (β₁ there is graph cycle rank unless the
 flag complex has no triangles, as for bipartite hypercubes); (d) the label
-"LT_k" for forbidden k-gram constraints (they are SL_k; LT_k is a different,
-stricter class). The English de Bruijn table and the English bigram counts are produced by
+"LT_k" for forbidden k-gram constraints (they are SL_k; LT_k is a larger
+class, SL_k ⊊ LT_k). The English de Bruijn table and the English bigram counts are produced by
 <code>scripts/recompute_topology.py</code> from the cmudict master snapshot
-(downloaded 2026-12-24; no commit hash is recorded). The script checks its word,
-phoneme and token counts and the β₀ sequence against hard-coded expected values
-(exit 1 on mismatch), but it does not check |E_k|, β₁, or the β₁/|V| column. The BOC row is a recount from
+(downloaded 2026-12-24; no commit hash is recorded). The script checks its word, phoneme and token counts, its bigram-type and
+forbidden-bigram counts, the simple-graph edge count and simple-graph cycle
+rank, and the β₀ sequence against hard-coded expected values (exit 1 on
+mismatch). It does not check |E_k|, the de Bruijn β₁, or the β₁/|V| column. The BOC row is a recount from
 the published 17-vector list; the atomic E1, Standard Model and nuclear rows
 are carried over from June and are unverified (see
 <code>data/CANONICAL_DATA.md</code>).
@@ -251,8 +252,8 @@ internally elsewhere), not an isolated vertex.
 With the definition above and the threshold θ = 5 of the June version, the
 smallest k with β₀(G_{k+1})/β₀(G_k) &gt; θ is k = 3 (ratio 260.00 at 3 → 4).
 The ratio is not monotone (20.61 at 4 → 5, 4.73 at 5 → 6), and the absolute
-component counts at k = 5, 6 are dominated by short words' trailing n-grams
-that cannot be extended. Without a null model (for example shuffling phoneme
+component counts at k = 5, 6 may be dominated by short words' trailing n-grams
+that cannot be extended — a hypothesis, not backed by a count here (§5). Without a null model (for example shuffling phoneme
 sequences or subsampling to a fixed corpus size) we cannot attribute the jump
 to a linguistic constraint rather than finite-sample sparsity. The June claim
 that the ratio "maximises at k = 3 → 4 with 9.2×" and that the horizon is
@@ -277,7 +278,8 @@ the growth in §3.1 is partly a boundary effect.</li>
 strictly local languages SL_k; whether every SL_k constraint is represented by
 a forbidden k-gram set in the feature-compressed algebra is open
 (see OP5). The correspondence with the <em>locally testable</em> class LT_k is
-<em>not</em> claimed: LT_k is strictly stronger than SL_k.</li>
+<em>not</em> claimed: LT_k is strictly larger (more expressive) than SL_k: SL_k ⊆ LT_k and the
+inclusion is strict.</li>
 </ol>
 </div>
 

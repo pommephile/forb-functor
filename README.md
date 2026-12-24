@@ -14,7 +14,7 @@ Two empirical analyses: BOC/CLOC chemistry (123.68M compounds; UniForb: 111 obse
 
 ## Checks
 
-- `python3 scripts/verify_op_consistency.py` — every OP status mention in all 28 HTML files (English + `ja/`) is checked against `data/op_status.json` (table rows, bracket tags, English and Japanese prose).
+- `python3 scripts/verify_op_consistency.py` — every OP status mention in all 28 HTML files (English + `ja/`) is checked against `data/op_status.json` (table rows, bracket tags, English and Japanese prose; unknown or retired status words such as `Unresolved` are rejected).
 
 - `lean lean/Forb.lean` — machine-checked core for a fixed-n bigram model (functoriality and monotonicity of the bigram algebra map; Unigram objects are defined but not developed; Cor 3.1.1 is formalised as set inclusion; Axiom A counts) — Lean 4, no Mathlib.
 - `python3 data/fca_counterexample.py` — checks the FCA counterexample {1b,2b}.

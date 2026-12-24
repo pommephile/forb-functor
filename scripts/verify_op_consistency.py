@@ -34,6 +34,9 @@ SURVEYS = ('Forb_Survey.html', 'News/Forb_News_Survey.html',
 
 STATUSES = ('Withdrawn', 'Conjectural', 'Partial', 'Unimplemented', 'Resolved', 'Open')
 STATUS_RE = re.compile(r'\b(' + '|'.join(STATUSES) + r')\b')
+RETIRED_TAGS = ('UNRESOLVED', 'CLOSED', 'SOLVED', 'SETTLED', 'DONE', 'FIXED')
+JA_STATUS = {'解決済み': 'Resolved', '解決': 'Resolved', '撤回済み': 'Withdrawn', '撤回': 'Withdrawn',
+             '予想': 'Conjectural', '未実装': 'Unimplemented', '未解決': None}
 
 
 def strip_tags(s):
@@ -75,10 +78,12 @@ def main():
                 continue
             op = 'OP' + m.group(1)
             rows += 1
-            st = classify(cells[-1])
-            if st is None:
-                errors.append(f'{rel}: OP table row for {op} has unknown/empty status cell: {strip_tags(cells[-1]).strip()[:60]!r}')
+            cell_text = strip_tags(cells[-1])
+            found = STATUS_RE.findall(cell_text)
+            if len(found) != 1:
+                errors.append(f'{rel}: OP table row for {op} has {len(found)} status words in its status cell: {cell_text.strip()[:60]!r} (need exactly one)')
                 continue
+            st = found[0]
             checked += 1
             if op not in allowed:
                 errors.append(f'{rel}: unknown OP {op} in the status table')
@@ -92,7 +97,7 @@ def main():
             op, word = 'OP' + m.group(1), m.group(2).strip().title()
             st = classify(word)
             if st is None:
-                if word.lower() in ('unresolved', 'closed', 'solved', 'withdrawn '):
+                if word.upper() in RETIRED_TAGS:
                     errors.append(f'{rel}: unknown/retired status tag [{word}] near {op}')
                 continue
             checked += 1
@@ -101,20 +106,38 @@ def main():
 
         # (c) prose "OPn ... is/are/= STATUS"
         plain = re.sub(r'<[^>]+>', ' ', t)
-        pat = (r'(?<!PA-)OP(\d+)(?:(?!OP\d)[^.<]){0,80}?(?:(?<![A-Za-z])(?:is|are|was|were|=|has been|have been)\s+)'
+        prose = re.sub(r'<tr[^>]*>.*?</tr>', ' ', t, flags=re.S)
+        plain_prose = re.sub(r'<[^>]+>', ' ', prose)
+        pat = (r'(?<!PA-)OP(\d+)(?:(?!OP\d)[^.<]){0,80}?'
+               r'(?:(?<![A-Za-z])(?:is|are|was|were|=|has been|have been|remains|remained)\s*|:\s*|\s*\(\s*)'
                r'(?:now\s+)?(' + '|'.join(STATUSES) + r')\b')
-        for m in re.finditer(pat, plain, flags=re.I):
+        for m in re.finditer(pat, plain_prose, flags=re.I):
             op, st = 'OP' + m.group(1), m.group(2).capitalize()
             checked += 1
             if op in allowed and st != allowed[op]:
                 errors.append(f'{rel}: prose says {op} is {st}, canonical = {allowed[op]}')
+        # retired / unknown English status words in prose
+        ret = (r'(?<!PA-)OP(\d+)(?:(?!OP\d)[^.<]){0,60}?(?:is|are|was|were|remains|remained)\s+'
+               r'(?:now\s+)?(' + '|'.join(RETIRED_TAGS) + r')\b')
+        for m in re.finditer(ret, plain_prose, flags=re.I):
+            errors.append(f'{rel}: retired/unknown status word {m.group(2)!r} in prose for OP{m.group(1)}')
 
-        # (c2) Japanese prose "OPn は STATUS"
-        for m in re.finditer(r'(?<!PA-)OP(\d+)[^。<.]{0,60}?(?:は|が)\s*(' + '|'.join(STATUSES) + r')\b', plain):
+        # (c2) Japanese prose "OPn は/が STATUS" (English status word or Japanese word)
+        ja_words = '|'.join(JA_STATUS)
+        for m in re.finditer(r'(?<!PA-)OP(\d+)[^。<.]{0,40}?(?:は|が)\s*(' + '|'.join(STATUSES) + r')\b', plain_prose):
             op, st = 'OP' + m.group(1), m.group(2)
             checked += 1
             if op in allowed and st != allowed[op]:
                 errors.append(f'{rel}: prose says {op} is {st}, canonical = {allowed[op]}')
+        for m in re.finditer(r'(?<!PA-)OP(\d+)[^。<.]{0,40}?(?:は|が)\s*(' + ja_words + r')', plain_prose):
+            op, word = 'OP' + m.group(1), m.group(2)
+            st = JA_STATUS[word]
+            if st is None:
+                errors.append(f'{rel}: unknown/ambiguous Japanese status word {word!r} for {op} (write the canonical status word)')
+                continue
+            checked += 1
+            if op in allowed and st != allowed[op]:
+                errors.append(f'{rel}: prose says {op} is {st} ({word}), canonical = {allowed[op]}')
 
         # (d) locality still numbered OP4
         for row in re.findall(r'<tr[^>]*>.*?</tr>', t, flags=re.S):

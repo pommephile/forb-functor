@@ -137,7 +137,7 @@ Shin UOTA<br>
 この論文は、化学の有機化合物の分類で見つかった操作 — 可能な機能基の組合せを数え上げ、1億2368万化合物において一度も現れなかったものを取り出す — から出発する。得られた禁止集合は、結果として化学の公理A（§1.2）を生んだ。同じ操作が、英語の音素配列（§1.3）や未解読の文字体系にも当てはまることが分かった。本稿の中心的な数学的主張は、余代数（§4.1）、有向 bigram グラフ（§4.2）、形式概念格子（§4.3）という、これまで独立だった三つの記述が、同じ禁止 bigram 集合の情報を持つということであり、さらに特徴水準への圧縮が FCA の最小空外延集合として厳密に書けることである。
 </p>
 <p>
-その操作は有機化学で見つかったが、背後にある数学は特定の領域に依存しない。7 電子効果素子（EEE）の禁止組合せを1億2368万化合物で数えると公理A が得られ（§1.2）、同じ手順を英語音素配列（6 ビットの調音特徴符号化）に当てると CMU 音素辞典の禁止 bigram（1,521 中 250、16.4%）が抽出され、特徴水準の候補規則が辞書全体で検証された。同じ数学は未解読文字（Indus、Linear A、Proto-Elamite — 後者は禁止 bigram 503本と記号クラスタ22個、§6.3）とタンパク質ドメイン構造（§6.4、設計のみ）にも適用できる。
+その操作は有機化学で見つかったが、背後にある数学は特定の領域に依存しない。7 電子効果素子（EEE）の禁止組合せを1億2368万化合物で数えると公理A が得られ（§1.2）、同じ手順を英語音素配列（6 ビットの調音特徴符号化）に当てると CMU 音素辞典の禁止 bigram（1,521 中 250、16.4%）が抽出され、特徴水準の候補規則が辞書全体で試された（例外数を測る）。同じ数学は未解読文字（Indus、Linear A、Proto-Elamite — 後者は禁止 bigram 503本と記号クラスタ22個、§6.3）とタンパク質ドメイン構造（§6.4、設計のみ）にも適用できる。
 </p>
 <p>
 この論文の提案は、概念としては単純である。記号、特徴、コーパスの三つ組には、そのコーパスで観測されない特徴パターンのブール代数が付随する。この対応は二つの共変関手 UniForb と BiForb にほかならず、関手則を満たす。系として、記号系の翻訳に対して整合的に振る舞い、コーパスを増やしても禁止パターンは減るだけである（反単調）。さらに禁止集合は i.i.d. 標本からほとんど確実に収束する（Theorem 3.3）。
@@ -158,7 +158,7 @@ Hayes–Wilson (2008) の最大エントロピー学習は、音素配列の制�
 </p>
 <div class="finding">
 <div class="label">FINDING 2 — 批判的引用</div>
-Hayes &amp; Wilson (2008) は最も近い先行研究である。関係は次のとおり: Forb は Hayes–Wilson の確率的で音韻論に固有の学習機の、<strong>決定論的で領域に依存しない特化</strong>である。新規性は抽出アルゴリズムそのものではなく、(a) CSS 圏による領域に依存しない定式化、(b) 同じ操作が化学・言語学・タンパク質科学で働くという関手性の証明、(c) 抽出を余代数と形式概念分析に結ぶ三つの記述の同値（§4.4、Dowker 複体は含まない）にある。
+Hayes &amp; Wilson (2008) は最も近い先行研究である。関係は次のとおり: Forb は Hayes–Wilson の確率的で音韻論に固有の学習機の、<strong>決定論的で領域に依存しない特化</strong>である。新規性は抽出アルゴリズムそのものではなく、(a) CSS 圏による領域に依存しない定式化、(b) 同じ操作が領域をまたいで働くという関手性の証明（実際に実装・検証したのは化学と音韻論。タンパク質科学は設計のみ、OP6）、(c) 抽出を余代数と形式概念分析に結ぶ三つの記述の同値（§4.4、Dowker 複体は含まない）にある。
 </div>
 
 <h4>1.1.3 形式概念分析 — Ganter &amp; Wille (1999)</h4>
@@ -233,7 +233,7 @@ BOC（Biological Organic Coalgebra）の枠組みは、有機機能基を七つ�
 </p>
 </div>
 <p>
-特徴写像 <span class="math-inline">F</span> が鍵となる抽象化である。記号の同一性を構造的なプロファイルに置き換え、Forb を McNaughton–Papert の局所言語から区別する〈圧縮〉の段を可能にする。次元 <span class="math-inline">n</span> は領域ごとの選択で、化学（七つの EEE 生成子）では <span class="math-inline">n = 7</span>、音韻論（六つの調音特徴）では <span class="math-inline">n = 6</span> が足りたが、最小性の証明はない（§7 の OP2）。
+特徴写像 <span class="math-inline">F</span> が鍵となる抽象化である。記号の同一性を構造的なプロファイルに置き換え、Forb を McNaughton–Papert の局所言語から区別する〈圧縮〉の段を可能にする。次元 <span class="math-inline">n</span> は領域ごとの選択で、化学（七つの EEE 生成子）では <span class="math-inline">n = 7</span>、音韻論（C/V・voice・place 2・manner 2 の4特徴を6ビットに符号化）では <span class="math-inline">n = 6</span> が足りたが、最小性の証明はない（§7 の OP2）。
 </p>
 
 <div class="definition">
@@ -384,7 +384,7 @@ CSS <span class="math-inline">(S, F, C)</span> に対し、観測 bigram 関係 
 <div class="proposition">
 <div class="label">Proposition 4.4 — 有向グラフによる特徴づけ <span class="status-tag status-DEDUCTIVE">DEDUCTIVE</span></div>
 <p>
-<span class="math-inline">D_C</span> の 1-骨格は <span class="math-inline">(S, R_C)</span> で、禁止 bigram は <span class="math-inline">D_C</span> の非弧（Definition 4.3 から自明）。特徴水準では、<span class="math-inline">K_F(C)</span> を <span class="math-inline">X₂ = {0,1}ⁿ × {0,1}ⁿ</span> 上の特徴複体で面を <span class="math-inline">U₂(S,F,C)</span>（観測特徴対）の部分集合とする。このとき禁止集合 <span class="math-inline">𝔉₂(S,F,C)</span> の元はこの複体の外の頂点にちょうど一致し、最小の禁止特徴制約は <span class="math-inline">K_F(C)</span> の最小の非面である。高次の禁止パターン（3-gram 以上）は <span class="math-inline">K(R_C)</span> の非面ではなく、次数 k の de Bruijn グラフ（位相論文の Definition 3、辺は観測 k-gram）で定義される。
+<span class="math-inline">D_C</span> の 1-骨格は <span class="math-inline">(S, R_C)</span> で、禁止 bigram は <span class="math-inline">D_C</span> の非弧（Definition 4.3 から自明）。特徴水準では、<span class="math-inline">K_F(C)</span> を <span class="math-inline">X₂ = {0,1}ⁿ × {0,1}ⁿ</span> 上の特徴複体で面を <span class="math-inline">U₂(S,F,C)</span>（観測特徴対）の部分集合とする。このとき禁止集合 <span class="math-inline">𝔉₂(S,F,C)</span> の元はこの複体の外の頂点にちょうど一致する。面が <span class="math-inline">U₂</span> の部分集合なので、極小の非面は単元集合 <span class="math-inline">{x}</span>（<span class="math-inline">x ∈ 𝔉₂</span>）だけである。既約な禁止特徴制約はむしろ<em>極大禁止矩形</em>（<span class="math-inline">𝔉₂</span> に含まれる部分矩形で包含について極大なもの）である（Proposition 4.7）。高次の禁止パターン（3-gram 以上）は <span class="math-inline">K(R_C)</span> の非面ではなく、次数 k の de Bruijn グラフ（位相論文の Definition 3、辺は観測 k-gram）で定義される。
 </p>
 </div>
 <div class="open-problem" style="border-left-color:#2980b9;margin:18px 0;padding:14px 18px;background:#f8f9fa;">
@@ -459,7 +459,7 @@ CSS <span class="math-inline">(S, F, C)</span> について: (1) と (2) は禁�
 <div class="finding">
 <div class="label">FINDING 4 — 残るもの <span class="status-tag status-DEDUCTIVE">DEDUCTIVE</span></div>
 <p>
-<strong>三つの記述は同じ禁止 bigram 集合の三つの見方である:</strong> 余代数は操作的な読み（未定義の遷移）、有向グラフは組合せ的な読み（非弧）、FCA は特徴圧縮的な読み（極大禁止矩形）を与える。特徴水準の圧縮は bigram について多対一（射影 <span class="math-inline">(s₁,s₂) ↦ (F(s₁),F(s₂))</span> は単射でない）だが、特徴水準では極小な整合的空外延属性集合が極大禁止矩形（<span class="math-inline">BiForb</span> の既約ブール制約）に一対一に対応する。これを超える主張（Dowker 複体による位相的等価、pseudo-intent の一対一対応）は撤回する。
+<strong>同じ禁止 bigram 集合の二つの記述（余代数・有向グラフ）と、<span class="math-inline">𝔉₂</span> の特徴水準の記述一つ:</strong> 余代数は操作的な読み（未定義の遷移）、有向グラフは組合せ的な読み（非弧）、FCA 文脈は特徴圧縮的な読み（極大禁止矩形 — 極小な整合的空外延属性集合の像、Theorem 4.1）を与える。特徴水準の圧縮は bigram について多対一（射影 <span class="math-inline">(s₁,s₂) ↦ (F(s₁),F(s₂))</span> は単射でない）だが、特徴水準では極小な整合的空外延属性集合が極大禁止矩形（<span class="math-inline">BiForb</span> の既約ブール制約）に一対一に対応する。これを超える主張（Dowker 複体による位相的等価、pseudo-intent の一対一対応）は撤回する。
 </p>
 </div>
 
@@ -684,7 +684,7 @@ Changeux &amp; Danchin (1976) の選択的安定化と、Forb の反単調性・
 公理A は <span class="math-inline">α_CH（ビット1）⇒ ν_π（ビット5）∨ ε_LU（ビット4）</span>（座標 <span class="math-inline">0 = ET, 1 = α_CH, 2 = ρ_rad, 3 = ε_π, 4 = ε_LU, 5 = ν_π, 6 = ν_LP</span>）。公理A で禁止されるのは <span class="math-inline">α_CH = 1, ν_π = 0, ε_LU = 0</span> のパターンである。
 </p>
 <p>
-そのようなパターン <span class="math-inline">x</span> に対して <span class="math-inline">ε_LU</span> を 0 から 1 に反転すると、<span class="math-inline">x'</span> は <span class="math-inline">ε_LU = 1</span> で公理A の結論を満たすので禁止されない。また唯一の残余の禁止パターン 1111010 は <span class="math-inline">ε_LU = 0</span> なので、<span class="math-inline">x'</span> はそれにもならない。よって16の公理A パターンはそれぞれ許容隣人を持つ（各ベクトルの許容隣人数は OP11 ノートの表にあり、この16本では2–6）。
+そのようなパターン <span class="math-inline">x</span> に対して <span class="math-inline">ε_LU</span> を 0 から 1 に反転すると、<span class="math-inline">x'</span> は <span class="math-inline">ε_LU = 1</span> で公理A の結論を満たすので禁止されない。また唯一の残余の禁止パターン 1111010 は <span class="math-inline">ε_LU = 0</span> なので、<span class="math-inline">x'</span> はそれにもならない。よって16の公理A パターンはそれぞれ許容隣人を持つ（各ベクトルの許容隣人数は OP11 ノートの表にあり、この16本では2–3、残余のベクトルは6）。
 </p>
 <p>
 残余の 1111010（<span class="math-inline">ε_LU = 0, ν_π = 1</span>、座標順の表記）は、<span class="math-inline">ε_LU → 1</span> と反転すると 1111110 になり、これは許容ベクトルである。よって17本すべての禁止パターンが許容集合から距離1にある。∎
@@ -830,7 +830,7 @@ Pfam + UniProt で実装し、生物物理的に不可能なドメイン対を�
 <li><strong>収束は i.i.d. 仮定の下でのみ証明済み</strong>（Theorem 3.3）。自然のコーパスは i.i.d. でなく（Zipf 分布、バースト性、時間的漂流）、非 i.i.d. の下での収束の速さと頑健性は未解決。Theorem 3.3 の漸近保証は理想化された i.i.d. モデルの下のものである。</li>
 <li><strong>bigram まで。</strong>Forb₂ は隣接 bigram のみを見る。非隣接記号の制約は見えない。k ≥ 2 への拡張は OP5。</li>
 <li><strong>小標本での有意性。</strong>小さいコーパスでは cnt = 0 が標本の揺らぎのこともある。期待頻度によるスクリーンは必要だが小標本域で検証されていない。Proto-Elamite の 503 はスクリーンであり、有意性の主張ではない。</li>
-<li><strong>文字・タンパク質の実装はない。</strong>化学と音韻論は実装・検証済みだが、Indus、Linear A、タンパク質は設計のみ（Proto-Elamite は §6.3 の分析がある）。</li>
+<li><strong>文字・タンパク質の実装はない。</strong>化学と音韻論は作業リポジトリで実行した（解析コードはこのアーカイブに同梱していない）。Indus、Linear A、タンパク質は設計のみ（Proto-Elamite は §6.3 の分析がある）。</li>
 <li><strong>特徴設計は領域に依存する。</strong>関手は領域中立だが、特徴写像 <span class="math-inline">F: S → {0,1}ⁿ</span> はそうではない。</li>
 <li><strong>未発表の枠組みへの依存。</strong>BOC（Uota、未発表）の r-vector と EEE 生成子に乗っている。化学の主張は BOC の妥当性に条件づきである。</li>
 <li><strong>先行する数学の枠組みの統合は未完。</strong>Theorem 4.1 は三記述の同値を示すが全ての装置を統合しない（余代数の双模倣理論、Dowker 複体の持続ホモロジー、FCA の対話的な属性探索は未扱い）。</li>
