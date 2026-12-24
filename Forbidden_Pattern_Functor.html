@@ -1144,148 +1144,123 @@ valid in the context can be derived.
 </div>
 
 <div class="proposition">
-<div class="label">Proposition 4.7 — FCA Encoding of Forbidden Patterns <span class="status-tag status-DEDUCTIVE">DEDUCTIVE</span></div>
+<div class="label">Proposition 4.7 — FCA Encoding: Minimal Empty-Extent Attribute Sets <span class="status-tag status-DEDUCTIVE">DEDUCTIVE</span></div>
 <p>
-The pseudo-intents of <span class="math-inline">L(K_C)</span>
-that have empty extent (<span class="math-inline">P' = ∅</span>) correspond
-bijectively to the <em>minimal</em> forbidden feature constraints — the
-irreducible Boolean formulas in <span class="math-inline">Forb(S,F,C)</span>
-that have no proper sub-formula that is also forbidden.
+Let <span class="math-inline">K_C = (G, M, I)</span> be the context of
+Definition 4.5 (objects = observed bigrams, attributes = feature conditions),
+with extent <span class="math-inline">P' = {g ∈ G : g ≤ every m ∈ P}</span> and
+closure <span class="math-inline">P'' = (P')'</span>. For
+<span class="math-inline">P ⊆ M</span> let
+<span class="math-inline">[P] = {x ∈ X₂ : x satisfies every condition in P}</span>
+be its feature rectangle. Then:
 </p>
-<p><em>Proof.</em> A pseudo-intent <span class="math-inline">P</span> with
-<span class="math-inline">P' = ∅</span> means that <em>no observed bigram</em>
-satisfies all attributes in <span class="math-inline">P</span>. This is
-precisely the condition that the conjunction of the feature conditions in
-<span class="math-inline">P</span> is a forbidden pattern. The recursive
-condition in Definition 4.6 ensures that <span class="math-inline">P</span>
-is irreducible: any strict subset <span class="math-inline">Q ⊊ P</span>
-that is itself a pseudo-intent must satisfy
-<span class="math-inline">Q'' ⊆ P</span> (Definition 4.6,
-condition 2). Now suppose for contradiction that
-<span class="math-inline">Q</span> were also a forbidden pseudo-intent — i.e.,
-<span class="math-inline">Q' = ∅</span>. Then
-<span class="math-inline">Q'' = (∅)' = M</span> (the empty set of objects
-satisfies all attributes vacuously, so its intent closure is the full attribute
-set). But <span class="math-inline">Q'' ⊆ P</span> would then imply
-<span class="math-inline">M ⊆ P</span>, contradicting that
-<span class="math-inline">P</span> is a non-trivial forbidden constraint
-(<span class="math-inline">P ≠ M</span>). Therefore no strict subset of
-<span class="math-inline">P</span> that is itself a pseudo-intent can have
-empty extent — meaning no smaller forbidden constraint subsumes
-<span class="math-inline">P</span>.
-Conversely, any minimal forbidden Boolean constraint defines a set of feature
-conditions with empty extent satisfying both conditions of Definition 4.6:
-condition (1) holds because <span class="math-inline">P' = ∅ ⇒ P'' = M ≠ P</span>
-(unless <span class="math-inline">P = M</span>, the vacuous constraint);
-condition (2) holds by minimality — any strictly smaller pseudo-intent would
-correspond to a weaker forbidden constraint, which cannot exist. ∎
+<ol style="margin:6px 0;">
+<li><span class="math-inline">P' = ∅</span> iff
+<span class="math-inline">[P] ∩ U₂(S,F,C) = ∅</span>, i.e.
+<span class="math-inline">[P] ⊆ 𝔉₂(S,F,C)</span>;</li>
+<li><span class="math-inline">P</span> is inclusion-minimal with
+<span class="math-inline">P' = ∅</span> iff <span class="math-inline">[P]</span>
+is a minimal forbidden feature set: no proper sub-rectangle
+<span class="math-inline">[Q] ⊊ [P]</span> (<span class="math-inline">Q ⊊ P</span>)
+is disjoint from <span class="math-inline">U₂</span>.</li>
+</ol>
+<p>
+Hence minimal empty-extent attribute sets are in bijection with the minimal
+non-faces of the feature complex <span class="math-inline">K_F(C)</span>
+(Proposition 4.4); these are the irreducible Boolean constraints of
+<span class="math-inline">BiForb(S,F,C)</span>.
+</p>
+<p><em>Proof.</em> (1) An observed bigram <span class="math-inline">g=(s₁,s₂)</span>
+satisfies all attributes in <span class="math-inline">P</span> iff
+<span class="math-inline">(F(s₁),F(s₂)) ∈ [P]</span>; so
+<span class="math-inline">P' ≠ ∅</span> iff
+<span class="math-inline">[P]</span> meets <span class="math-inline">U₂</span>.
+(2) Immediate from (1): <span class="math-inline">Q ⊊ P</span> gives
+<span class="math-inline">[Q] ⊋ [P]</span>, so minimality of
+<span class="math-inline">P</span> among empty-extent sets is exactly
+minimality of <span class="math-inline">[P]</span> among forbidden feature
+sets. ∎
+</p>
+</div>
+
+<div class="finding">
+<div class="label">COUNTEREXAMPLE — Pseudo-intents do not enumerate forbidden constraints</div>
+<p>
+The earlier version of this proposition claimed that the <em>pseudo-intents</em>
+of <span class="math-inline">L(K_C)</span> with empty extent correspond
+bijectively to the minimal forbidden constraints. This is false. Take
+<span class="math-inline">S = {a,b}</span>, one feature bit separating
+<span class="math-inline">a</span> from <span class="math-inline">b</span>,
+and corpus <span class="math-inline">C = {(a,a),(a,b),(b,a)}</span>, so the
+only forbidden bigram is <span class="math-inline">(b,b)</span> and
+<span class="math-inline">M = {1a,1b,2a,2b}</span>. Direct enumeration gives:
+</p>
+<ul style="margin:6px 0;">
+<li>minimal empty-extent attribute sets: <span class="math-inline">{1a,1b}</span>, <span class="math-inline">{1b,2b}</span>, <span class="math-inline">{2a,2b}</span>;</li>
+<li>pseudo-intents (recursive definition, Def. 4.6): <span class="math-inline">{1b}</span>, <span class="math-inline">{2b}</span>, <span class="math-inline">{1a,1b,2a}</span>, <span class="math-inline">{1a,2a,2b}</span>; the empty-extent ones are the last two;</li>
+<li>the forbidden bigram's own feature set <span class="math-inline">{1b,2b}</span> is <em>not</em> a pseudo-intent, because its subset <span class="math-inline">Q = {2b}</span> is a pseudo-intent with closure <span class="math-inline">Q'' = {1a,2b} ⊄ {1b,2b}</span>.</li>
+</ul>
+<p>
+Thus the empty-extent pseudo-intents are neither minimal nor in bijection with
+the minimal forbidden constraints; the correct statement is Proposition 4.7
+above (minimal empty-extent sets, not pseudo-intents). This counterexample is
+checked by direct enumeration (<code>data/fca_counterexample.py</code>).
 </p>
 </div>
 
 <h3 id="s4-4">4.4 Commutativity — Equivalence of the Three Formulations</h3>
 
 <div class="theorem">
-<div class="label">Theorem 4.1 — Equivalence (Main Structural Theorem) <span class="status-tag status-DEDUCTIVE">DEDUCTIVE</span></div>
+<div class="label">Theorem 4.1 — Equivalence of the Coalgebraic, Graph and FCA Descriptions <span class="status-tag status-DEDUCTIVE">DEDUCTIVE</span></div>
 <p>
-The following three constructions produce isomorphic information about the
-forbidden patterns of a CSS <span class="math-inline">(S, F, C)</span>:
+For a CSS <span class="math-inline">(S, F, C)</span> the following three
+descriptions carry the same information at the level of the forbidden bigram
+set, and project to the same feature-level constraints:
 </p>
 <ol style="margin:6px 0;">
-<li><strong>Coalgebra</strong>: The complement
-<span class="math-inline">(S × S) \ graph(δ_obs)</span> of the observed
-transition relation.</li>
-<li><strong>Dowker</strong>: The set of missing 1-simplices (non-edges)
-of the Dowker complex <span class="math-inline">K(C)</span>.</li>
-<li><strong>FCA</strong>: The set of pseudo-intents of
-<span class="math-inline">L(K_C)</span> that have empty extent, projected
-onto feature space.</li>
+<li><strong>Coalgebra</strong>: the complement
+<span class="math-inline">(S × S) ∖ graph(δ_obs)</span> of the observed
+transition relation (Proposition 4.2).</li>
+<li><strong>Directed graph</strong>: the non-arcs of
+<span class="math-inline">D_C = (S, R_C)</span> (Proposition 4.4).</li>
+<li><strong>FCA</strong>: the minimal empty-extent attribute sets of the
+context <span class="math-inline">K_C</span>, mapped to
+<span class="math-inline">X₂</span> via <span class="math-inline">P ↦ [P]</span>
+(Proposition 4.7); these are the minimal non-faces of the feature complex
+<span class="math-inline">K_F(C)</span>.</li>
 </ol>
-<p>
-Moreover, the following diagram commutes (all arrows are bijections or
-isomorphisms of the relevant structures):
+<p><em>Proof.</em> (1) ⇔ (2) is definitional: both say
+<span class="math-inline">count((s₁,s₂),C) = 0</span> for the ordered pair
+<span class="math-inline">(s₁,s₂)</span>. (3): Proposition 4.7 maps minimal
+empty-extent sets bijectively onto minimal forbidden feature sets, and the
+feature projection <span class="math-inline">(s₁,s₂) ↦ (F(s₁),F(s₂))</span>
+sends the forbidden bigram set to <span class="math-inline">𝔉₂</span>
+(surjective onto 𝔉₂ by definition of U₂). ∎
 </p>
-
-<div class="commutative-diagram"><pre>
-              Forb_coalg(S,F,C)
-                   │
-     bijection     │     bijection
-    (Prop 4.2)     │    (Prop 4.4)
-                   │
-     ┌─────────────┴─────────────┐
-     │                           │
-     ▼                           ▼
-  Forb₂(C)                  Missing edges
-  (bigram set)              of K(C)
-     │                           │
-     │  feature projection       │  feature quotient
-     │  F×F                      │  K(C) → K_F(C)
-     ▼                           ▼
-  Forb_F(C) ◄──────────────► Minimal non-faces
-  (Boolean algebra)    bijection   of K_F(C)
-     │
-     │  Proposition 4.7
-     │  (FCA correspondence)
-     ▼
-  Pseudo-intents
-  of L(K_C) with P'=∅
-</pre></div>
-
-<p>
-<em>Proof.</em> The bijections are established componentwise:
-</p>
-<p>
-<strong>Coalgebra ↔ Bigram set.</strong>
-Proposition 4.2: both are
-<span class="math-inline">{ (s₁,s₂) : count = 0 }</span>.
-</p>
-<p>
-<strong>Bigram set ↔ Missing edges.</strong>
-Proposition 4.4: missing edges of <span class="math-inline">K(C)</span>
-are exactly the non-edges of the graph <span class="math-inline">(S, R_C)</span>,
-which are the <span class="math-inline">(s₁, s₂)</span> with
-<span class="math-inline">count = 0</span>.
-</p>
-<p>
-<strong>Coalgebra ↔ FCA.</strong>
-The formal context <span class="math-inline">K_C</span> is built from
-<span class="math-inline">δ_obs</span> (the objects <span class="math-inline">G</span>
-are the graph of <span class="math-inline">δ_obs</span>). Pseudo-intents
-with empty extent characterise which feature conjunctions are <em>never</em>
-satisfied by any observed bigram — exactly <span class="math-inline">Forb(S,F,C)</span>
-compressed to its irreducible generators. This is an application of the
-Duquenne–Guigues theorem (Ganter &amp; Wille 1999, Theorem 2.25): the set of
-pseudo-intents of a formal context forms a canonical basis of implications —
-every attribute implication valid in the context follows from the implications
-<span class="math-inline">{P → P'' : P is a pseudo-intent}</span>. Specialising
-to the empty-extent case <span class="math-inline">P' = ∅ ⇒ P'' = M</span>,
-the implication becomes <span class="math-inline">P → M</span> — "if the
-attributes in <span class="math-inline">P</span> hold, then every attribute
-holds," which is equivalent to "no object satisfies
-<span class="math-inline">P</span>" — <em>i.e.</em>, a forbidden pattern.
-</p>
-<p>
-<strong>Triangular commutativity.</strong>
-The vertical arrows (feature projection) are surjections, not bijections:
-multiple distinct forbidden bigrams may map to the same feature-level
-constraint. The bottom layer — <span class="math-inline">Forb_F(C)</span>,
-minimal non-faces of <span class="math-inline">K_F(C)</span>, and empty-extent
-pseudo-intents — are in bijective correspondence. The diagram commutes
-because each path from the coalgebraic forbidden set to the feature-level
-Boolean algebra factors through the same feature projection
-<span class="math-inline">F × F</span>. ∎
+<p style="font-size:0.85em;color:#888;">
+<em>What is <strong>not</strong> claimed.</em> (a) The pseudo-intents of
+<span class="math-inline">L(K_C)</span> do not enumerate the minimal
+forbidden constraints (counterexample above). (b) The Dowker complex
+<span class="math-inline">K(R_C)</span> is a different object (Definition 4.3):
+its 1-simplices are pairs with a common successor, not observed bigrams, and
+no equivalence with the bigram set is asserted. (c) The diagram drawn in the
+earlier version of this theorem (with "missing edges of K(C)" and
+"pseudo-intents") was incorrect on both counts and has been withdrawn.
 </p>
 </div>
 
 <div class="finding">
-<div class="label">FINDING 4 — PRINCIPAL FINDING <span class="status-tag status-DEDUCTIVE">DEDUCTIVE</span></div>
+<div class="label">FINDING 4 — WHAT SURVIVES <span class="status-tag status-DEDUCTIVE">DEDUCTIVE</span></div>
 <p>
-<strong>The three formulations are not merely analogous — they are mathematically
-equivalent.</strong> The coalgebra provides the <em>operational semantics</em>
-(what transitions are undefined), the Dowker complex provides the
-<em>topological invariants</em> (Betti numbers, connectivity), and the
-FCA lattice provides the <em>hierarchical organisation</em> (which constraints
-imply which others). The equivalence means that any theorem proved in one
-formulation immediately translates to the other two.
+<strong>The three descriptions are three views of the same forbidden bigram
+set:</strong> the coalgebra gives the operational reading (undefined
+transitions), the directed graph gives the combinatorial reading (non-arcs),
+and the FCA context gives the feature-compressed reading (minimal empty-extent
+attribute sets). The feature-level compression is many-to-one on bigrams (the
+projection <span class="math-inline">(s₁,s₂) ↦ (F(s₁),F(s₂))</span> is not
+injective) and bijective on minimal constraints between the FCA side and the
+Boolean algebra side. Statements that went beyond this (a topological
+equivalence via the Dowker complex; a pseudo-intent bijection) are withdrawn.
 </p>
 </div>
 
