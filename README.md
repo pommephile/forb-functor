@@ -31,9 +31,3 @@ CC BY 4.0 (`LICENSE`).
 ---
 
 *All content is the author's version.*
-
-## DOI
-
-- Zenodo record (2026-12-24): [10.5281/zenodo.25589508](https://doi.org/10.5281/zenodo.25589508) — concept DOI `10.5281/zenodo.25589507` (all versions)
-
-Licence CC BY 4.0. Creator: Uota, Shin (ORCID 0009-0001-5732-8256).
