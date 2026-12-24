@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>禁止パターン制約と Mandelbrot 境界のあいだの構造的類推</title>
+<style>
+  :root {
+    --bg: #fafaf8;
+    --text: #1a1a1a;
+    --header-bg: #1a1a2e;
+    --header-text: #e0e0e0;
+    --box-border: #2d2d44;
+    --box-bg: #f0f0f4;
+    --table-header: #1a1a2e;
+    --table-header-text: #e0e0e0;
+    --accent: #8b0000;
+    --code-bg: #f5f5f0;
+    --tag-deductive: #1a6b1a;
+    --tag-theorem: #1a1a6b;
+    --tag-definition: #6b4e1a;
+    --tag-conjecture: #8b0000;
+  }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text);
+    background: var(--bg);
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 2em 1.5em;
+  }
+  h1 { font-size: 1.8em; text-align: center; margin: 1.5em 0 0.3em 0; color: var(--header-bg); }
+  h2 { font-size: 1.35em; margin: 2em 0 0.6em 0; padding-bottom: 0.2em; border-bottom: 2px solid var(--header-bg); color: var(--header-bg); }
+  h3 { font-size: 1.15em; margin: 1.4em 0 0.4em 0; color: #333; }
+  .paper-meta { text-align: center; color: #666; font-size: 0.92em; margin-bottom: 2.5em; }
+  .abstract { background: #f8f8f6; border-left: 3px solid var(--header-bg); padding: 1em 1.2em; margin: 1.5em 0; font-size: 0.95em; }
+  .abstract strong { display: block; margin-bottom: 0.3em; }
+
+  /* Theorem/finding boxes */
+  .box {
+    margin: 1.2em 0;
+    padding: 0.9em 1.1em;
+    border-left: 4px solid var(--box-border);
+    background: var(--box-bg);
+    position: relative;
+  }
+  .box .tag {
+    position: absolute;
+    top: 0;
+    right: 0;
+    font-size: 0.7em;
+    font-family: sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.15em 0.5em;
+    color: white;
+  }
+  .theorem { border-left-color: #1a1a6b; }
+  .theorem .tag { background: #1a1a6b; }
+  .proposition { border-left-color: #2d6b2d; }
+  .proposition .tag { background: #2d6b2d; }
+  .corollary { border-left-color: #4a4a8a; }
+  .corollary .tag { background: #4a4a8a; }
+  .definition { border-left-color: #6b4e1a; }
+  .definition .tag { background: #6b4e1a; }
+  .finding { border-left-color: #8b4513; }
+  .finding .tag { background: #8b4513; }
+  .conjecture { border-left-color: #8b0000; }
+  .conjecture .tag { background: #8b0000; }
+  .lemma { border-left-color: #4a6b4a; }
+  .lemma .tag { background: #4a6b4a; }
+  .box .title { font-weight: bold; display: block; margin-bottom: 0.3em; }
+
+  /* Math */
+  .math { font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic; }
+  .math-block { display: block; text-align: center; margin: 1em 0; font-size: 1.05em; }
+
+  /* Tables */
+  table { border-collapse: collapse; margin: 1em 0; width: 100%; font-size: 0.9em; }
+  th { background: var(--table-header); color: var(--table-header-text); padding: 0.45em 0.6em; text-align: left; font-weight: normal; }
+  td { padding: 0.4em 0.6em; border-bottom: 1px solid #ddd; }
+  tr:nth-child(even) { background: #f5f5f2; }
+
+  /* Code */
+  code { background: var(--code-bg); padding: 0.1em 0.3em; font-size: 0.9em; border-radius: 2px; }
+  pre { background: var(--code-bg); padding: 0.8em 1em; overflow-x: auto; font-size: 0.85em; line-height: 1.4; }
+
+  /* Diagrams */
+  .diagram { text-align: center; margin: 1.2em 0; font-family: monospace; font-size: 0.85em; line-height: 1.5; white-space: pre; background: #f8f8f6; padding: 0.8em; }
+
+  /* References */
+  .refs { font-size: 0.88em; }
+  .refs li { margin-bottom: 0.3em; }
+
+  /* Footer */
+  .paper-footer { text-align: center; color: #888; font-size: 0.8em; margin-top: 3em; padding-top: 1em; border-top: 1px solid #ddd; }
+  .check { color: #1a6b1a; }
+</style>
+</head>
+
+<body>
+
+<h1>禁止パターン制約と Mandelbrot 境界のあいだの構造的類推</h1>
+<div class="paper-meta">
+Shin UOTA<br>
+2026年6月 ・ 2026年12月24日改訂（類推ノートに縮小。訂正注参照）
+</div>
+
+<div class="abstract">
+<strong>要旨。</strong>
+このノートは、6月版の「禁止パターン関手と Mandelbrot 集合の圏論的統一」（OP11）を、ずっと小さい主張に置き換える。定理として残るのは一つだけ: 有限の禁止特徴集合 <span class="math">𝔉 ⊆ {0,1}<sup>k</sup></span> の Cantor 次元 <span class="math">D<sub>C</sub>(𝔉) = log₂|𝔉| / k</span> は、<span class="math">|𝔉|</span> が2のべきなら有理、そうでなければ超越である（Theorem 2.1、Gelfond–Schneider による）。それ以外の二つの構成の比較は、関手の定理ではなく<em>構造的類推</em> — 四段階の表 — として示す。6月版の双関手 <span class="math">B</span>、「Emergence 同型」、放物型関手 <span class="math">Φ</span> は、定義されていない・構成されていないとして撤回する（訂正注）。
+</div>
+
+<div class="finding">
+<div class="label">訂正注（2026年12月24日）</div>
+<p>
+6月版から撤回するもの:
+(a) 双関手 <span class="math">B: SurfCSS<sup>op</sup> × Parabolic<sup>op</sup> → Trans</span>。二つの規定が同じ対に別の値（<span class="math">D_C</span> と <span class="math">π</span>）を与えるので定義されていない。また <span class="math">|𝔉|</span> が2のべきのとき <span class="math">D_C</span> は有理で、その場合は <em>Trans</em> の対象にならない。
+(b) 有限ブール代数と Mandelbrot 境界の部分集合のあいだの「Emergence における同型」（余域が違い、有限と非可算なので不可能）。
+(c) 関手 <span class="math">Φ: SurfCSS → Parabolic</span>。構成されていなかった（旧版の限界4がそう書いている）。
+(d) 境界の自然性定理という定理。S と C を固定する全射の特徴細化射に限ると、等式 <span class="math">∂<sub>n+k</sub> ∘ (τ×τ) = ∂<sub>n</sub></span> は関数の初等的な等式で、名前のついた関手のあいだの自然変換ではない。
+(e) 検証数「70,536」と「65,536」（矛盾）。ここでは検証数を主張しない。
+(f) Klebanoff の指数: <span class="math">c = 1/4 + ε</span> で知られている漸近は <span class="math">N(ε)·√ε → π</span>。式 <span class="math">N(ε)·ε → π</span> は <span class="math">c = −3/4 + iε</span> の首（neck）のものである。
+(g) Finding 3.1 の禁止 r-vector の表。そのベクトルは公理A の集合に属していなかった。正しい表は §4 にある。
+</p>
+</div>
+
+<h2>1. 二つの構成</h2>
+<p>
+<strong>Forb 側。</strong> CSS <span class="math">(S, F, C)</span>（<span class="math">F: S → (Fin n → Bool)</span>）に対し、<span class="math">𝔉 ⊆ {0,1}ⁿ</span> をコーパスが到達しない特徴ベクトルの集合とする（UniForb。bigram の場合は <span class="math">𝔉 ⊆ {0,1}ⁿ × {0,1}ⁿ</span>）。以下の例では n = k = 7 と BOC の r-vector を使う。
+</p>
+<p>
+<strong>Mandelbrot 側。</strong> ℂ 上の <span class="math">z ↦ z² + c</span> で、充填 Julia 集合を <span class="math">K<sub>c</sub></span>、Mandelbrot 集合を <span class="math">M = {c : z<sub>n</sub> ↛ ∞}</span>（<span class="math">z₀ = 0</span> から）とする。放物点 <span class="math">c = 1/4</span> の近くで、Klebanoff (2001) は <span class="math">c = 1/4 + ε</span>、<span class="math">ε → 0<sup>+</sup></span> に対して <span class="math">N(ε)·√ε → π</span> を示した。<span class="math">N(ε)</span> は脱出までの反復回数。（別のスケーリング <span class="math">N(ε)·ε → π</span> は首 <span class="math">c = −3/4 + iε</span> で成り立つ。ここでは尖点の式を使う。）
+</p>
+
+<h2>2. 定理として残る文</h2>
+<div class="theorem">
+<div class="label">Theorem 2.1 — 超越性の二分法（OP10） <span class="status-tag status-DEDUCTIVE">DEDUCTIVE</span></div>
+<p>
+<span class="math">k ≥ 1</span> とし、<span class="math">𝔉 ⊆ {0,1}<sup>k</sup></span> を空でない集合として <span class="math">D<sub>C</sub> := log₂|𝔉| / k</span> と置く。このとき <span class="math">D<sub>C</sub></span> が有理であることと <span class="math">|𝔉|</span> が2のべきであることは同値。2のべきでなければ <span class="math">D<sub>C</sub></span> は超越である。
+</p>
+<p><em>証明。</em> <span class="math">|𝔉| = 2<sup>m</sup></span> なら <span class="math">D<sub>C</sub> = m/k ∈ ℚ</span>。逆に <span class="math">log₂|𝔉|</span> が代数的無理数とすると、Gelfond–Schneider により <span class="math">2<sup>log₂|𝔉|</sup></span> は超越となり、<span class="math">2<sup>log₂|𝔉|</sup> = |𝔉| ∈ ℕ</span> と矛盾する。よって <span class="math">log₂|𝔉|</span> は有理数（そのとき <span class="math">|𝔉| = 2<sup>q</sup></span>、<span class="math">q</span> は有理数で、結局整数指数）か超越数である。超越数を0でない整数 <span class="math">k</span> で割っても超越のまま。∎
+</p>
+<p style="font-size:0.85em;color:#666;">
+Gelfond–Schneider が唯一の非初等的な入力である。この文は数 <span class="math">D<sub>C</sub></span> についてのもので、力学系の定理ではない。<code>data/op_status.json</code> の「OP10 は解決」はこの文を指す。
+</p>
+</div>
+
+<h2>3. 類推（構造的であって、圏論的ではない）</h2>
+<p>
+Mandelbrot 境界との比較は四段階の類推である。同型ではなく、二つの設定のあいだの関手はこのノートでは構成しない。
+</p>
+<table>
+<tr><th>段階</th><th>Forb 側</th><th>Mandelbrot 側</th></tr>
+<tr><td>代数的な指定</td><td>有限特徴空間 <span class="math">{0,1}<sup>k</sup></span>、特徴写像 <span class="math">F</span></td><td><span class="math">z ↦ z² + c</span>、<span class="math">c = 1/4</span></td></tr>
+<tr><td>脱出／禁止集合</td><td><span class="math">𝔉 = {0,1}<sup>k</sup> ∖ F(C)</span>（禁止特徴ベクトル）</td><td><span class="math">M = {c : z<sub>n</sub> ↛ ∞}</span></td></tr>
+<tr><td>境界</td><td>観測された特徴集合の補集合</td><td>尖点 <span class="math">c = 1/4</span> での境界 <span class="math">∂M</span></td></tr>
+<tr><td>超越的な量</td><td><span class="math">D<sub>C</sub> = log₂|𝔉|/k</span>（Theorem 2.1）</td><td><span class="math">π = lim<sub>ε→0</sub> N(ε)·√ε</span>（Klebanoff 2001）</td></tr>
+</table>
+<p>
+表の内容は、どちらの構成も有限の記述から出発し、その有理数性が離散的な二分法になる量を生むということである。仕組みは違う（一方は数え上げの式、他方は放物的な繰り込み）。これを「統一」と呼んだのは行き過ぎだった。
+</p>
+
+<h2>4. 正しい BOC の禁止 r-vector の表</h2>
+<p>
+ビット順 (b₀…b₆) = (ET, α_CH, ρ_rad, ε_π, ε_LU, ν_π, ν_LP)。公理A は <span class="math">b₁ = 1 ⇒ b₅ = 1 ∨ b₄ = 1</span> で、違反者は <span class="math">b₁ = 1, b₅ = 0, b₄ = 0</span> の16ベクトル（3座標固定、4自由 ＝ Q₄）。17番目の不在ベクトルは残余 1111010。下に17本すべてを、𝔉 内の次数（𝔉 内のハミング距離1の隣人数）と許容隣人数（7 − 次数）とともに挙げる。
+</p>
+<table>
+<tr><th>r-vector (b₀…b₆)</th><th>𝔉 内の次数</th><th>許容隣人数</th></tr>
+<tr><td>0100000</td><td>4</td><td>3</td></tr>
+<tr><td>0100001</td><td>4</td><td>3</td></tr>
+<tr><td>0101000</td><td>4</td><td>3</td></tr>
+<tr><td>0101001</td><td>4</td><td>3</td></tr>
+<tr><td>0110000</td><td>4</td><td>3</td></tr>
+<tr><td>0110001</td><td>4</td><td>3</td></tr>
+<tr><td>0111000</td><td>4</td><td>3</td></tr>
+<tr><td>0111001</td><td>4</td><td>3</td></tr>
+<tr><td>1100000</td><td>4</td><td>3</td></tr>
+<tr><td>1100001</td><td>4</td><td>3</td></tr>
+<tr><td>1101000</td><td>4</td><td>3</td></tr>
+<tr><td>1101001</td><td>4</td><td>3</td></tr>
+<tr><td>1110000</td><td>4</td><td>3</td></tr>
+<tr><td>1110001</td><td>4</td><td>3</td></tr>
+<tr><td>1111000</td><td>5</td><td>2</td></tr>
+<tr><td>1111001</td><td>4</td><td>3</td></tr>
+<tr><td>1111010（残余）</td><td>1</td><td>6</td></tr>
+</table>
+<p>
+数え上げ: 17本、内部辺33本（次数の総和／2）、許容隣人数は2〜6（最小2は 1111000、残余 1111010 は7人のうち6人が許容。隣人 1111000 が 𝔉 にあるから）。
+</p>
+
+<h2>5. 限界</h2>
+<ol>
+<li>類推の表は非形式的で、Forb 側と Mandelbrot 側のあいだに圏・関手・自然変換は主張しない。</li>
+<li>Mandelbrot 側の漸近は Klebanoff (2001) からの引用で、ここで再導出も数値検証もしていない。</li>
+<li>Theorem 2.1 は Gelfond–Schneider (1934) に依存する。</li>
+<li>残った文（Theorem 2.1）は整数の <span class="math">log₂</span> についての事実で、Forb 固有の定理ではない。任意の有限集合が持つ。</li>
+</ol>
+
+<h2>参考文献</h2>
+<ol>
+<li>UOTA, S. (2026). The Forbidden Pattern Functor: Universal Constraint Extraction in Combinatorial Symbol Systems.</li>
+<li>Klebanoff, A.D. (2001). π in the Mandelbrot set. <em>Fractals</em> 9(4), 393–402.</li>
+<li>Gelfond, A.O. &amp; Schneider, T. (1934). On the transcendence of certain numbers.</li>
+<li>Lindemann, F. (1882). Über die Zahl π. <em>Mathematische Annalen</em> 20, 213–225.</li>
+<li>Mandelbrot, B.B. (1982). <em>The Fractal Geometry of Nature.</em> W.H. Freeman.</li>
+<li>Dowker, C.H. (1952). Homology groups of relations. <em>Annals of Mathematics</em> 56, 84–95.</li>
+</ol>
+
+<div class="footer">
+  Shin UOTA. 構造的類推ノート（2026年6月の OP11 論文を置き換える）。2026年12月24日改訂。<br>
+  撤回: 双関手 B、Emergence 同型、関手 Φ、検証数。OP11 = Withdrawn（data/op_status.json）。<br>
+  <a href="../OP11_Categorical_Unification.html">English</a> ·
+  <a href="Forbidden_Pattern_Functor.html">親論文</a> ·
+  <a href="Forb_Survey.html">サーベイ</a> ·
+  <a href="Forb_Topological_Grammar.html">位相</a> ·
+  <a href="Forb_Functor_Tower.html">塔</a>
+</div>
+
+</body>
+</html>

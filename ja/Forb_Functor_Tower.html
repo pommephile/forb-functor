@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forb 関手の塔: スケールをまたぐ類推の試み（6月の実証主張は撤回）</title>
+<style>
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    max-width: 760px;
+    margin: 40px auto;
+    padding: 0 20px;
+    line-height: 1.65;
+    color: #1a1a1a;
+    background: #fff;
+    font-size: 15px;
+  }
+  h1 { font-size: 1.55em; text-align: center; margin-bottom: 4px; font-weight: normal; }
+  h2 { font-size: 1.25em; margin-top: 2em; border-bottom: 1px solid #2c3e50; padding-bottom: 4px; color: #2c3e50; }
+  h3 { font-size: 1.08em; margin-top: 1.5em; color: #2c3e50; }
+  .paper-meta { text-align: center; color: #555; margin-bottom: 36px; font-size: 0.9em; }
+  .abstract { margin: 24px 40px; padding: 16px 20px; border-left: 3px solid #2c3e50; background: #f8f9fa; font-size: 0.94em; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.88em; }
+  th { background: #2c3e50; color: #fff; padding: 8px 10px; text-align: left; font-weight: normal; }
+  td { padding: 7px 10px; border-bottom: 1px solid #ddd; }
+  tr:nth-child(even) td { background: #f8f9fa; }
+  .theorem, .definition, .finding {
+    margin: 18px 0; padding: 14px 18px; border-left: 4px solid #2c3e50;
+    background: #f8f9fa;
+  }
+  .definition { border-left-color: #2980b9; }
+  .theorem { border-left-color: #c0392b; }
+  .finding { border-left-color: #2980b9; }
+  .theorem .label, .definition .label, .finding .label {
+    font-weight: bold; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  .theorem .label { color: #c0392b; }
+  .definition .label { color: #2980b9; }
+  .finding .label { color: #2980b9; }
+  .status-tag {
+    display: inline-block; font-size: 0.72em; font-weight: bold; padding: 2px 7px;
+    border-radius: 3px; margin-left: 8px; vertical-align: middle;
+    letter-spacing: 0.3px;
+  }
+  .status-DEDUCTIVE    { background: #d4efdf; color: #1e8449; }
+  .status-STRUCTURAL   { background: #d6eaf8; color: #2471a3; }
+  .status-EMPIRICAL    { background: #fef9c3; color: #7d6608; }
+  .status-DEFINITIONAL { background: #fdebd0; color: #b9770e; }
+  .status-CONJECTURAL  { background: #eaeded; color: #566573; }
+  .math-block { margin: 14px 30px; padding: 12px 16px; background: #fafafa; border: 1px solid #e0e0e0;
+    font-family: 'Courier New', Courier, monospace; font-size: 0.88em; line-height: 1.55;
+    overflow-x: auto; white-space: pre; }
+  .commutative-diagram { margin: 20px auto; text-align: center; }
+  .commutative-diagram pre { display: inline-block; text-align: left; font-family: 'Courier New', Courier, monospace;
+    font-size: 0.85em; line-height: 1.35; }
+  .tower-diagram { margin: 24px auto; text-align: center; }
+  .tower-diagram pre { display: inline-block; text-align: left; font-family: 'Courier New', Courier, monospace;
+    font-size: 0.82em; line-height: 1.3; }
+  .note { margin: 14px 0; padding: 10px 16px; background: #fef9c3; border: 1px solid #e7d84f; font-size: 0.9em; }
+</style>
+</head>
+
+<body>
+
+<h1>Forb 関手の塔</h1>
+<div style="text-align:center;font-size:1.05em;color:#2c3e50;margin-bottom:4px;">
+スケールをまたぐ類推の試み — 2026年6月の実証主張は撤回</div>
+<div class="paper-meta">
+Shin UOTA<br>
+2026年6月24日 ・ 2026年12月24日改訂
+</div>
+
+<div class="abstract">
+<strong>要旨。</strong>
+6月版は <span class="math-inline">UniForb, BiForb: CSS → BoolAlg</span> を五つの「物理スケール」（標準模型、原子核図表、原子の E1 選択則、一般化学、有機化学）に適用し、禁止率と「厳密な階層」を報告した。<strong>その実証的主張は撤回する。</strong>各レベルのデータは保存則を当てはめて作られ、あとから「不在からその法則を再構成した」と説明されていた — 循環である。ストレンジネス・チャーム・ボトム・トップ・弱アイソスピンの行は弱い相互作用で保存されない。原子レベルの内訳は合計と一致せず（96 + 80 + 28 + 4 + 20 = 228 に対し 636）、「coarse-graining functor」は親論文の意味の CSS の射ではなかった。改訂版は問いだけを残す — 本物の CSS の射でつないだ CSS の塔を作れば、還元と創発を区別できるか？ — 答えに何が要るかを挙げ、実証的主張はしない。実証として残るのは BOC の公理A（1億2368万化合物、128 r-vector 中 17 不在、UniForb）である。
+</div>
+
+<div class="finding">
+<div class="label">撤回した主張（2026年12月24日）</div>
+<ul>
+<li>すべての禁止率と「厳密な階層」（13.3% → 81.7% → 84.1% → 92.7% → 99.8%）: 表は規則から作られ（レベル3は PubChem サンプルだが同じ規則の語彙）、率は分母が異なり、レベル3はすでに小標本（n=2,996）と注記されていた。</li>
+<li>標準模型の保存則を「不在データだけから再構成した」という主張: 13,050 の崩壊チャネルを列挙し、その法則で許容と印づけしていたので、再構成は循環である。</li>
+<li>ストレンジネス、チャーム、ボトム、トップ、弱アイソスピンの保存量の行: これらは弱い相互作用で保存されず、「禁止崩壊 → 1」は自然法則ではない。</li>
+<li>分類の内訳が 228 で合計 636 と合わない原子レベルの表。</li>
+<li>「厳密な階層」という分類と二つの「EMPIRICAL」な知見（Finding 1、3）。せいぜい ILLUSTRATIVE である。</li>
+<li>CSS の射としての coarse-graining functor <span class="math-inline">R<sub>i</sub>: CSS<sub>i</sub> → CSS<sub>i+1</sub></span>: 親論文の定義2.3は特徴写像の保存とコーパスの包含を要求する。ここで使った <span class="math-inline">R<sub>i</sub></span> は特徴次元を変えており、その形をしていなかった。</li>
+<li>「レベル i で不在、かつ粗いレベルで説明できないパターン」を創発とする定義を公理Aに当てたこと — 同じ論文の「粗視化は制約を壊す」という記述と矛盾する。</li>
+</ul>
+</div>
+
+<h2>§1 塔という考え方</h2>
+<p>
+親論文の <span class="math-inline">UniForb, BiForb: CSS → BoolAlg</span> [1] は、組合せ記号体系 <span class="math-inline">(S, F, C)</span> に、コーパスに現れない特徴パターンのブール代数を割り当てる。<em>塔</em>とは、レベルと呼ばれる CSS の対象の列 <span class="math-inline">CSS<sub>0</sub>, CSS<sub>1</sub>, …</span> に、本物の CSS の射 <span class="math-inline">ρ<sub>i</sub>: CSS<sub>i</sub> → CSS<sub>i+1</sub></span>（レベルを上げる向き）を添えたもので、関手をそのまま適用できる。射があって初めて、禁止代数に誘導される写像が同型か（還元）そうでないか（創発）を問える。
+</p>
+<div class="definition">
+<div class="label">定義 — CSS の塔 <span class="status-tag status-DEFINITIONAL">DEFINITIONAL</span></div>
+<p>
+塔とは、CSS の対象の列 <span class="math-inline">(CSS<sub>i</sub>)<sub>i∈I</sub></span> と、親論文の意味での CSS の射 <span class="math-inline">ρ<sub>i</sub>: CSS<sub>i</sub> → CSS<sub>i+1</sub></span> の組である（各 <span class="math-inline">ρ<sub>i</sub></span> は記号集合の写像で、<span class="math-inline">F<sub>i+1</sub> ∘ ρ<sub>i</sub> = F<sub>i</sub></span> とコーパスの整合を満たす）。これは線形順序の指標圏から <strong>CSS</strong> への関手にほかならない。
+</p>
+</div>
+<p>
+この意味の塔はこのノートでは構成しない。とくに6月版の <span class="math-inline">R<sub>i</sub></span> は特徴次元が違うため射の条件を満たさず、6月の「塔」は定義の例になっていない。
+</p>
+
+<h2>§2 正直な塔に何が要るか</h2>
+<ol>
+<li><strong>規則から作ったのでないコーパス。</strong>各レベルのコーパスは実測データ（崩壊の掲載値、評価済みの原子核データ、分光データ）であるべきで、説明したい制約そのものを当てはめて作った表は使えない。</li>
+<li><strong>存在する射。</strong>レベル間の写像は CSS の射（<span class="math-inline">F</span> を保ち、コーパスと整合）であるか、合成が定義できる別の圏で塔を定義し直す必要がある。</li>
+<li><strong>同じ分母。</strong>率を比べるには、パターン空間の種類（特徴数、コーパスの作り方）をそろえる。</li>
+<li><strong>創発＝非同型。</strong>圏論的な判定は「禁止代数に誘導される写像が同型でないこと」。その誘導写像が必要である。</li>
+</ol>
+
+<h2>§3 残るもの: BOC 公理A（UniForb、塔ではない）</h2>
+<p>
+BOC/CLOC 化学（1億2368万化合物、SMARTS 43本）では、7ビット EEE プロファイルからなる r-vector は 128通り。111 が観測され、17 が一度も現れない（<code>data/CANONICAL_DATA.md</code>）。17本を特徴水準でまとめると2本のブール制約になり、中心が公理A <span class="math-inline">α_CH = 1 ⇒ ν_π = 1 ∨ ε_LU = 1</span> である。これは一つのコーパスについての実証的主張であり、他のレベルに対して「創発的」と呼ぶには塔が要るが、それは作っていない。
+</p>
+
+<h2>§4 ダークセクターに関する注</h2>
+<p>
+6月版は「レベル −1 ダークセクター」をダークマター模型の反証フィルタとして提案した。データも構成もないので、この注は削除する。
+</p>
+
+<h2>§5 限界</h2>
+<ol>
+<li>改訂版はどの物理スケールについても実証的主張をしない。</li>
+<li>塔の定義は初等的で、物理のレベル間に本物の CSS の射を一つ作ること自体が課題である。</li>
+<li>BOC 公理A と「創発法則」という主張の関係は証明されていない。</li>
+<li>6月の図にあった「八つのレベル」はなく、残るのは塔の定義だけである。</li>
+</ol>
+
+<h2>参考文献</h2>
+<ol>
+<li>UOTA, S. (2026). The Forbidden Pattern Functor: Universal Constraint Extraction in Combinatorial Symbol Systems.</li>
+<li>UOTA, S. (2026). The Forbidden Pattern Functor on Peano Arithmetic（別構成、集合値。PA ノート参照）。</li>
+<li>Particle Data Group (2024). Review of Particle Physics（崩壊の実測一覧。6月版の計算には未使用、将来の塔の候補コーパス）。</li>
+<li>Kondev, F.G. et al. (2021). The NUBASE2020 evaluation of nuclear physics properties. <em>Chinese Physics C</em> 45, 030001.</li>
+<li>NIST Atomic Spectra Database（原子レベルの候補コーパス）。</li>
+</ol>
+
+<div class="footer">
+  Shin UOTA. Forb 関手の塔. 2026年6月24日、2026年12月24日に実証的主張を撤回.<br>
+  ILLUSTRATIVE／EXPLORATORY のみ。OP 状態: data/op_status.json.<br>
+  <a href="../Forb_Functor_Tower.html">English</a> ·
+  <a href="Forbidden_Pattern_Functor.html">親論文</a> ·
+  <a href="Forb_Survey.html">サーベイ</a> ·
+  <a href="Forb_Topological_Grammar.html">位相</a> ·
+  <a href="Forb_PA_Godel.html">PA ノート</a>
+</div>
+
+</body>
+</html>

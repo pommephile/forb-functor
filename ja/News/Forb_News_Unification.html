@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>圏論的統一</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Georgia,serif;background:#fafafa;color:#111;font-size:15px;line-height:1.78}
+  .page{max-width:820px;margin:0 auto;background:white;padding:60px 72px 80px;border-left:1px solid #e0e0e0;border-right:1px solid #e0e0e0;min-height:100vh}
+  .kicker{font-family:Arial,sans-serif;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#1a6a8a;font-weight:700;margin-bottom:14px}
+  .headline{font-size:24px;font-weight:700;line-height:1.3;color:#0a0a0a;margin-bottom:6px}
+  .deck{font-size:15px;color:#555;margin-bottom:20px;font-style:italic;line-height:1.5}
+  .byline{font-family:Arial,sans-serif;font-size:12px;color:#777;margin-bottom:28px;border-bottom:1px solid #ddd;padding-bottom:10px}
+  p{margin-bottom:14px;text-align:justify}
+  .pullquote{font-size:17px;font-style:italic;color:#1a6a8a;text-align:center;margin:26px 0;padding:14px 30px;line-height:1.5}
+  .highlight-box{background:#f5f9fc;border-left:3px solid #1a6a8a;padding:14px 18px;margin:18px 0;font-size:14px}
+  .sidenote{font-size:13px;color:#888;font-style:italic;margin:16px 0}
+  .footer{font-family:Arial,sans-serif;font-size:11px;color:#999;text-align:center;margin-top:40px;padding-top:16px;border-top:1px solid #eee}
+  table{border-collapse:collapse;margin:14px 0;width:100%;font-size:13px}
+  th{background:#1a1a2e;color:#e0e0e0;padding:6px 8px;text-align:left;font-weight:normal}
+  td{padding:5px 8px;border-bottom:1px solid #ddd}
+  ol.refs{font-size:12px;color:#666;margin-top:24px;padding-left:20px}
+  ol.refs li{margin-bottom:6px}
+</style>
+</head>
+<body><div class="page">
+
+<div class="kicker">ニュースと研究ノート ・ 圏論的統一</div>
+<h1 class="headline">Forb と Mandelbrot 集合: 定理ではなく類推</h1>
+<div class="deck">6月の記事は双関手が Forb と Mandelbrot 境界の飽和を同じ現象の裏表だと示したと書いた。OP11 は撤回。双関手は同じ対に二つの値を与え、創発同型は成立していない。</div>
+<div class="byline">2026年6月25日 ・ 2026年12月24日改訂 ｜ <a href="../../News/Forb_News_Unification.html">English</a></div>
+
+<p>6月の記事は双関手 B: SurfCSS<sup>op</sup> × Parabolic<sup>op</sup> → Trans、Mandelbrot 集合と共有する四段階のパイプライン、「65,536 事例で検証した ∂ の自然性」を発表した。</p>
+<p><strong>撤回（OP11 = Withdrawn）。</strong>双関手は同じ対に別の二つの値（Forb 側 D_C、Mandelbrot 側 π）を割り当てるので定義されていない。検証数は 70,536 と 65,536 で食い違っていた。創発同型は、定義されていない圏の中のスケッチだった。OP11 文書は構造的類推のノートに縮めた。</p>
+<div class="highlight-box"><strong>OP11 に残るもの:</strong> 超越性の二分法（Theorem 2.1: D_C = log₂|𝔉|/k は |𝔉| が2の冪なら有理、でなければ超越、Gelfond–Schneider。以前の Conjecture 6.2 は |𝔉| = 16、k = 4、D_C = 1 で反例）と、修正した Klebanoff 指数 N(ε)·√ε → π（c = 1/4 + ε）。以前の N(ε)·ε → π は c = −3/4 + iε の首の式だった。</div>
+<p>Mandelbrot との比較は類推にすぎない。圏論的統一は主張せず、未解決問題は撤回のままとする。</p>
+
+<h2>参考文献</h2>
+<ol class="refs">
+  <li>UOTA, S. (2026). <em>Boundary Saturation and Transcendental Emergence</em>（改訂版: 類推ノート）。</li>
+  <li>Klebanoff, A.D. (2001). π in the Mandelbrot set. <em>Fractals</em> 9(4), 393–402.</li>
+</ol>
+
+<div class="footer">Forb ニュース ・ ニュースと研究ノート ・ 圏論的統一 ・ 2026年12月24日改訂。数値: data/CANONICAL_DATA.md ／ 状態: data/op_status.json</div>
+</div></body></html>

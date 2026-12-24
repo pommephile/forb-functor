@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>機械学習</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Georgia,serif;background:#fafafa;color:#111;font-size:15px;line-height:1.78}
+  .page{max-width:820px;margin:0 auto;background:white;padding:60px 72px 80px;border-left:1px solid #e0e0e0;border-right:1px solid #e0e0e0;min-height:100vh}
+  .kicker{font-family:Arial,sans-serif;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#1a6a8a;font-weight:700;margin-bottom:14px}
+  .headline{font-size:24px;font-weight:700;line-height:1.3;color:#0a0a0a;margin-bottom:6px}
+  .deck{font-size:15px;color:#555;margin-bottom:20px;font-style:italic;line-height:1.5}
+  .byline{font-family:Arial,sans-serif;font-size:12px;color:#777;margin-bottom:28px;border-bottom:1px solid #ddd;padding-bottom:10px}
+  p{margin-bottom:14px;text-align:justify}
+  .pullquote{font-size:17px;font-style:italic;color:#1a6a8a;text-align:center;margin:26px 0;padding:14px 30px;line-height:1.5}
+  .highlight-box{background:#f5f9fc;border-left:3px solid #1a6a8a;padding:14px 18px;margin:18px 0;font-size:14px}
+  .sidenote{font-size:13px;color:#888;font-style:italic;margin:16px 0}
+  .footer{font-family:Arial,sans-serif;font-size:11px;color:#999;text-align:center;margin-top:40px;padding-top:16px;border-top:1px solid #eee}
+  table{border-collapse:collapse;margin:14px 0;width:100%;font-size:13px}
+  th{background:#1a1a2e;color:#e0e0e0;padding:6px 8px;text-align:left;font-weight:normal}
+  td{padding:5px 8px;border-bottom:1px solid #ddd}
+  ol.refs{font-size:12px;color:#666;margin-top:24px;padding-left:20px}
+  ol.refs li{margin-bottom:6px}
+</style>
+</head>
+<body><div class="page">
+
+<div class="kicker">ニュースと研究ノート ・ 機械学習</div>
+<h1 class="headline">撤回された実験: サブワード分割 LLM での Forb 制約付き復号</h1>
+<div class="deck">以前の記事は「制約付き実行は違反率79.7%で失敗し、理論を証明した」と書いた。実験は撤回。指標が循環的で、正しいマスクなら0%になるはずだった。</div>
+<div class="byline">2026年6月25日 ・ 2026年12月24日改訂 ｜ <a href="../../News/Forb_News_LLM.html">English</a></div>
+
+<p>以前の記事は、トークン水準の禁止 bigram マスクを使うと小さな指示追従モデルの生成 bigram の79.7%が禁止に違反した（制約なしは76.6%）と報告し、「理論を証明する制御された失敗」と呼んだ。</p>
+<p><strong>測定は撤回する。</strong>この統計は、マスクが禁じる禁止集合に属する生成 bigram の割合を数えていた。マスクを数え手と同じ分割で適用すれば、この割合は<strong>構成上つねに0%</strong>になる。全プロンプトを合算した6月の数は制約あり180/240 = 75.0%、制約なし76.6%で、増えてはいない。コーパスのトークン数113,404は記載の10.8M文字コーパスと合わず、マスク用コーパスは学習データではなくサンプルだった。</p>
+<div class="highlight-box"><strong>状態。</strong>OP7（特徴圧縮による LLM 復号）は <strong>Open</strong>。改訂ノートに残すのは、撤回、正しいトークン水準マスクなら禁止 bigram は0本という定義上の事実、サイズの算術（順序付きトークン対 128,256² = 16,449,601,536）、有効な再測定のための7項目チェックリストだけ。</div>
+<p>親論文も、bigram マスクが安全や真実の保証になるとは主張しない。それは形式水準のハードマスク（DEFINITIONAL、Finding 9）である。</p>
+
+<h2>参考文献</h2>
+<ol class="refs">
+  <li>UOTA, S. (2026). <em>Forb-Constrained Decoding on Subword-Tokenized LLMs: A Methodological Note and Retraction.</em></li>
+  <li>UOTA, S. (2026). <em>The Forbidden Pattern Functor</em>（§6.5）。</li>
+</ol>
+
+<div class="footer">Forb ニュース ・ ニュースと研究ノート ・ 機械学習 ・ 2026年12月24日改訂。数値: data/CANONICAL_DATA.md ／ 状態: data/op_status.json</div>
+</div></body></html>

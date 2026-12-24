@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>禁止パターン関手: サーベイ（2026年12月24日改訂）</title>
+<style>
+  :root {
+    --bg: #fafaf8; --text: #1a1a1a; --header-bg: #1a1a2e;
+    --header-text: #e0e0e0; --box-border: #2d2d44; --box-bg: #f0f0f4;
+    --table-header: #1a1a2e; --table-header-text: #e0e0e0;
+  }
+  body { font-family: Georgia, 'Times New Roman', serif; font-size: 16px; line-height: 1.7;
+         color: var(--text); background: var(--bg); max-width: 800px; margin: 0 auto; padding: 2em 1.5em; }
+  h1 { font-size: 1.7em; text-align: center; margin: 1.2em 0 0.2em; color: var(--header-bg); }
+  h2 { font-size: 1.25em; margin: 2em 0 0.5em; padding-bottom: 0.15em; border-bottom: 2px solid var(--header-bg); color: var(--header-bg); }
+  h3 { font-size: 1.05em; margin: 1.3em 0 0.3em; color: #333; }
+  .paper-meta { text-align: center; color: #666; font-size: 0.9em; margin-bottom: 2em; }
+  .abstract { background: #f8f8f6; border-left: 3px solid var(--header-bg); padding: 0.9em 1.1em; margin: 1.2em 0; font-size: 0.93em; }
+  .abstract strong { display: block; margin-bottom: 0.2em; }
+
+  .box { margin: 1em 0; padding: 0.8em 1em; border-left: 4px solid var(--box-border); background: var(--box-bg); position: relative; }
+  .box .tag { position: absolute; top: 0; right: 0; font-size: 0.65em; font-family: sans-serif; text-transform: uppercase; letter-spacing: 0.04em; padding: 0.12em 0.4em; color: white; }
+  .theorem { border-left-color: #1a1a6b; } .theorem .tag { background: #1a1a6b; }
+  .finding { border-left-color: #8b4513; } .finding .tag { background: #8b4513; }
+  .definition { border-left-color: #6b4e1a; } .definition .tag { background: #6b4e1a; }
+  .box .title { font-weight: bold; display: block; margin-bottom: 0.2em; }
+
+  .math { font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic; }
+  .math-block { display: block; text-align: center; margin: 0.8em 0; font-size: 1.03em; }
+  table { border-collapse: collapse; margin: 0.8em 0; width: 100%; font-size: 0.88em; }
+  th { background: var(--table-header); color: var(--table-header-text); padding: 0.4em 0.5em; text-align: left; font-weight: normal; }
+  td { padding: 0.35em 0.5em; border-bottom: 1px solid #ddd; }
+  tr:nth-child(even) { background: #f5f5f2; }
+
+  .diagram { text-align: center; margin: 1em 0; font-family: monospace; font-size: 0.82em; line-height: 1.45; white-space: pre; background: #f8f8f6; padding: 0.7em; }
+  .refs { font-size: 0.85em; } .refs li { margin-bottom: 0.2em; }
+  .paper-footer { text-align: center; color: #888; font-size: 0.78em; margin-top: 3em; padding-top: 1em; border-top: 1px solid #ddd; }
+  .check { color: #1a6b1a; }
+</style>
+</head>
+
+<body>
+
+<h1>禁止パターン関手</h1>
+<h2 style="text-align:center; font-weight:normal; font-size:1.05em; border:none; color:#555;">
+普遍的な制約抽出のサーベイ — 2026年12月24日改訂
+</h2>
+
+<p class="paper-meta">
+Shin UOTA<br>
+2026年6月25日 ・ 2026年12月24日改訂
+</p>
+
+<div class="abstract">
+<strong>要旨</strong>
+<p>
+禁止パターン関手（<span class="math">UniForb, BiForb: CSS → BoolAlg</span>）は、コーパスに一度も現れないパターンを数え上げることで、任意の組合せ記号体系からブール制約を抽出する。この改訂は6月のサーベイを置き換える。6月版はその後撤回された結果を多数引いていた。残るのは: (1) Cantor 次元 <span class="math">D<sub>C</sub> = log₂|𝔉|/k</span> は <span class="math">|𝔉|</span> が2のべきのとき有理、それ以外は超越（Theorem 1、OP10、Gelfond–Schneider の仮定の下）；(2) 余代数・有向 bigram グラフ・FCA は同じ禁止 bigram 集合の三つの記述（親論文 Theorem 4.1）で、Dowker 複体はその同値に含まれない；(3) 正本データ: BOC/CLOC 化学 1億2368万化合物、r-vector 128中111観測・17不在（UniForb）、SMARTS 43本。英語音素配列 cmudict 126,038語綴り、音素39、禁止 bigram 250（16.4%）；(4) 再計算したグラフ不変量: BOC の許容 bigram グラフは頂点111・辺362・サイクル階数252。英語は頂点39・非ループ辺700・サイクル階数662、de Bruijn の連結成分数 β₀ = (1, 1, 260, 5,358, 25,362)（k = 2…6）；(5) 禁止 k-gram が定めるのは strictly local (SL<sub>k</sub>) の類で LT<sub>k</sub> ではない。局所性の地平は経験的な要約であって全コーパスの定理ではない。6月版の ∂ の自然性、双関手 <span class="math">B</span> と「Emergence 同型」、β₂ = 7,130 の空隙数と「28.6倍の増幅」、「LT₃」という位置づけ、「四つの例外なし音素規則」、Theorem 4（特徴次元の下界）は撤回または降格した。§3 と OP 表を見よ。
+</p>
+</div>
+
+<h2>1. はじめに</h2>
+<p>
+親論文 [8] は、組合せ記号体系（CSS）— 有限の記号集合、2値の特徴符号化、有限の観測コーパス — を、一度も現れない特徴パターンのブール代数へ移す。観測 bigram の対象には三つの同値な記述がある: 観測遷移の余代数、有向 bigram グラフ <span class="math">D<sub>C</sub></span>、bigram–特徴の incidence 関係の形式概念格子。最小の空外延属性集合がちょうど最小の禁止制約である（親論文 Theorem 4.1、Proposition 4.7）。6月のサーベイはさらに Dowker 複体による第四の位相的等価を主張したが、撤回する。Dowker 複体は別の対象で、bigram 集合と同値ではない（親論文 §4.2）。
+</p>
+<p>
+禁止 k-gram の制約は <em>strictly local</em> (SL) の条件で、McNaughton–Papert (1971) の記述した類である。locally testable (LT) の階層は別の、より厳しい階層で、6月の「LT<sub>k</sub>」という呼び方と「局所性の地平は定理」という読みは下で直す。
+</p>
+
+<h2>2. 超越的な次元（OP10）</h2>
+<!-- OP10 -->
+<div class="box theorem">
+<div class="title">Theorem 1（超越性の二分法 — OP10） <span class="status status-deductive">DEDUCTIVE</span></div>
+<p>
+禁止集合 <span class="math">𝔉 ⊆ {0,1}ⁿ</span> と非凍結の次元数 <span class="math">k &gt; 0</span> を持つ CSS について、<span class="math">|𝔉|</span> が正の整数で Gelfond–Schneider が適用できると仮定する。
+</p>
+<p>
+<span class="math">D<sub>C</sub>(𝔉) = log₂|𝔉|/k</span> が有理であることと <span class="math">|𝔉|</span> が2のべきであることは同値。それ以外では超越である。代数的無理数には決してならない。
+</p>
+<p>
+<em>証明の概略。</em> <span class="math">D<sub>C</sub> = p/q</span> が有理なら <span class="math">|𝔉| = 2<sup>kp/q</sup></span> は2のべき。<span class="math">D<sub>C</sub></span> が代数的無理数なら Gelfond–Schneider により <span class="math">2<sup>k·D<sub>C</sub></sup> = |𝔉|</span> が超越となり <span class="math">|𝔉| ∈ ℕ</span> と矛盾。∎
+</p>
+</div>
+<p>
+BOC/CLOC 化学では <span class="math">|𝔉| = 17</span>、<span class="math">k = 5</span>（凍結ビットは α_CH = 1 と ε_LU = 0）で、<span class="math">D<sub>C</sub> = log₂(17)/5 ≈ 0.8175</span>。17 が2のべきでないので超越である。
+</p>
+
+<table>
+<tr><th>|𝔉|</th><th>k</th><th>D_C</th><th>2のべき?</th><th>分類</th></tr>
+<tr><td>17</td><td>5</td><td>0.817493…</td><td>いいえ</td><td>超越</td></tr>
+<tr><td>63</td><td>6</td><td>0.996213…</td><td>いいえ</td><td>超越</td></tr>
+<tr><td>3</td><td>2</td><td>0.792481…</td><td>いいえ</td><td>超越</td></tr>
+<tr><td>4</td><td>2</td><td>1.000000</td><td>2²</td><td>有理</td></tr>
+<tr><td>8</td><td>3</td><td>1.000000</td><td>2³</td><td>有理</td></tr>
+</table>
+
+<div class="box finding">
+<div class="title">「生成性」に関する注</div>
+<p>
+6月のサーベイは「ほとんどすべての CSS が超越的な Cantor 次元を生む」と可算・非可算の議論で書いたが、その議論は誤り（<span class="math">log₂(m)/k</span> の値の集合は可算）。親論文の撤回した Conjecture 6.2（<span class="math">D<sub>C</sub>(Forb<sub>∞</sub>)</span> は常に超越）には反例 <span class="math">|𝔉| = 16</span>、<span class="math">k = 4</span>、<span class="math">D<sub>C</sub> = 1</span> がある。二分法そのもの（Theorem 1）は影響を受けない。
+</p>
+</div>
+
+<h2>3. 撤回: Mandelbrot との統一（OP11）</h2>
+<!-- OP11 -->
+<p>
+6月のサーベイは次のように示した: 境界作用素 ∂ は surface 飽和 CSS 上の自然変換（65,536 事例で検証）、四段階のパイプライン、双関手 <span class="math">B: SurfCSS<sup>op</sup> × Parabolic<sup>op</sup> → Trans</span>、そして「創発」対象の同型。すべて撤回する（OP11 = Withdrawn）。双関手は同じ対に二つの値を与え、「検証」の数は食い違い（70,536 対 65,536）、Emergence 圏はスケッチにすぎない。OP11 文書に残るのは一つの算術定理（Theorem 2.1、Theorem 1 と同じ二分法）と、修正した Klebanoff 指数（<span class="math">N(ε)·√ε → π</span>、c = 1/4 + ε）だけである。Mandelbrot との比較は類推にとどまる。
+</p>
+
+<h2>4. グラフ不変量（OP3、Conjectural）</h2>
+<!-- OP3 -->
+<p>
+再計算した数（コード: <code>scripts/recompute_topology.py</code>、cmudict master のスナップショット）は次のとおり。
+</p>
+<table>
+<tr><th>グラフ</th><th>|V|</th><th>|E|</th><th>β₀</th><th>サイクル階数 / β₁</th><th>出所</th></tr>
+<tr><td>BOC/CLOC の許容 bigram グラフ</td><td>111</td><td>362</td><td>1</td><td>252</td><td>Q₇ の誘導部分グラフ（二部）、362 − 111 + 1</td></tr>
+<tr><td>英語の許容 bigram グラフ</td><td>39</td><td>700</td><td>1</td><td>662</td><td>cmudict、非ループ無向辺700。G₂ 多重グラフは 1,233</td></tr>
+</table>
+<p>
+以前の英語の <span class="math">β₂ = 7,130</span>、「2D-rich 対 1D-rich」の相補性、「28.6倍の増幅」、二部でないグラフの旗複体で計算した Betti 数はすべて撤回する。「文法表現度」<span class="math">G = log₂(β₁+1)·R/|S|</span> は検証済みの指標ではなく記述的なスコアで、<span class="math">R</span> は領域ごとに一様に定義されていない。再計算した行は BOC が <span class="math">G = 0.144</span>（β₁ = 252、R = 2、|S| = 111）、英語が <span class="math">G = 1.053</span>（β₁ = 1,233、G₂ 多重グラフ）または 0.961（単純グラフのサイクル階数 662）。原子 E1、標準模型、原子核の行は6月から持ち越しで未検証と記す（位相論文 §2.3）。OP3 は Conjectural のまま。
+</p>
+
+<h2>5. 局所性の列（OP12、Open）</h2>
+<!-- OP12 -->
+<p>
+cmudict（綴り126,038語、音素39、音素トークン800,114）の de Bruijn グラフ G<sub>k</sub> は次のとおり。
+</p>
+<table>
+<tr><th>k</th><th>|V_k|</th><th>|E_k|</th><th>β₀</th><th>β₁</th><th>β₁/|V|</th><th>β₀ の k−1 比</th></tr>
+<tr><td>2</td><td>39</td><td>1,271</td><td>1</td><td>1,233</td><td>31.62</td><td>—</td></tr>
+<tr><td>3</td><td>1,271</td><td>17,719</td><td>1</td><td>16,449</td><td>12.94</td><td>1.00</td></tr>
+<tr><td>4</td><td>17,719</td><td>77,824</td><td>260</td><td>60,365</td><td>3.41</td><td>260.00</td></tr>
+<tr><td>5</td><td>77,824</td><td>126,557</td><td>5,358</td><td>54,091</td><td>0.70</td><td>20.61</td></tr>
+<tr><td>6</td><td>126,557</td><td>114,728</td><td>25,362</td><td>13,533</td><td>0.11</td><td>4.73</td></tr>
+</table>
+<p>
+6月のしきい値の約束（θ = 5、β₀(G<sub>k+1</sub>)/β₀(G<sub>k</sub>) > θ の最初の k）では最初の跳びは 3 → 4 の260倍で、地平は k = 3 と要約される（これは「LT」の主張ではない。禁止 k-gram は SL<sub>k</sub> を与える）。比は単調でなく、k = 5、6 の連結成分数は短い語の末尾 n-gram に支配されている。帰無モデルがなければ、跳びを言語構造に帰すことはできない。OP12 は Open。（以前の「LT₃」という語と9.2倍の値は、粗い計算からのもので退けた。）
+</p>
+
+<h2>6. 特徴次元（OP2、Conjectural）</h2>
+<!-- OP2 -->
+<p>
+証明された下界はない。初等的なこと: 特徴写像 <span class="math">F: S → {0,1}ⁿ</span> が単射ならすべての制約は保存され、単射には <span class="math">n ≥ ⌈log₂|S|⌉</span> が要る。より小さい <span class="math">n</span> で全制約を保存できるかは、禁止集合が射影で分離できるかそのもので、未解決である（OP2、Conjectural）。6月の「Theorem 4」（三項目の「特徴次元の下界」を含む）は定理として撤回する。6ビット→7ビットの実測の跳びの表は不完全な走査からのもので再現しない。別に、6月の音素符号化は C/V ビットと「marker」ビットの両方を数えて7ビットと書いていた。marker は C/V の重複で削除した（6ビット）。
+</p>
+
+<h2>7. 未解決問題の状態表</h2>
+<p>
+唯一の正本: <code>data/op_status.json</code>。すべての HTML が一致しなければならず、<code>scripts/verify_op_consistency.py</code> が検査する。局所性の地平の問題は <strong>OP12</strong>。Chomsky 階層の問題は親論文どおり OP4 と番号づける。以前の番号付けは置き換えた。
+</p>
+<table>
+<tr><th>OP</th><th>問題</th><th>状態</th></tr>
+<tr><td>OP1</td><td>収束定理</td><td>Resolved</td></tr>
+<tr><td>OP2</td><td>特徴次元の下界（単射で足りる。下界は予想）</td><td>Conjectural</td></tr>
+<tr><td>OP3</td><td>Betti 数 → 文法表現度</td><td>Conjectural</td></tr>
+<tr><td>OP4</td><td>Chomsky 階層との接続</td><td>Open</td></tr>
+<tr><td>OP5</td><td>n-gram への拡張（k ≥ 2）</td><td>Open</td></tr>
+<tr><td>OP6</td><td>タンパク質ドメインの禁止対</td><td>Unimplemented</td></tr>
+<tr><td>OP7</td><td>特徴圧縮による LLM 復号（6月の実験は撤回）</td><td>Open</td></tr>
+<tr><td>OP8</td><td>LLM の位相的指紋</td><td>Open</td></tr>
+<tr><td>OP9</td><td>神経プルーニング／自由エネルギーの統一</td><td>Open</td></tr>
+<tr><td>OP10</td><td>超越性の必要十分条件</td><td>Resolved</td></tr>
+<tr><td>OP11</td><td>Forb–Mandelbrot の圏論的統一</td><td>Withdrawn</td></tr>
+<tr><td>OP12</td><td>局所性の地平（de Bruijn β₀ 列）</td><td>Open</td></tr>
+</table>
+
+<h2>8. 応用と範囲</h2>
+<table>
+<tr><th>領域</th><th>規模</th><th>状態／結果</th></tr>
+<tr><td>BOC/CLOC 化学（UniForb）</td><td>1億2368万化合物</td><td>r-vector 128中111観測・17不在、SMARTS 43本、ブール公理2本（公理A: α_CH = 1 ⇒ ν_π = 1 ∨ ε_LU = 1）。実証。</td></tr>
+<tr><td>英語音素配列（BiForb）</td><td>綴り126,038語（cmudict）、音素39</td><td>順序付き bigram 1,521中250禁止（16.4%）。例外なしの特徴規則は主張しない（各候補に例外がある: トークン数で HH+C 234、ZH+無声閉鎖音 3、T+SH 10、D+SH 42）。実証。</td></tr>
+<tr><td>ペアノ算術（集合値、別構成）</td><td>Π₁ 文36本</td><td>選んだ方式で r_min(PA) ≤ 25、順位25が Con(PA)。PA ノート参照。</td></tr>
+<tr><td>Proto-Elamite</td><td>CDLI タブレット1,585枚</td><td>期待頻度 ≥ 1 のスクリーンを通る禁止 bigram 503本、記号のクラスタ22個。多重検定を補正した有意性の主張ではない。</td></tr>
+<tr><td>原子 E1、原子核図表、標準模型</td><td>—</td><td>6月の塔の数は撤回（規則から作ったコーパス、保存量の行の誤り）。塔は探索的ノート。実証結果ではない。</td></tr>
+<tr><td>タンパク質ドメイン（Pfam）</td><td>7ドメイン（試作）</td><td>OP6 Unimplemented（パイプラインは設計だけ）。</td></tr>
+</table>
+
+<h2>9. 限界</h2>
+<ul>
+<li>サーベイは各論文の代わりにならない。撤回は要旨、§3、§4 にある。</li>
+<li>英語の結果は一つの辞書（cmudict）による。言語間の検証はしていない。</li>
+<li>de Bruijn の局所性の列には帰無モデルがない。OP12 は Open。</li>
+<li>Mandelbrot との類推の背後に定理はない（OP11 Withdrawn）。</li>
+<li>超越性の定理は Gelfond–Schneider と算術的な仮定（k > 0、|𝔉| が正、Gelfond–Schneider が適用可能）に依存する。</li>
+</ul>
+
+<h2>参考文献</h2>
+<ol class="refs">
+  <li>Baker, A. (1966). Linear forms in the logarithms of algebraic numbers. <em>Mathematika</em> 13, 204–216.</li>
+  <li>Gelfond, A.O. &amp; Schneider, T. (1934). On the transcendence of certain numbers.</li>
+  <li>Klebanoff, A.D. (2001). π in the Mandelbrot set. <em>Fractals</em> 9(4), 393–402.</li>
+  <li>Lindemann, F. (1882). Über die Zahl π. <em>Mathematische Annalen</em> 20, 213–225.</li>
+  <li>Mandelbrot, B.B. (1982). <em>The Fractal Geometry of Nature.</em> W.H. Freeman.</li>
+  <li>McNaughton, R. &amp; Papert, S. (1971). <em>Counter-Free Automata.</em> MIT Press.</li>
+  <li>Shannon, C.E. (1948). A Mathematical Theory of Communication. <em>Bell System Technical Journal</em> 27, 379–423.</li>
+  <li>UOTA, S. (2026a). The Forbidden Pattern Functor. <em>Manuscript.</em></li>
+  <li>UOTA, S. (2026b). Boundary Saturation and Transcendental Emergence. <em>Manuscript.</em> [OP10+OP11]</li>
+  <li>UOTA, S. (2026c). Topological Signatures of Constraint Spaces. <em>Manuscript.</em> [OP3+OP12]</li>
+  <li>UOTA, S. (2026d). The Forb Functor Tower. <em>Manuscript.</em> [Tower]</li>
+  <li>UOTA, S. (2026e). Forb on Peano Arithmetic. <em>Manuscript.</em> [Forb(PA)]</li>
+</ol>
+
+<div class="paper-footer">
+サーベイ ・ 2026年12月24日改訂: 撤回を除き、数は data/CANONICAL_DATA.md と scripts/recompute_topology.py による。<br>
+OP 状態: data/op_status.json（OP2 Conjectural、OP3 Conjectural、OP12 Open、OP11 Withdrawn、OP10 Resolved）。
+</div>
+
+<div class="nav-links" style="font-family:Arial,sans-serif;font-size:11px;color:#999;text-align:center;margin-top:12px;">
+<a href="../Forb_Survey.html">English</a> ·
+<a href="Forbidden_Pattern_Functor.html">親論文</a> · <a href="Forb_Topological_Grammar.html">位相</a> · <a href="Forb_LLM_Constrained_Decoding.html">LLM ノート</a> · <a href="Forb_PA_Godel.html">PA ノート</a> · <a href="Forb_Functor_Tower.html">塔</a> · <a href="OP11_Categorical_Unification.html">OP11 ノート</a>
+</div>
+
+</body>
+</html>

@@ -30,6 +30,12 @@ Sizes below are file size in KiB rounded down.
 | `News/Forb_News_PA_Encoding.html` | 4KB |
 | `News/Forb_News_Topology.html` | 3KB |
 
+## Japanese edition (ja/)
+
+- `ja/` — Japanese translations of the 7 papers, same filenames as the English originals.
+- `ja/News/` — Japanese translations of the 7 News pages.
+- English is the canonical text; every ja page links back to its English original and every English page now links to its Japanese version.
+
 ## Checks
 
 - `python3 scripts/verify_op_consistency.py` — every OP status mention in all 14 HTML files is checked against `data/op_status.json`.

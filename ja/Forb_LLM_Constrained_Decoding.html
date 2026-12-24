@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>サブワード分割 LLM での Forb 制約付き復号: 方法論ノートと撤回</title>
+<style>
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    max-width: 760px;
+    margin: 40px auto;
+    padding: 0 20px;
+    line-height: 1.65;
+    color: #1a1a1a;
+    background: #fff;
+    font-size: 15px;
+  }
+  h1 { font-size: 1.55em; text-align: center; margin-bottom: 4px; font-weight: normal; }
+  h2 { font-size: 1.25em; margin-top: 2em; border-bottom: 1px solid #2c3e50; padding-bottom: 4px; color: #2c3e50; }
+  h3 { font-size: 1.08em; margin-top: 1.5em; color: #2c3e50; }
+  .paper-meta { text-align: center; color: #555; margin-bottom: 36px; font-size: 0.9em; }
+  .abstract { margin: 24px 40px; padding: 16px 20px; border-left: 3px solid #2c3e50; background: #f8f9fa; font-size: 0.94em; }
+
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.88em; }
+  th { background: #2c3e50; color: #fff; padding: 8px 10px; text-align: left; font-weight: normal; }
+  td { padding: 7px 10px; border-bottom: 1px solid #ddd; }
+  tr:nth-child(even) td { background: #f8f9fa; }
+
+  .theorem, .definition, .proposition, .corollary, .finding, .conjecture {
+    margin: 18px 0; padding: 14px 18px; border-left: 4px solid #2c3e50;
+    background: #f8f9fa;
+  }
+  .definition { border-left-color: #2980b9; }
+  .theorem { border-left-color: #c0392b; }
+  .finding { border-left-color: #2980b9; }
+  .conjecture { border-left-color: #bdc3c7; }
+
+  .theorem .label, .definition .label, .finding .label, .conjecture .label {
+    font-weight: bold; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  .theorem .label { color: #c0392b; }
+  .definition .label { color: #2980b9; }
+  .finding .label { color: #2980b9; }
+  .conjecture .label { color: #95a5a6; }
+
+  .status-tag {
+    display: inline-block; font-size: 0.72em; font-weight: bold; padding: 2px 7px;
+    border-radius: 3px; margin-left: 8px; vertical-align: middle;
+    letter-spacing: 0.3px;
+  }
+  .status-DEDUCTIVE    { background: #d4efdf; color: #1e8449; }
+  .status-EMPIRICAL    { background: #fef9c3; color: #7d6608; }
+  .status-STRUCTURAL   { background: #d6eaf8; color: #2471a3; }
+  .status-DEFINITIONAL { background: #fdebd0; color: #b9770e; }
+  .status-CONJECTURAL  { background: #eaeded; color: #566573; }
+
+  .math-block { margin: 14px 30px; padding: 12px 16px; background: #fafafa; border: 1px solid #e0e0e0;
+    font-family: 'Courier New', Courier, monospace; font-size: 0.88em; line-height: 1.55;
+    overflow-x: auto; white-space: pre; }
+  .math-inline { font-family: 'Courier New', Courier, monospace; font-size: 0.92em; }
+
+  .limitations-box { margin: 18px 0; padding: 14px 18px; border: 1px solid #bdc3c7; background: #fdfdfd; }
+  .limitations-box .label { font-weight: bold; color: #7f8c8d; font-size: 0.85em; text-transform: uppercase;
+    letter-spacing: 0.5px; margin-bottom: 6px; }
+
+  sup { font-size: 0.78em; }
+  .ref-list { font-size: 0.88em; }
+  .ref-list li { margin-bottom: 6px; }
+
+  .footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid #ccc; font-size: 0.78em; color: #888; text-align: center; }
+
+  @media print { body { font-size: 11pt; } }
+</style>
+</head>
+
+<body>
+
+<h1>サブワード分割 LLM での Forb 制約付き復号</h1>
+<div style="text-align:center;font-size:1.05em;color:#2c3e50;margin-bottom:4px;">
+方法論ノート と 2026年6月の主張の撤回
+</div>
+<div class="paper-meta">
+Shin UOTA<br>
+2026年6月 ・ 2026年12月24日改訂・撤回
+</div>
+
+<div class="abstract">
+<strong>要旨。</strong>
+6月版は、小さな指示追従モデル（Llama-3.2-3B-Instruct）にトークン水準の禁止 bigram マスクを当てた実験を報告し、制約付き復号は「失敗」して違反率 79.7% になり、これが「理論を証明する」と結論した。<strong>その測定は撤回する。</strong>違反率の統計は、マスクが禁じる禁止集合に属する生成 bigram の割合を数えていた。正しい実装なら 0% になるはずのものである。79.7% という報告は、モデルの性質ではなく実装か再トークン化の誤りを示す。さらに報告された率はプロンプトごとに平均しており（合算すると 75.0% < 76.6%）、コーパスのトークン数 113,404 は記載の 10.8M 文字コーパスと合わず、「学習コーパス」は学習データではなくサンプルコーパスだった。この改訂が残すのは、(a) 撤回、(b) 正しく適用したトークン ID 水準のマスクなら違反は構成上 0 になるという定義上の事実、(c) 組合せの数え上げ、(d) 有効な再測定のためのチェックリストだけである。6月の結果が Forb 理論を支持するという主張はしない。
+</div>
+
+<div class="finding">
+<div class="label">訂正注（2026年12月24日）</div>
+<p>
+撤回: 報告された違反率（制約あり 79.7% 対 制約なし 76.6%、プロンプト別の表）、「制御された失敗」と「位相転移」の主張、語レベルの対比（Alice in Wonderland、1,046 語の語彙で違反 0%・出力は「coherent」）、コーパス統計（113,404 トークン、2,892 の活性トークン、8,332,577 の禁止 bigram）、サンプルコーパスを「学習コーパス」と呼んだこと、題名の「and Why That Proves the Theory」。OP7（特徴圧縮による LLM 復号）は <code>data/op_status.json</code> で <strong>Open</strong> になった。有効な実験は記録されていない。
+</p>
+</div>
+
+<h2>1. 何が主張され、どこが成り立たないか</h2>
+<ol>
+<li><strong>指標の循環。</strong>6月版は、生成 bigram <span class="math-inline">(t<sub>i</sub>, t<sub>i+1</sub>)</span> が <span class="math-inline">Forb<sub>bigram</sub>(C)</span> に属する割合を数えていた。<span class="math-inline">(t<sub>prev</sub>, t) ∈ Forb<sub>bigram</sub>(C)</span> を満たす候補 <span class="math-inline">t</span> のロジットを −∞ にするなら、制約付きの bigram は<em>構成上</em>その集合を避け、率は必ず 0% になる。0 でない率は、マスクと数え手が分割について食い違っている（例: 出力を別の tokeniser で再分割した）、マスクが適用されていない、数え手が別の集合を数えている、のいずれかである。どれも実装の誤りで、モデルについての証拠ではない。</li>
+<li><strong>合算。</strong>プロンプトごとの割合を平均すると 79.7%、総数で合算すると <span class="math-inline">180/240 = 75.0%</span>（制約なしは 76.6%）。「平均 79.7% > 76.6%」の対比は平均の取り方に依存し、撤回した表ではプロンプト4も悪化していた（61.0% → 78.0%）——筋が通らない。</li>
+<li><strong>コーパス規模。</strong>WikiText-2 の訓練分割は約 10.8M 文字。113,404 トークンという数は Llama の BPE では合わない（数十万〜数百万トークンになるはず）。統計は撤回する。</li>
+<li><strong>コーパスの呼び名。</strong>マスクを作るのに使ったコーパスは別のサンプルで、Llama-3.2-3B の学習データではない。</li>
+<li><strong>二点で位相転移にはならない。</strong>語レベルとトークンレベルの各1回、グラフの連結性や浸透の測定なしでは位相転移の主張は支えられない。</li>
+<li><strong>パラメータの誤り。</strong>以前の本文は対の空間を「高々 2<sup>128</sup>」と書いた。語彙 128,256 なら順序付きトークン対は <span class="math-inline">128,256² = 16,449,601,536</span>（約 1.6×10<sup>10</sup>）、活性集合の大きさ <span class="math-inline">m</span> なら <span class="math-inline">m²</span> である。</li>
+</ol>
+
+<h2>2. 実際に導けること</h2>
+<div class="theorem">
+<div class="label">命題 1 — マスクの正しさは定義である <span class="status-tag status-DEFINITIONAL">DEFINITIONAL</span></div>
+<p>
+<span class="math-inline">C</span> をトークン ID 上のコーパスとし、<span class="math-inline">F(C)</span> を <span class="math-inline">C</span> での出現数が 0 の順序付きトークン ID 対の集合とする。トークン <span class="math-inline">t</span> の後で <span class="math-inline">(t, u) ∈ F(C)</span> の <span class="math-inline">u</span> すべてに確率 0 を割り当てる復号器は、隣接するどの対も <span class="math-inline">F(C)</span> に属さない出力を生む。これはマスクについてのトートロジーであり、経験的な知見ではない。<span class="math-inline">F(C)</span> の定義に使ったのと同じ分割についてのみ成り立つ。
+</p>
+</div>
+<p>
+自明でない問いは経験的である。各段階でマスクが<em>確率の質量</em>をどれだけ落とすか、残った台で流暢な文が作れるか、制約付き標本が学習済みモデルと比べてどうか。6月版はどれも有効な指標で測っていなかった。
+</p>
+
+<h2>3. サイズの算術</h2>
+<table>
+<tr><th>量</th><th>値</th></tr>
+<tr><td>語彙サイズ（Llama-3.2 tokeniser、記載の値）</td><td>128,256</td></tr>
+<tr><td>順序付きトークン ID 対（全語彙）</td><td>128,256² = 16,449,601,536</td></tr>
+<tr><td>活性トークン ID <span class="math-inline">m</span> 上の順序付き対</td><td><span class="math-inline">m²</span></td></tr>
+<tr><td>禁止の割合（<span class="math-inline">T</span> トークンのコーパスが高々 <span class="math-inline">T−1</span> 種類の bigram しか実現しないなら）</td><td>≥ 1 − (T−1)/128,256²</td></tr>
+</table>
+<p>
+最後の行は不等式であって測定ではない。トークン水準のマスクが自然言語のサンプルコーパスで対の空間のごく近くまでを禁じ得ることを示す（特徴水準の圧縮を試みるならその動機になる）。6月版の具体的な数は撤回する。
+</p>
+
+<h2>4. 有効な再測定の必要条件（チェックリスト）</h2>
+<ol>
+<li>分割を一つに固定する（モデル自身の tokeniser）。コーパスと生成出力のトークン ID をその分割で記録する。</li>
+<li>指標を走らせる前に決める: <span class="math-inline">ρ = #{i : (t<sub>i</sub>, t<sub>i+1</sub>) ∈ F(C)} / #{i}</span>。<span class="math-inline">F(C)</span> は禁止集合で、<em>マスクが使う集合と同じもの</em>。ダミー出力で、マスクを当てると ρ = 0 になることを確かめる。</li>
+<li>コーパス全体を処理する（トークン数とその数え方を明記し、同じ tokeniser で文字数と突き合わせる）。</li>
+<li>合算の率（分子／分母）とプロンプト別の率の両方を示す。分母のない割合を平均しない。</li>
+<li>制約あり／なしを同じプロンプト、同じ seed、同じ temperature と top-p で比べ、各段階で台の大きさ（マスク後に残る候補トークンの数）を報告する。</li>
+<li>モデルの学習データでない限り、マスク用コーパスを「学習コーパス」と呼ばない。</li>
+<li>許容 bigram グラフの連結性の統計を測らない限り「位相転移」と書かない。</li>
+</ol>
+
+<h2>5. 状態と未解決問題</h2>
+<p>
+OP7（特徴圧縮による LLM 復号）は <strong>Open</strong>。6月の実験は撤回され、有効な測定は存在しない。OP8（言語モデルの位相的指紋）も Open で、その実験はこのリポジトリに一度もなかった。親論文の §6.5–6.6 の LLM 保証に関する主張も、それに合わせて「形式水準のハードマスクであって安全保証ではない」に書き換えている。
+</p>
+
+<h2>参考文献</h2>
+<ol class="ref-list">
+<li>UOTA, S. (2026). The Forbidden Pattern Functor: Universal Constraint Extraction in Combinatorial Symbol Systems.</li>
+<li>UOTA, S. (2026). The Forb Functor Tower.</li>
+<li>Meta Llama team (2024). Llama 3.2 model card (Llama-3.2-3B-Instruct).</li>
+<li>llama.cpp (ggml-org): 撤回した実行に使った推論エンジン。</li>
+<li>Merity, S. et al. (2017). Pointer Sentinel Mixture Models (WikiText-2).</li>
+<li>McNaughton, R. &amp; Papert, S. (1971). <em>Counter-Free Automata.</em> MIT Press.</li>
+</ol>
+
+<div class="footer">
+  Shin UOTA. サブワード分割 LLM での Forb 制約付き復号. 2026年6月、2026年12月24日に撤回・改訂.<br>
+  撤回: 報告した率、コーパス統計、語レベル比較、「理論を証明する」主張。OP7 = Open、OP8 = Open.<br>
+  <a href="../Forb_LLM_Constrained_Decoding.html">English</a> ·
+  <a href="Forbidden_Pattern_Functor.html">親論文</a> ·
+  <a href="Forb_Survey.html">サーベイ</a> ·
+  <a href="Forb_Topological_Grammar.html">位相</a> ·
+  <a href="Forb_Functor_Tower.html">塔</a>
+</div>
+
+</body>
+</html>

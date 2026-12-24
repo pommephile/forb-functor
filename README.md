@@ -8,6 +8,10 @@ Research series by Shin UOTA. Two covariant functors (UniForb for single signs, 
 
 Two empirical analyses: BOC/CLOC chemistry (123.68M compounds; UniForb: 111 observed, 17 absent r-vectors of 128; Axiom A) and English phonotactics (cmudict, 126,038 word spellings; BiForb: 250 forbidden bigrams of 1,521). Also a Proto-Elamite case study (OP status: see `data/op_status.json`). The physical "tower" and the LLM decoding experiment are withdrawn (kept as an exploratory note and a retraction note). Indus and Linear A are future work, not implemented.
 
+## 日本語版（ja/）
+
+英語版と同じ内容の日本語訳を `ja/`（論文7本）と `ja/News/`（ニュース7本）に置いた。英語版が正本で、日本語版には各ページ右上の byline / フッターから `English` へ戻るリンクがある（英語版には `日本語版` リンクを追加）。数値・定理番号・OP 状態は英語版と同一の正本 `data/CANONICAL_DATA.md` / `data/op_status.json` に従う。
+
 ## Checks
 
 - `python3 scripts/verify_op_consistency.py` — every OP status mention in all 14 HTML files is checked against `data/op_status.json`.

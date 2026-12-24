@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>制約空間の位相的署名: 禁止パターン関手における Betti 数と局所性の地平</title>
+<style>
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    max-width: 760px;
+    margin: 40px auto;
+    padding: 0 20px;
+    line-height: 1.65;
+    color: #1a1a1a;
+    background: #fff;
+    font-size: 15px;
+  }
+  h1 { font-size: 1.50em; text-align: center; margin-bottom: 4px; font-weight: normal; }
+  h2 { font-size: 1.20em; margin-top: 2em; border-bottom: 1px solid #2c3e50; padding-bottom: 4px; color: #2c3e50; }
+  h3 { font-size: 1.05em; margin-top: 1.5em; color: #2c3e50; }
+  .paper-meta { text-align: center; color: #555; margin-bottom: 36px; font-size: 0.9em; }
+  .abstract { margin: 24px 40px; padding: 16px 20px; border-left: 3px solid #2c3e50; background: #f8f9fa; font-size: 0.94em; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.88em; }
+  th { background: #2c3e50; color: #fff; padding: 8px 10px; text-align: left; font-weight: normal; }
+  td { padding: 7px 10px; border-bottom: 1px solid #ddd; }
+  tr:nth-child(even) td { background: #f8f9fa; }
+  .theorem, .definition, .finding {
+    margin: 18px 0; padding: 14px 18px; border-left: 4px solid #2c3e50;
+    background: #f8f9fa;
+  }
+  .definition { border-left-color: #2980b9; }
+  .theorem { border-left-color: #c0392b; }
+  .finding { border-left-color: #2980b9; }
+  .theorem .label, .definition .label, .finding .label {
+    font-weight: bold; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  .theorem .label { color: #c0392b; }
+  .definition .label { color: #2980b9; }
+  .finding .label { color: #2980b9; }
+  .status-tag {
+    display: inline-block; font-size: 0.72em; font-weight: bold; padding: 2px 7px;
+    border-radius: 3px; margin-left: 8px; vertical-align: middle;
+    letter-spacing: 0.3px;
+  }
+  .status-DEDUCTIVE    { background: #d4efdf; color: #1e8449; }
+  .status-EMPIRICAL    { background: #fef9c3; color: #7d6608; }
+  .status-STRUCTURAL   { background: #d6eaf8; color: #2471a3; }
+  .status-DEFINITIONAL { background: #fdebd0; color: #b9770e; }
+  .math-block { margin: 14px 30px; padding: 12px 16px; background: #fafafa; border: 1px solid #e0e0e0;
+    font-family: 'Courier New', Courier, monospace; font-size: 0.88em; line-height: 1.55;
+    overflow-x: auto; white-space: pre; }
+  .footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid #ccc; font-size: 0.78em; color: #888; text-align: center; }
+  @media print { body { font-size: 11pt; } }
+</style>
+</head>
+
+<body>
+
+<h1>制約空間の位相的署名</h1>
+<div style="text-align:center;font-size:1.05em;color:#2c3e50;margin-bottom:4px;">
+禁止パターン関手における Betti 数と局所性の地平
+</div>
+<div class="paper-meta">
+Shin UOTA<br>
+2026年6月 ・ 2026年12月24日改訂（数値を再計算。訂正注参照）
+</div>
+
+<div class="abstract">
+<strong>要旨。</strong>
+<span class="math-inline">UniForb, BiForb: CSS → BoolAlg</span> が抽出する制約空間のグラフ不変量を計算する。二つの構成を混ぜない。(i) <em>許容 bigram グラフ</em>: 英語は音素の頂点39、無向辺700（自己 bigram 18本を含めると718対）、連結成分1、サイクル階数662。BOC 化学（観測 r-vector 111、辺362）では同じグラフは二部の7立方体の連結な誘導部分グラフで、サイクル階数252（Q₇ の321のサイクルのうち69を失う）。(ii) コーパスの k-gram 上の <em>de Bruijn グラフ列</em> G₂, …, G₆: 英語（cmudict master、綴り126,038語、ARPAbet 音素39）では列は β₀ = (1, 1, 260, 5,358, 25,362)、β₁/|V| = (31.6, 12.9, 3.4, 0.70, 0.11)（k = 2, …, 6）。本稿のしきい値の約束（θ = 5、β₀(G_{k+1})/β₀(G_k) > θ となる最小の k）では最初の跳びは k = 3 → 4 の260倍で、地平は k = 3。比の列は単調でなく（後で 20.6 と 4.7）、地平を全コーパスの定理ではなく経験的な要約として扱う。以前の2次元の空隙数（β₂ = 7,130）、28.6倍の増幅、禁止 k-gram 集合を「LT_k」言語と読む見方は撤回する（訂正注参照）。禁止 k-gram 集合は McNaughton–Papert の階層で strictly local (SL_k) の制約を定める。表現度スコア G は全入力を表にして記述的に報告する。
+</div>
+
+<div class="finding">
+<div class="label">訂正注（2026年12月24日）</div>
+<p>
+6月版から撤回: (a) Dowker 複体の主張 β₂ = 7,130 と「28.6倍の増幅」（共起複体の不変量と禁止 bigram 数を比べており、その計算はここでは使わない）；(b) 「2D-rich 対 1D-rich」の相補性と二部／非二部の二分法（原子 E1 の行 β₁ = 31 で破れる）；(c) 三角形のあるグラフに「旗複体の β₁」を使うこと（そこでの β₁ は、二部の超立方体のように旗複体に三角形がない場合を除きグラフのサイクル階数）；(d) 禁止 k-gram 制約を「LT_k」と呼ぶこと（SL_k であり、LT_k は別の、より厳しい類）。英語の de Bruijn 表と英語の bigram 数は <code>scripts/recompute_topology.py</code> が cmudict master のスナップショット（2026年12月24日取得。コミットハッシュは記録しておらず、スクリプトは入力の値を正本と照合しない）から作る。BOC の行は公表した17ベクトルの一覧からの再集計、原子 E1・標準模型・原子核の行は6月から持ち越しで未検証である（<code>data/CANONICAL_DATA.md</code> 参照）。
+</p>
+</div>
+
+<h2>§1 はじめに</h2>
+<p>
+禁止パターン関手 <span class="math-inline">UniForb, BiForb: CSS → BoolAlg</span> [1] は、組合せ記号体系の観測パターンから特徴水準の制約を抽出する。このノートは6月版より狭い問いを立てる: 観測パターンのグラフそのもので数えられるものは何か、窓の次数を上げるとグラフはどう分断されるか。
+</p>
+<p>
+不変量は二つ。<em>許容 bigram グラフ</em>（§2）は観測された隣接関係の連結成分と独立なサイクルを数える。<em>de Bruijn 列</em>（§3）は k-gram グラフの連結成分を k の増加に沿って追う。どちらもコーパスだけから計算できる（コードは <code>scripts/recompute_topology.py</code>）。第三の構成（共起の Dowker 複体）は完全性のため §2 に定義するが、この改訂ではその Betti 数は主張しない。
+</p>
+
+<h2>§2 許容 bigram グラフ（OP3、予想）</h2>
+
+<div class="definition">
+<div class="label">定義 1 — 許容 bigram グラフとサイクル階数 <span class="status-tag status-DEFINITIONAL">DEFINITIONAL</span></div>
+<p>
+記号集合 S とコーパス C を持つ CSS に対し、A ⊆ S×S を観測 bigram（出現数 &gt; 0）とする。許容 bigram グラフとは、頂点集合 S を持ち、(u,v) ∈ A または (v,u) ∈ A のとき辺 {u,v}（u ≠ v）を持つ無向単純グラフ G である。自己 bigram (u,u) ∈ A はループとして別に数え、単純グラフには入れない。<strong>サイクル階数</strong>は <span class="math-inline">β₁(G) = |E| − |V| + β₀(G)</span>、グラフの H₁(G; GF(2)) の次元（1次元 CW 複体、2胞体なし）。
+</p>
+<p>
+同じことだが、<em>二部</em>グラフ（超立方体 Qₙ から生じるもの）の旗複体 K(G) を取ると、K(G) に三角形はなく、2単体もなく、H₁(K(G)) = H₁(G)。三角形のあるグラフでは H₁(K(G)) は H₁(G) より真に小さく、この二つは同一視しない。
+</p>
+</div>
+
+<div class="definition">
+<div class="label">定義 1b — 共起の Dowker 複体（定義のみ、計算なし） <span class="status-tag status-DEFINITIONAL">DEFINITIONAL</span></div>
+<p>
+関係 I ⊆ S×T に対し、S 上の Dowker 複体 K(I)（Dowker 1952）は、T に共通の I-隣人を持つ有限の A ⊆ S を単体とする単体複体である。I を「同じ語に現れる」（隣接でなくてよい）とすると共起複体が得られる。<strong>この改訂ではこの複体の Betti 数は報告しない</strong>。以前の β₂ = 7,130 は撤回した。母音の頂点はほとんどすべての音素を共起の隣人に持ち、K(I) を錐に近づけるという素朴な期待があるが、数を引く前に計算で確かめる必要がある。
+</p>
+</div>
+
+<h3>2.1 BOC/CLOC 化学</h3>
+<p>
+観測 r-vector 111本（128 = 2⁷ 中）は7立方体 Q₇ の部分グラフを誘導する（二部）。Q₇ の誘導部分グラフの辺362本（ハミング距離1）で、グラフは連結（β₀ = 1）でサイクル階数 β₁ = 362 − 111 + 1 = 252。Q₇ 自身は V = 128、E = 7·64 = 448、サイクル階数321で、禁止 r-vector 17本が独立なサイクルを69落とす。Q₇ は二部なので三角形がなく、このグラフの旗複体に2単体はないので β₂ = 0 は自明。他の領域については2次元の主張はしない。
+</p>
+
+<h3>2.2 英語の音素配列</h3>
+<p>
+cmudict（綴り126,038語、音素39、強勢記号は除去）から、異なる順序付き bigram は1,271。うち自己 bigram でないものは 1,271 − 18 = 1,253。無向の対としては718（非ループ700対＋ループ18）。単純グラフは |V| = 39、|E| = 700、β₀ = 1、サイクル階数 β₁ = 700 − 39 + 1 = 662（β₁/|V| = 17.0）。有向の de Bruijn グラフ G₂（下記）は弧1,271本で、§3 の多重グラフの約束で β₁ = 1,233。
+</p>
+
+<h3>2.3 文法表現度スコア G</h3>
+
+<div class="definition">
+<div class="label">定義 2 — 文法表現度（記述的なスコア） <span class="status-tag status-DEFINITIONAL">DEFINITIONAL</span></div>
+<p>
+<span class="math-inline">G = log₂(β₁ + 1) · (R / |S|)</span>。β₁ は許容 bigram グラフのサイクル階数、R はその領域で挙げた抽出済みブール制約の数、|S| は記号の数。スコアは記述的な要約で定理ではない。R の約束に依存する。
+</p>
+</div>
+
+<table>
+<tr><th>領域</th><th>β₁（サイクル階数）</th><th>R</th><th>|S|</th><th>G</th><th>出所</th></tr>
+<tr><td>原子 E1 選択則</td><td>31</td><td>5</td><td>28</td><td>0.893</td><td>以前の計算（ここでは再計算なし）</td></tr>
+<tr><td>標準模型</td><td>11</td><td>7</td><td>30</td><td>0.836</td><td>以前の計算（ここでは再計算なし）</td></tr>
+<tr><td>原子核図表（縮約）</td><td>231</td><td>6</td><td>319</td><td>0.148</td><td>以前の計算（ここでは再計算なし）</td></tr>
+<tr><td>BOC/CLOC 化学</td><td>252</td><td>2</td><td>111</td><td>0.144</td><td>辺362／頂点111から再計算（data/CANONICAL_DATA.md の2公理）</td></tr>
+<tr><td>英語音素配列</td><td>1,233（G₂ 多重グラフ）／662（単純）</td><td>4</td><td>39</td><td>1.053（β₁ = 1,233）／0.961（β₁ = 662）</td><td>cmudict から再計算（R = [1] の §1.3 の候補規則）</td></tr>
+</table>
+<p style="font-size:0.85em;color:#666;">
+以前の版では R が六つの領域で一様に定義されていなかった。この列は実際に使った数（R = その領域に挙げたブール制約の数）を示す。この改訂で再計算したのは BOC と英語の行だけ。他の行は6月のノートから持ち越しで未検証。G は検証済みの指標ではない。
+</p>
+
+<h2>§3 局所性の地平（OP12、Open）</h2>
+
+<div class="definition">
+<div class="label">定義 3 — de Bruijn グラフ列 <span class="status-tag status-DEFINITIONAL">DEFINITIONAL</span></div>
+<p>
+S 上の記号列のコーパス C と次数 k ≥ 2 に対し、de Bruijn グラフ G_k = (V_k, E_k) は、C に現れるすべての異なる (k−1)-gram を頂点、すべての異なる k-gram を有向辺とする: (s₁,…,s_{k−1}) から (s₂,…,s_k) への辺は k-gram (s₁,…,s_k) が C に現れるときかつそのときに限り存在する。連結性は辺を無向として扱う。|E_k| は異なる k-gram の数（逆の弧は2回数える）。β₀(G_k) は連結成分の数、β₁(G_k) = |E_k| − |V_k| + β₀(G_k)。
+</p>
+</div>
+
+<h3>3.1 英語の音素配列（cmudict）</h3>
+<table>
+<tr><th>k</th><th>|V_k|</th><th>|E_k|</th><th>β₀</th><th>β₁</th><th>β₁/|V|</th><th>β₀(G_k)/β₀(G_{k−1})</th></tr>
+<tr><td>2</td><td>39</td><td>1,271</td><td>1</td><td>1,233</td><td>31.62</td><td>—</td></tr>
+<tr><td>3</td><td>1,271</td><td>17,719</td><td>1</td><td>16,449</td><td>12.94</td><td>1.00</td></tr>
+<tr><td>4</td><td>17,719</td><td>77,824</td><td>260</td><td>60,365</td><td>3.41</td><td>260.00</td></tr>
+<tr><td>5</td><td>77,824</td><td>126,557</td><td>5,358</td><td>54,091</td><td>0.70</td><td>20.61</td></tr>
+<tr><td>6</td><td>126,557</td><td>114,728</td><td>25,362</td><td>13,533</td><td>0.11</td><td>4.73</td></tr>
+</table>
+<p style="font-size:0.85em;color:#666;">
+<code>scripts/recompute_topology.py</code> が cmudict master（2026年12月24日取得）、綴り126,038語、音素39、音素トークン800,114 から作成。語には境界記号を付けない。語の最後の (k−1)-gram は境界頂点（他でも内部に現れない限り出る k-gram の辺がない）であって、孤立頂点ではない。
+</p>
+
+<div class="finding">
+<div class="label">FINDING 2 — 局所性の列（EMPIRICAL、改訂） <span class="status-tag status-EMPIRICAL">EMPIRICAL</span></div>
+<p>
+上の定義と6月版のしきい値 θ = 5 では、β₀(G_{k+1})/β₀(G_k) > θ となる最小の k は k = 3（3 → 4 で260.00）。比は単調でなく（4 → 5 で20.61、5 → 6 で4.73）、k = 5、6 の絶対的な連結成分数は伸ばせない短い語の末尾 n-gram に支配される。帰無モデル（音素列の並べ替えや固定規模への部分標本など）なしでは、跳びを有限標本の疎性ではなく言語的な制約に帰すことはできない。6月版の「比は k = 3 → 4 で9.2倍に最大化され、よって地平は LT₃」という言い方は撤回する。残るのは表の経験的な連結成分の列だけである。
+</p>
+</div>
+
+<div class="theorem">
+<div class="label">Theorem 1 — 局所性の列について <span class="status-tag status-STRUCTURAL">STRUCTURAL</span>（1–2 は演繹、3 は経験的、4 は予想）</div>
+<ol style="margin:6px 0;">
+<li>β₀(G_k) = 1 であることと、どの二つの (k−1)-gram も k-gram の段の無向道で結ばれることは同値。有向 G_k の強連結性は真に強く、含意されない。</li>
+<li>コーパスのどの (k−1)-gram も同じ k-gram の中で両側に伸ばせる（境界頂点なし）なら、β₀(G_k) は語の終わりを数えない。§3.1 の成長は一部が境界の効果である。</li>
+<li>（経験的）cmudict では β₁/|V| の列は単調減少: 31.62 → 12.94 → 3.41 → 0.70 → 0.11。β₀ の列は (1, 1, 260, 5,358, 25,362) で、θ = 5 を最初に超える比は k = 3 にある。</li>
+<li>（予想）Forb_k（禁止 k-gram 集合）は strictly local 言語 SL_k をちょうど特徴づける。すべての SL_k 制約が特徴圧縮代数の禁止 k-gram 集合で表されるかは未解決（OP5 参照）。<em>locally testable</em> の類 LT_k との対応は<em>主張しない</em>: LT_k は SL_k より真に強い。</li>
+</ol>
+</div>
+
+<h2>§4 領域をまたぐ注</h2>
+<table>
+<tr><th>領域</th><th>|S|</th><th>β₀</th><th>β₁</th><th>注</th></tr>
+<tr><td>BOC/CLOC 化学</td><td>111</td><td>1</td><td>252</td><td>Q₇ の誘導部分グラフ（二部）、サイクル階数</td></tr>
+<tr><td>英語音素配列</td><td>39</td><td>1</td><td>662 単純 ／ 1,233 G₂</td><td>2026年12月24日再計算。§2.2、§3.1 参照</td></tr>
+<tr><td>原子核図表（縮約）</td><td>319</td><td>1</td><td>231</td><td>以前の計算、再計算なし</td></tr>
+<tr><td>原子 E1 遷移</td><td>28</td><td>1</td><td>31</td><td>以前の計算。二部でないので二部の二分法は成り立たない</td></tr>
+<tr><td>標準模型</td><td>30</td><td>1</td><td>11</td><td>以前の計算、再計算なし</td></tr>
+</table>
+<p>
+「1D-rich」と「2D-rich」の制約空間の二分法は主張しない: 原子 E1 の行は二部でなく β₁ = 31。非零の β₂ はどこにも主張しない（二部の BOC グラフでは β₂ = 0）。
+</p>
+
+<h2>§5 議論</h2>
+<p>
+<b>グラフのサイクル階数は特徴代数の位相的署名ではない。</b>超立方体に基づく BOC グラフでは、二部グラフに三角形がないから旗複体の H₁ と一致するだけである。密集した音素グラフでは、旗複体の H₁（三角形を埋める）はここで報告したサイクル階数と違う。よってグラフの不変量として報告し、実際にそうである場合を除き埋め尽くした複体の Betti 数と呼ばない。
+</p>
+<p>
+<b>局所性の列はコーパスの記述的な統計量である。</b>β₁/|V| の単調な減少は、有限コーパス上の窓を広げる構成ならどれでも予期される（文脈が足りる頂点が減る）。k = 4 の跳びは、多くの3-gram 頂点が語末で出次数0になる点と重なる。その説明はスクリプトの出力の数に裏打ちされておらず仮説である。正しい検定には帰無モデルが要る。OP12 は Open のままとする。
+</p>
+<p>
+<b>n-gram Forb（OP5）との関係。</b>OP5 は Open で、ここでは3-gram の制約数は主張しない。
+</p>
+
+<h2>§6 限界</h2>
+<ol>
+<li>この改訂で再計算したのは英語と BOC の数だけ。原子 E1、標準模型、原子核図表の行は持ち越しで未検証。</li>
+<li>de Bruijn 列の帰無モデル（シャッフルしたコーパス、固定規模の部分標本）は計算していない。地平の読みは経験的で暫定的。</li>
+<li>しきい値 θ = 5 は約束で、較正ではない。</li>
+<li>共起複体の β₂ は計算していない。以前の数は撤回。</li>
+<li>cmudict は語の綴りの発音辞書で、連続したテキストではない。語をまたぐ音素配列と語境界の効果はデータの外。</li>
+<li>SL_k に対する Forb_k の完全性は予想（Theorem 1 の4）。</li>
+</ol>
+
+<h2>参考文献</h2>
+<ol>
+<li>UOTA, S. (2026). The Forbidden Pattern Functor: Universal Constraint Extraction in Combinatorial Symbol Systems.</li>
+<li>McNaughton, R. &amp; Papert, S. (1971). <em>Counter-Free Automata.</em> MIT Press.</li>
+<li>UOTA, S. (2026). n-gram Forb（OP5、原稿はこのリポジトリに含まれない）。</li>
+<li>Dowker, C.H. (1952). Homology groups of relations. <em>Annals of Mathematics</em> 56, 84–95.</li>
+<li>Hayes, B. &amp; Wilson, C. (2008). A maximum entropy model of phonotactics and phonotactic learning. <em>Linguistic Inquiry</em> 39, 379–440.</li>
+<li>Chomsky, N. &amp; Halle, M. (1968). <em>The Sound Pattern of English.</em> Harper &amp; Row.</li>
+<li>CMU Pronouncing Dictionary（cmusphinx/cmudict、master、2026年12月24日取得）。Carnegie Mellon University.</li>
+<li>Kim, S. et al. (2023). PubChem 2023 update. <em>Nucleic Acids Research</em> 51, D1373–D1380.</li>
+<li>UOTA, S. (2026). The Forb Functor Tower.</li>
+</ol>
+
+<div class="footer">
+  Shin UOTA. 制約空間の位相的署名. 2026年6月、2026年12月24日改訂.<br>
+  Theorem 1 ・ 定義 4 ・ Finding 1 ・ 限界 6 ・ 参考文献 9<br>
+  OP3（Conjectural）＋ OP12（Open）。数は scripts/recompute_topology.py で再計算。<br>
+  <a href="../Forb_Topological_Grammar.html">English</a> ·
+  <a href="Forbidden_Pattern_Functor.html">親論文</a> ·
+  <a href="Forb_Survey.html">サーベイ</a> ·
+  <a href="Forb_Functor_Tower.html">塔</a> ·
+  <a href="OP11_Categorical_Unification.html">OP11</a>
+</div>
+
+</body>
+</html>

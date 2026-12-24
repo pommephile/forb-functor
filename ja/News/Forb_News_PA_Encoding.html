@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>不完全性</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Georgia,serif;background:#fafafa;color:#111;font-size:15px;line-height:1.78}
+  .page{max-width:820px;margin:0 auto;background:white;padding:60px 72px 80px;border-left:1px solid #e0e0e0;border-right:1px solid #e0e0e0;min-height:100vh}
+  .kicker{font-family:Arial,sans-serif;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#1a6a8a;font-weight:700;margin-bottom:14px}
+  .headline{font-size:24px;font-weight:700;line-height:1.3;color:#0a0a0a;margin-bottom:6px}
+  .deck{font-size:15px;color:#555;margin-bottom:20px;font-style:italic;line-height:1.5}
+  .byline{font-family:Arial,sans-serif;font-size:12px;color:#777;margin-bottom:28px;border-bottom:1px solid #ddd;padding-bottom:10px}
+  p{margin-bottom:14px;text-align:justify}
+  .pullquote{font-size:17px;font-style:italic;color:#1a6a8a;text-align:center;margin:26px 0;padding:14px 30px;line-height:1.5}
+  .highlight-box{background:#f5f9fc;border-left:3px solid #1a6a8a;padding:14px 18px;margin:18px 0;font-size:14px}
+  .sidenote{font-size:13px;color:#888;font-style:italic;margin:16px 0}
+  .footer{font-family:Arial,sans-serif;font-size:11px;color:#999;text-align:center;margin-top:40px;padding-top:16px;border-top:1px solid #eee}
+  table{border-collapse:collapse;margin:14px 0;width:100%;font-size:13px}
+  th{background:#1a1a2e;color:#e0e0e0;padding:6px 8px;text-align:left;font-weight:normal}
+  td{padding:5px 8px;border-bottom:1px solid #ddd}
+  ol.refs{font-size:12px;color:#666;margin-top:24px;padding-left:20px}
+  ol.refs li{margin-bottom:6px}
+</style>
+</head>
+<body><div class="page">
+
+<div class="kicker">ニュースと研究ノート ・ 不完全性</div>
+<h1 class="headline">ペアノ算術では Forb 順位は常に ω</h1>
+<div class="deck">以前の見出しは「Gödel のスペクトルギャップは番号付けの産物」と書いた。訂正はより強い: 順位 |T|_Forb は代表元読みで PAext のどの対象でも ω になり、不変量ではない。残る候補は固定符号化での最小禁止順位 r_min だけ。</div>
+<div class="byline">2026年6月25日 ・ 2026年12月24日改訂 ｜ <a href="../../News/Forb_News_PA_Encoding.html">English</a></div>
+
+<p>以前の記事は PA の禁止パターンスペクトルの「スペクトルギャップ」を述べ、符号化を変えると「消える」と主張した。ギャップも符号化非依存性も撤回する。</p>
+<p>構成は集合値（CSS 関手ではない）: Forb_PA(T) = { [φ] : φ が真の Π₁ 文、T ⊬ φ }、同値類は純粋述語計算の論理的同値で取る。Gödel 第1不完全性定理は Forb_PA(PA) ≠ ∅。<strong>命題3.1:</strong> PAext の各対象 T（無矛盾・Σ₁健全・再帰的公理化可能で T ⊇ PA）に対し、代表元の複雑度で測った順位 |T|_Forb は ω。証明不能な φ と T 証明可能な複雑度 m の ζ_m について、φ ∧ ζ_m が任意の複雑度で真かつ T で証明不能だからである。代表元の最小値で測る読みではこの論証は効かず、非有界性は未解決。どちらの読みでも |T|_Forb は不変量ではなく、ε₀ の類似物は得られない。</p>
+<p>提案していた密度 f_T(n) は構文正規形がなければ定義されていなかった。<code>Forb(PA) = {two}</code> は包含にとどまるべき所を等号にしていた。</p>
+<div class="highlight-box"><strong>残ること。</strong>Π₁ 文36本の有限探索では、順位1–9と11は PA が判定し、順位10と12–24には生成された文がなく、最初の未判定文は順位25の Con(PA)。この方式で r_min(PA) ≤ 25。PA 内部の問題は PA-OP1…PA-OP6 と番号づける（PA-OP3 は撤回）。</div>
+<p>r_min の問題は、選んだ複雑度尺度の下で最も単純な PA 独立な Π₁ 文という未解決問題と同値である。</p>
+
+<h2>参考文献</h2>
+<ol class="refs">
+  <li>UOTA, S. (2026). <em>The Forbidden Pattern Functor on Peano Arithmetic: Forbidden Spectra, and Why the Rank Is Not an Invariant.</em></li>
+  <li>Gödel, K. (1931). Über formal unentscheidbare Sätze.</li>
+</ol>
+
+<div class="footer">Forb ニュース ・ ニュースと研究ノート ・ 不完全性 ・ 2026年12月24日改訂。数値: data/CANONICAL_DATA.md ／ 状態: data/op_status.json</div>
+</div></body></html>
