@@ -9,24 +9,24 @@
 | File | Size |
 |------|:---:|
 | `Forbidden_Pattern_Functor.html` | 144KB |
-| `OP11_Categorical_Unification.html` | 51KB |
-| `Forb_PA_Godel.html` | 31KB |
-| `Forb_Survey.html` | 29KB |
-| `Forb_Functor_Tower.html` | 28KB |
-| `Forb_Topological_Grammar.html` | 25KB |
-| `Forb_LLM_Constrained_Decoding.html` | 24KB |
+| `OP11_Categorical_Unification.html` | 13KB |
+| `Forb_PA_Godel.html` | 14KB |
+| `Forb_Survey.html` | 18KB |
+| `Forb_Functor_Tower.html` | 11KB |
+| `Forb_Topological_Grammar.html` | 18KB |
+| `Forb_LLM_Constrained_Decoding.html` | 12KB |
 
 ## News & Views
 
 | File | Size |
 |------|:---:|
-| `News/Forb_News_Fundamental.html` | 10KB |
-| `News/Forb_News_Tower.html` | 9KB |
-| `News/Forb_News_LLM.html` | 8KB |
-| `News/Forb_News_Survey.html` | 8KB |
-| `News/Forb_News_Unification.html` | 7KB |
-| `News/Forb_News_PA_Encoding.html` | 6KB |
-| `News/Forb_News_Topology.html` | 6KB |
+| `News/Forb_News_Fundamental.html` | 4KB |
+| `News/Forb_News_Tower.html` | 3KB |
+| `News/Forb_News_LLM.html` | 3KB |
+| `News/Forb_News_Survey.html` | 5KB |
+| `News/Forb_News_Unification.html` | 3KB |
+| `News/Forb_News_PA_Encoding.html` | 4KB |
+| `News/Forb_News_Topology.html` | 3KB |
 
 ## Checks
 
@@ -41,5 +41,5 @@
 ## Notes
 
 - `Forb_Spectrum_Classification.html` (Indus spectrum paper) was removed from this repository (postponed); the remaining papers do not link to it.
-- `Final_PreSubmission_Review.md` is the review record of 2026-06-25; the open items in it were fixed in the following commits.
+- `Final_PreSubmission_Review.md` is the review record of 2026-06-25; some of its claims were later retracted — see the correction notes in each paper and `data/op_status.json` (revised 2026-12-24).
 - `AGENTS.md` (this file) lists only files in this repository; local data paths are not included.

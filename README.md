@@ -6,25 +6,29 @@ Research series by Shin UOTA. Two covariant functors (UniForb for single signs, 
 
 ## Scope
 
-Chemistry (BOC/CLOC, 123.68M compounds), English phonotactics (CMUdict, 126K word spellings), undeciphered scripts (Indus, Linear A, Proto-Elamite), physics across five scales (Standard Model → organic chemistry), Peano arithmetic, and LLM constrained decoding.
+Two empirical analyses: BOC/CLOC chemistry (123.68M compounds; UniForb: 111 observed, 17 absent r-vectors of 128; Axiom A) and English phonotactics (cmudict, 126,038 word spellings; BiForb: 250 forbidden bigrams of 1,521). Also a Proto-Elamite case study (OP status: see `data/op_status.json`). The physical "tower" and the LLM decoding experiment are withdrawn (kept as an exploratory note and a retraction note). Indus and Linear A are future work, not implemented.
 
 ## Checks
 
 - `python3 scripts/verify_op_consistency.py` — every OP status mention in all 14 HTML files is checked against `data/op_status.json`.
 
 - `lean lean/Forb.lean` — machine-checked core (Thm 3.1 functoriality, Cor 3.1.1 monotonicity, Axiom A counts) — Lean 4, no Mathlib.
+- `python3 data/fca_counterexample.py` — checks the FCA counterexample {1b,2b}.
+- `python3 scripts/recompute_topology.py [cmudict.dict]` — recomputes the de Bruijn G2–G6 table.
+
+Canonical numbers: `data/CANONICAL_DATA.md`. OP status: `data/op_status.json`.
 
 ## Papers
 
 | Paper | Focus |
 |-------|-------|
 | `Forbidden_Pattern_Functor.html` | Core functor theory (144 KB) |
-| `Forb_Functor_Tower.html` | Functor tower: physics, five scales |
-| `Forb_Topological_Grammar.html` | Betti numbers and locality horizon |
+| `Forb_Functor_Tower.html` | Exploratory: tower of CSS objects (June empirical claims withdrawn) |
+| `Forb_Topological_Grammar.html` | Graph invariants and locality sequence (recomputed 2026-12-24) |
 | `Forb_Survey.html` | Survey and status of the open problems |
-| `Forb_LLM_Constrained_Decoding.html` | LLM constrained decoding (experiment) |
-| `Forb_PA_Godel.html` | Peano arithmetic / Gödel encoding |
-| `OP11_Categorical_Unification.html` | Categorical unification (OP10 + OP11) |
+| `Forb_LLM_Constrained_Decoding.html` | Methodological note + retraction (OP7 Open) |
+| `Forb_PA_Godel.html` | Peano arithmetic note (Set-valued; rank not invariant) |
+| `OP11_Categorical_Unification.html` | Structural analogy note (OP11 Withdrawn; OP10 remains) |
 
 → [Read the Papers](./) · [News & Views](./News/)
 

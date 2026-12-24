@@ -6,7 +6,7 @@ authors:
   - family-names: "Uota"
     given-names: "Shin"
     orcid: "https://orcid.org/0009-0001-5732-8256"
-version: "2026-06-25"
+version: "2026-06-25 (rev. 2026-12-24)"
 date-released: "2026-06-25"
 license: "CC-BY-4.0"
 url: "https://github.com/pommephile/forb-functor"

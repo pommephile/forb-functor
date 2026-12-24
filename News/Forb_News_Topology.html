@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>News — Topological Grammar</title>
+<title>News — News &amp; Views · Forb Topology</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:Georgia,serif;background:#fafafa;color:#111;font-size:15px;line-height:1.78}
@@ -26,48 +26,20 @@
 <body><div class="page">
 
 <div class="kicker">News &amp; Views · Forb Topology</div>
-<h1 class="headline">Chemistry Speaks in Loops, Language in Voids</h1>
-<div class="deck">Betti numbers of forbidden-pattern spaces reveal that chemical and linguistic grammars occupy complementary topological dimensions — a discovery with implications for how nature encodes constraints.</div>
-<div class="byline">June 25, 2026</div>
+<h1 class="headline">Case closed on the "2D voids": what the recomputed invariants actually are</h1>
+<div class="deck">The June item reported 7,130 independent 2-dimensional voids and a 28.6× amplification for English phonotactics. Both are withdrawn: they mixed two different constructions. What remains are graph invariants recomputed from the corpus.</div>
+<div class="byline">June 25, 2026 · revised 2026-12-24</div>
 
-<p>When chemists enumerate which molecular fragments can follow which others, and linguists catalog which sounds can follow which in English, they are doing the same thing: extracting constraints from absence. But the <em>shape</em> of those constraints, it turns out, is fundamentally different.</p>
-
-<div class="pullquote">"Chemical grammar is 1-dimensional — it's about which paths exist. Linguistic grammar is 2-dimensional — it's about which triangles are hollow."</div>
-
-<p>UOTA applied the Forbidden Pattern Functor — a universal algorithm for extracting Boolean constraints from any symbol system — to two real-world domains: the BOC/CLOC chemical database (123.68 million compounds) and the CMU Pronouncing Dictionary (134,000 English words). The topological analysis of the resulting constraint spaces revealed a striking complementarity.</p>
-
-<h2>Loops vs. Voids</h2>
-
-<p>For chemistry (111 allowed molecular fragment types in a 7-dimensional hypercube), the constraint space has <strong>252 independent cycles</strong> — different "routes" through chemical space that can't be reduced to each other — but <strong>zero 2-dimensional voids</strong>. The hypercube is bipartite: no three fragments can all be pairwise adjacent, so no "hollow triangles" can form.</p>
-
-<p>For English phonotactics (39 phonemes), the picture inverts. The constraint space has <strong>zero independent cycles</strong> — all 1-dimensional loops are filled in — but <strong>7,130 independent 2-dimensional voids</strong>. These voids are concrete: they represent triplets of phonemes like {AA, AH, ER} where any two can appear together (AA-AH appears 13 times, AH-ER appears 812 times, AA-ER appears 273 times) but all three <em>never</em> appear in sequence in any English word.</p>
-
-<div class="highlight-box">
-<strong>Key numbers.</strong> Only 250 bigrams (16.4%) are forbidden in English, yet they generate 7,130 independent 2D voids — a 28.6-fold amplification. A small set of constraints creates an enormously complex void structure.
-</div>
-
-<h2>Why This Matters</h2>
-
-<p>The finding suggests that the "dimension" of a grammar — whether its complexity is primarily 1-dimensional (cycles) or 2-dimensional (voids) — may be a fundamental property of the domain. Chemical constraints are inherently local (what can follow what), while phonological constraints involve higher-order interactions (which triples are excluded even when all pairs are allowed).</p>
-
-<p>The same method applies to any domain with a symbol inventory and a corpus: nuclear physics (20,886 nuclide pairs), particle physics (30 Standard Model particles), protein domain architectures, and undeciphered scripts. The Betti numbers of the constraint space provide an objective, domain-independent measure of "grammar shape."</p>
-
-<div class="sidenote">
-  <strong>Scope note.</strong> This work establishes topological signatures of constraint spaces. It does not claim that chemical or linguistic grammars are <em>defined</em> by these signatures — only that the Forb functor reveals them as objective mathematical properties of the corpus. Cross-linguistic validation across non-English phonologies has not been performed.
-</div>
+<p>An earlier item reported chemical grammar "1D-rich" (cycle rank 252) versus English "2D-rich" (β₂ = 7,130), with a 28.6× amplification from 250 forbidden bigrams. The β₂ was computed on a co-occurrence complex, not the forbidden-bigram graph, and the comparison does not stand.</p>
+<div class="highlight-box"><strong>Recomputed (cmudict master, 126,038 word spellings, 39 phonemes; scripts/recompute_topology.py):</strong> English allowed-bigram graph: 39 vertices, 700 non-loop undirected edges, 1 component, cycle rank 662 (G₂ multigraph cycle rank 1,233). BOC: 111 observed r-vectors, 362 edges, cycle rank 252. De Bruijn component counts: β₀ = (1, 1, 260, 5,358, 25,362) for k = 2…6; β₁/|V| falls 31.62 → 0.11.</div>
+<p>Forbidden k-grams define strictly local (SL_k) constraints, not LT_k. Under the threshold θ = 5 the first β₀ jump is 260× at k = 3 → 4, but the ratios are not monotone (20.61, 4.73 later) and the counts are contaminated by trailing n-grams of short words. Without a null model the jump is not evidence of linguistic structure; OP12 is Open. The June "LT₃" placement and "9.2×" figure are withdrawn.</p>
+<p>The grammar expressivity score G is reported descriptively only (OP3 Conjectural), with all inputs tabulated; R is not uniformly defined across the earlier test domains.</p>
 
 <h2>References</h2>
 <ol class="refs">
-  <li>UOTA, S. (2026). <em>The Forbidden Pattern Functor: Universal Constraint Extraction in Combinatorial Symbol Systems.</em></li>
-  <li>Dowker, C.H. (1952). Homology groups of relations. <em>Annals of Mathematics</em> 56, 84–95.</li>
+  <li>UOTA, S. (2026). <em>Topological Signatures of Constraint Spaces</em> (revised).</li>
   <li>McNaughton, R. &amp; Papert, S. (1971). <em>Counter-Free Automata.</em> MIT Press.</li>
-  <li>Hayes, B. &amp; Wilson, C. (2008). A maximum entropy model of phonotactics and phonotactic learning. <em>Linguistic Inquiry</em> 39, 379–440.</li>
-  <li>Chomsky, N. &amp; Halle, M. (1968). <em>The Sound Pattern of English.</em> Harper &amp; Row.</li>
-  <li>CMU Pronouncing Dictionary (cmudict-0.7b). Carnegie Mellon University.</li>
-  <li>Kim, S. et al. (2023). PubChem 2023 update. <em>Nucleic Acids Research</em> 51, D1373–D1380. [123.68M compounds]</li>
 </ol>
 
-<div class="footer">
-  Reference: UOTA, S. (2026). Betti–Grammar Correspondence and Locality Horizon. [OP3+OP12].<br>
-  Status: OP3 and OP12 resolved. Survey: Forb_Survey.html.
-</div></div></body></html>
+<div class="footer">Forb News · News &amp; Views · Forb Topology · revised 2026-12-24. Numbers: data/CANONICAL_DATA.md; status: data/op_status.json.</div>
+</div></body></html>

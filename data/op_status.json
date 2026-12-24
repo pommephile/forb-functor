@@ -60,7 +60,7 @@
     "OP12": {
       "title": "Locality horizon (de Bruijn Betti sequence)",
       "status": "Open",
-      "note": "Moved from the Survey/Topology OP4 to resolve the double definition of OP4. The LT3 claim is retracted (theta=5 gives LT2); a null model is required."
+      "note": "Moved from the Survey/Topology OP4 to resolve the double definition of OP4. Forbidden k-gram constraints are strictly local (SL_k), not LT_k; the earlier LT3 claim is retracted; the beta0 sequence (1,1,260,5,358,25,362) is an empirical summary and needs a null model."
     }
   }
 }
