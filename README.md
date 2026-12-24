@@ -8,6 +8,10 @@ Research series by Shin UOTA. Two covariant functors (UniForb for single signs, 
 
 Chemistry (BOC/CLOC, 123.68M compounds), English phonotactics (CMUdict, 126K word spellings), undeciphered scripts (Indus, Linear A, Proto-Elamite), physics across five scales (Standard Model → organic chemistry), Peano arithmetic, and LLM constrained decoding.
 
+## Checks
+
+- `lean lean/Forb.lean` — machine-checked core (Thm 3.1 functoriality, Cor 3.1.1 monotonicity, Axiom A counts) — Lean 4, no Mathlib.
+
 ## Papers
 
 | Paper | Focus |

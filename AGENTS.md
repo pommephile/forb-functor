@@ -34,6 +34,10 @@
 - `python3 scripts/verify_external.py` — optional Qwen-Max audit (needs `DASHSCOPE_API_KEY`).
 - `scripts/pre-commit` — runs the local check (and the external check when the key is set).
 
+## Lean
+
+- `lean lean/Forb.lean` — machine-checked core (Thm 3.1, Cor 3.1.1, Axiom A counts). Lean 4, no Mathlib.
+
 ## Notes
 
 - `Forb_Spectrum_Classification.html` (Indus spectrum paper) was removed from this repository (postponed); the remaining papers do not link to it.

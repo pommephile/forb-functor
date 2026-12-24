@@ -791,6 +791,20 @@ morphism action is generally not an inclusion.
 </p>
 </div>
 
+<div class="finding">
+<div class="label">MECHANISED CHECK (Lean 4, no Mathlib) <span class="status-tag status-DEDUCTIVE">DEDUCTIVE</span></div>
+<p>
+The statements of Theorem 3.1 and Corollary 3.1.1, together with the BOC
+counts used in §6.1, are machine-checked in <code>lean/Forb.lean</code>
+(run <code>lean lean/Forb.lean</code>; Lean 4.37, no Mathlib): the Boolean
+homomorphism laws of the action φ ↦ φ ∩ 𝔉₂(B) (<code>AlgMap_top/join/meet/compl</code>),
+functoriality (<code>AlgMap_id</code>, <code>AlgMap_comp</code>), monotonicity
+(<code>forbidden_mono</code>), and the counts 16 Axiom-A violators
+(<code>axiomA_count</code>) and 17 absent / 111 observed r-vectors
+(<code>boc_counts</code>).
+</p>
+</div>
+
 <p>
 <strong>Which functor applies where.</strong> The BOC/CLOC chemistry
 application (§1.2, §6.1) enumerates single 7-bit r-vectors (128 possibilities,
@@ -1002,53 +1016,61 @@ coalgebra from positive examples.
 <h3 id="s4-2">4.2 Simplicial Complex (Dowker) Formulation</h3>
 
 <div class="definition">
-<div class="label">Definition 4.3 — Dowker Complex of a CSS <span class="status-tag status-DEFINITIONAL">DEFINITIONAL</span></div>
+<div class="label">Definition 4.3 — Directed Bigram Graph and Dowker Complex <span class="status-tag status-DEFINITIONAL">DEFINITIONAL</span></div>
 <p>
-For a CSS <span class="math-inline">(S, F, C)</span>, the observed bigram
-relation <span class="math-inline">R_C ⊆ S × S</span> (Definition 2.2)
-defines a <em>Dowker complex</em> (Dowker 1952). Let
-<span class="math-inline">K(C)</span> be the simplicial complex whose:
+For a CSS <span class="math-inline">(S, F, C)</span> the observed bigram
+relation <span class="math-inline">R_C ⊆ S × S</span> is an <em>ordered</em>
+relation: <span class="math-inline">(s₁,s₂) ∈ R_C</span> iff
+<span class="math-inline">count((s₁,s₂),C) &gt; 0</span>. Define the
+<strong>directed bigram graph</strong>
+<span class="math-inline">D_C = (S, R_C)</span> with an arc
+<span class="math-inline">s₁ → s₂</span> for each
+<span class="math-inline">(s₁,s₂) ∈ R_C</span> (loops allowed). The forbidden
+bigrams are the non-arcs <span class="math-inline">(S × S) ∖ R_C</span>.
 </p>
-<ul style="margin:6px 0;">
-<li>0-simplices (vertices) are the signs <span class="math-inline">S</span>;</li>
-<li>1-simplices (edges) are the observed bigrams
-<span class="math-inline">(s₁, s₂) ∈ R_C</span>;</li>
-<li>For <span class="math-inline">k ≥ 1</span>, a <span class="math-inline">k</span>-simplex
-<span class="math-inline">{s₀, …, s_k}</span> is present iff every
-ordered <span class="math-inline">(k+1)</span>-gram of consecutive signs
-from this set appears in <span class="math-inline">C</span> with positive count.</li>
-</ul>
 <p>
-The <em>forbidden <span class="math-inline">k</span>-simplices</em>
-are the <em>missing faces</em> of <span class="math-inline">K(C)</span> —
-<span class="math-inline">k</span>-tuples of signs that never co-occur
-contiguously in the corpus, despite all of their
-<span class="math-inline">(k-1)</span>-subfaces being present (minimal
-non-faces).
+Because bigrams are ordered, <span class="math-inline">D_C</span> is a directed
+graph and not a simplicial complex: a 1-simplex is unordered, so
+<span class="math-inline">(a,b) ∈ R_C</span> with
+<span class="math-inline">(b,a) ∉ R_C</span> cannot be expressed as a set of
+edges. Separately, for any relation
+<span class="math-inline">R ⊆ S × T</span> the <strong>Dowker complex</strong>
+<span class="math-inline">K(R)</span> (Dowker 1952) is the simplicial complex
+on <span class="math-inline">S</span> whose simplices are the finite sets
+<span class="math-inline">A ⊆ S</span> with a common
+<span class="math-inline">R</span>-neighbour in <span class="math-inline">T</span>
+(<span class="math-inline">⋂_{a∈A} R(a) ≠ ∅</span>). For
+<span class="math-inline">R = R_C</span> (with <span class="math-inline">T = S</span>)
+this Dowker complex has as 1-simplices the pairs of signs that share a common
+successor — <em>not</em> the observed bigrams. The two constructions are
+therefore kept apart: <span class="math-inline">D_C</span> carries the
+forbidden bigrams; <span class="math-inline">K(R_C)</span> is a topological
+invariant of the co-successor relation used in the Topology paper.
 </p>
 </div>
-
-<p>
-For <span class="math-inline">k = 1</span>, the forbidden 1-simplices
-are exactly the forbidden bigrams. For <span class="math-inline">k ≥ 2</span>,
-the forbidden <span class="math-inline">k</span>-simplices provide
-higher-order combinatorial constraints (trigram forbidden patterns, etc.).
-The present paper focuses on <span class="math-inline">k = 1</span>; the
-extension to <span class="math-inline">k ≥ 2</span> is an open problem (§7, OP5).
-</p>
 
 <div class="proposition">
-<div class="label">Proposition 4.4 — Dowker Complex and Forbidden Bigrams <span class="status-tag status-DEDUCTIVE">DEDUCTIVE</span></div>
+<div class="label">Proposition 4.4 — Directed-Graph Characterisation <span class="status-tag status-DEDUCTIVE">DEDUCTIVE</span></div>
 <p>
-The 1-skeleton of <span class="math-inline">K(C)</span> is the graph
-<span class="math-inline">(S, R_C)</span>. The forbidden bigrams are
-the missing edges (non-edges) of this graph. The feature-level Boolean
-constraints in <span class="math-inline">Forb(S,F,C)</span> are the
-<em>minimal non-faces</em> of the <em>feature complex</em>
-<span class="math-inline">K_F(C)</span> whose vertices are feature vectors
-<span class="math-inline">F(S) ⊆ {0,1}ⁿ</span>.
+The 1-skeleton of <span class="math-inline">D_C</span> is
+<span class="math-inline">(S, R_C)</span>, and the forbidden bigrams are the
+non-arcs of <span class="math-inline">D_C</span> (trivial from Definition 4.3).
+At the feature level, let <span class="math-inline">K_F(C)</span> be the
+feature complex on <span class="math-inline">X₂ = {0,1}ⁿ × {0,1}ⁿ</span> whose
+faces are the subsets of <span class="math-inline">U₂(S,F,C)</span> (observed
+feature pairs). Then the elements of the forbidden set
+<span class="math-inline">𝔉₂(S,F,C)</span> are exactly the vertices outside
+this complex, and the minimal forbidden feature constraints are the minimal
+non-faces of <span class="math-inline">K_F(C)</span>.
 </p>
 </div>
+
+<p>
+Higher-order forbidden patterns (trigrams and beyond) are <em>not</em> the
+non-faces of <span class="math-inline">K(R_C)</span>; they are defined through
+the order-k de Bruijn graph (Definition 3 of the Topology paper), whose
+edges are the observed k-grams.
+</p>
 
 <div class="conjecture">
 <div class="label">OPEN PROBLEM 3 (from §7) — Topological Invariants <span class="status-tag status-CONJECTURAL">CONJECTURAL</span></div>
