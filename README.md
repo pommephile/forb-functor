@@ -1,12 +1,12 @@
 # Forb: Forbidden Pattern Functor
 
-**Forb: CSS^op → BoolAlg** — universal constraint extraction from combinatorial symbol systems.
+**UniForb, BiForb: CSS → BoolAlg** — universal constraint extraction from combinatorial symbol systems.
 
-Research series by Shin UOTA. A contravariant functor from combinatorial symbol systems to Boolean algebras, unifying 11 forbidden pattern operations under a single categorical framework.
+Research series by Shin UOTA. Two covariant functors (UniForb for single signs, BiForb for adjacent pairs) from combinatorial symbol systems to Boolean algebras, with 11 open problems (OP1–OP11) tracked in one table.
 
 ## Scope
 
-Chemistry (BOC/CLOC, 107.8M compounds), English phonotactics (CMUdict, 134K words), undeciphered scripts (Indus, Linear A, Proto-Elamite), physics across five scales (Standard Model → organic chemistry), Peano arithmetic, and LLM constrained decoding.
+Chemistry (BOC/CLOC, 123.68M compounds), English phonotactics (CMUdict, 126K word spellings), undeciphered scripts (Indus, Linear A, Proto-Elamite), physics across five scales (Standard Model → organic chemistry), Peano arithmetic, and LLM constrained decoding.
 
 ## Papers
 

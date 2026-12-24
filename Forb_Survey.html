@@ -176,7 +176,7 @@ The allowed-subgraph flag complex of a CSS carries homology that characterizes t
 <div class="box finding">
 <span class="tag">FINDING</span>
 <span class="title">Complementary Topological Signatures.</span>
-Chemical grammar (BOC) is <em>1D-rich</em>: its complexity lies in independent cycles (<span class="math">β₁ = 252</span>), with no higher structure (Q₇ is bipartite, so <span class="math">β₂ = 0</span>). Linguistic grammar (English phonotactics) is <em>2D-rich</em>: all 1-cycles are boundaries of 2-simplices (<span class="math">β₁ = 0</span>), but 249 forbidden bigrams create 7,130 independent 2-dimensional voids (<span class="math">β₂ = 7,130</span>). This 28.6× amplification — 16.4% forbidden edges generating 7,130 independent voids — reveals that phonotactic constraints are fundamentally <em>triangular</em>: pairs are allowed, but triples are forbidden.
+Chemical grammar (BOC) is <em>1D-rich</em>: its complexity lies in independent cycles (<span class="math">β₁ = 252</span>), with no higher structure (Q₇ is bipartite, so <span class="math">β₂ = 0</span>). Linguistic grammar (English phonotactics) is <em>2D-rich</em>: all 1-cycles are boundaries of 2-simplices (<span class="math">β₁ = 0</span>), but 250 forbidden bigrams create 7,130 independent 2-dimensional voids (<span class="math">β₂ = 7,130</span>). This 28.6× amplification — 16.4% forbidden edges generating 7,130 independent voids — reveals that phonotactic constraints are fundamentally <em>triangular</em>: pairs are allowed, but triples are forbidden.
 </div>
 
 <h3>4.2 Grammar Expressivity Metric</h3>
@@ -206,7 +206,7 @@ where <span class="math">R</span> is the number of proper premises (minimum Bool
 <div class="box finding">
 <span class="tag">FINDING</span>
 <span class="title">β₀ Explosion at Order 4.</span>
-The connected component count jumps from <span class="math">β₀ = 25</span> (order 3) to <span class="math">β₀ = 231</span> (order 4) — a 9.2× increase. This fragmentation means that 4-grams reveal disjoint "grammatical islands" invisible at the trigram level. English phonotactics requires at least <span class="math">LT₃</span> in the McNaughton–Papert locally testable hierarchy: all constraints are captured by 3-symbol windows, and the space fragments when forced to 4-symbol resolution. Data recomputed from full CMUdict (134K words, 858K phonemes).
+The connected component count jumps from <span class="math">β₀ = 25</span> (order 3) to <span class="math">β₀ = 231</span> (order 4) — a 9.2× increase. This fragmentation means that 4-grams reveal disjoint "grammatical islands" invisible at the trigram level. English phonotactics requires at least <span class="math">LT₃</span> in the McNaughton–Papert locally testable hierarchy: all constraints are captured by 3-symbol windows, and the space fragments when forced to 4-symbol resolution. Data recomputed from full CMUdict (126K words, 858K phonemes).
 </div>
 
 <h3>5.2 McNaughton–Papert Connection</h3>
@@ -291,7 +291,7 @@ The deep connection: <span class="math">∂</span>-naturality (OP11, Theorem 2) 
 <table>
 <tr><th>Domain</th><th>Scale</th><th>Key Result</th></tr>
 <tr><td>BOC/CLOC (chemistry)</td><td>123.68M compounds</td><td>17 forbidden r-vectors, Axiom A (2 Boolean rules)</td></tr>
-<tr><td>English phonotactics</td><td>134K words (CMUdict)</td><td>4 absolute rules, 2D-rich topology, LT₃ horizon</td></tr>
+<tr><td>English phonotactics</td><td>126K words (CMUdict)</td><td>4 absolute rules, 2D-rich topology, LT₃ horizon</td></tr>
 <tr><td>Peano Arithmetic</td><td>36 Π₁ sentences</td><td>r_min(PA) ≤ 25, Con(PA) at rank 25 [v3 correction]</td></tr>
 <tr><td>Atomic E1 selection rules</td><td>28 LS terms</td><td>5 Boolean rules, 84.1% forbidden</td></tr>
 <tr><td>Nuclear chart</td><td>20,886 (Z,N) pairs</td><td>6 Boolean rules, 81.7% forbidden</td></tr>
@@ -340,7 +340,7 @@ The deep connection: <span class="math">∂</span>-naturality (OP11, Theorem 2) 
 
 <ol>
   <li><strong>Survey scope.</strong> Proof sketches omit details present in companion papers. Full rigor for each theorem appears in the respective OP documents.</li>
-  <li><strong>Phonotactics data.</strong> English phonotactics results are based on CMUdict (134K words). Cross-linguistic validation across other languages has not been performed.</li>
+  <li><strong>Phonotactics data.</strong> English phonotactics results are based on CMUdict (126K words). Cross-linguistic validation across other languages has not been performed.</li>
   <li><strong>Protein domains.</strong> The Pfam pipeline demonstration uses only 7 domains. Full-scale analysis requires the complete Pfam dataset (~20K domains).</li>
   <li><strong>Mandelbrot side.</strong> The Parabolic category relies on Klebanoff (2001) for the π-emergence proof. Independent computational verification of the Mandelbrot-side pipeline has not been performed.</li>
   <li><strong>Emergence category.</strong> The category Emergence (§3.2) is schematic. A fully rigorous construction requires axiomatizing the four-stage pipeline structure.</li>

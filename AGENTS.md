@@ -1,6 +1,6 @@
 # Forbidden Pattern Functor Series
 
-> Forb: CSS^op → BoolAlg — universal constraint extraction from combinatorial symbol systems
+> UniForb, BiForb: CSS → BoolAlg — universal constraint extraction from combinatorial symbol systems
 
 **Status:** 7 papers + 7 News & Views pages (HTML) | Author: Shin UOTA | Language: English | Licence: CC BY 4.0
 

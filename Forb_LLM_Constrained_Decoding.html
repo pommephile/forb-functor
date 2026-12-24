@@ -87,7 +87,7 @@ June 2026
 <div class="abstract">
 <strong>Abstract.</strong>
 We implement Forb-constrained decoding — a hard-output-constraint method derived from the
-Forbidden Pattern Functor <span class="math-inline">Forb: CSS^op → BoolAlg</span> —
+Forbidden Pattern Functor <span class="math-inline">UniForb, BiForb: CSS → BoolAlg</span> —
 on a subword-tokenized large language model (Llama-3.2-3B, WikiText-2 corpus).
 The result is a controlled failure: 99.6% of subword bigrams are forbidden in the
 training corpus, and Forb-constrained generation collapses into incoherent repetition
@@ -120,7 +120,7 @@ never be generated [1–4].
 </p>
 
 <p>
-The Forbidden Pattern Functor <span class="math-inline">Forb: CSS^op → BoolAlg</span>
+The Forbidden Pattern Functor <span class="math-inline">UniForb, BiForb: CSS → BoolAlg</span>
 [5] offers a <em>hard</em> alternative. Theorem 3.2 of the parent paper establishes
 that <span class="math-inline">Forb(C)</span> — the set of bigrams with count zero in
 a training corpus <span class="math-inline">C</span> — is monotone-decreasing in

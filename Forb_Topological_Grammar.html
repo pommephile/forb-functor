@@ -68,7 +68,7 @@ June 2026
 <div class="abstract">
 <strong>Abstract.</strong>
 We apply algebraic topology to the constraint spaces extracted by the Forbidden Pattern Functor
-<span class="math-inline">Forb: CSS<sup>op</sup> &rarr; BoolAlg</span>. Two complementary structural properties emerge.
+<span class="math-inline">UniForb, BiForb: CSS → BoolAlg</span>. Two complementary structural properties emerge.
 First, <strong>Betti numbers</strong> are computed using two complementary constructions:
 the <strong>flag complex</strong> of the allowed-bigram graph (Definition 1, for &beta;<sub>1</sub>
 in de Bruijn graphs and the Grammar Expressivity metric G), and the <strong>Dowker complex</strong>
@@ -79,19 +79,19 @@ is 2D-rich (&beta;<sub>1</sub> = 0 [Dowker complex] or 1,722 [de Bruijn G<sub>2<
 structure). Second, the <strong>de Bruijn Betti sequence</strong>
 &beta;<sub>0</sub>(G<sub>2</sub>), &beta;<sub>0</sub>(G<sub>3</sub>), &hellip;
 reveals the locality horizon &mdash; the minimum k-gram order at which the constraint space
-fragments into isolated components. For English phonotactics (CMUdict, 134K words),
+fragments into isolated components. For English phonotactics (CMUdict, 126K words),
 &beta;<sub>0</sub>(G<sub>2</sub>) = 3, &beta;<sub>0</sub>(G<sub>3</sub>) = 25,
 &beta;<sub>0</sub>(G<sub>4</sub>) = 231, establishing a locality horizon at LT<sub>3</sub>
 with a 9.2&times; fragmentation at order 4. We define a grammar expressivity metric
 G = log<sub>2</sub>(&beta;<sub>1</sub> + 1) &middot; (R/|S|) and compute it across five domains
-(BOC, Nuclear, Atomic E1, Standard Model, English phonotactics at de Bruijn G<sub>2</sub> level). All Betti numbers are recomputed with full CMUdict (134K words) and verified.
+(BOC, Nuclear, Atomic E1, Standard Model, English phonotactics at de Bruijn G<sub>2</sub> level). All Betti numbers are recomputed with full CMUdict (126K words) and verified.
 </div>
 
 <!-- ============================================================ -->
 <h2>§1 Introduction</h2>
 
 <p>
-The Forbidden Pattern Functor <span class="math-inline">Forb: CSS<sup>op</sup> &rarr; BoolAlg</span>
+The Forbidden Pattern Functor <span class="math-inline">UniForb, BiForb: CSS → BoolAlg</span>
 [1] extracts Boolean constraints from the systematic absence of patterns in any combinatorial
 symbol system. Its output is a set of forbidden bigrams and the minimal Boolean rules governing
 their absence. But the <em>shape</em> of the constraint space &mdash; its topology &mdash; carries
@@ -119,7 +119,7 @@ G<sub>2</sub>, G<sub>3</sub>, G<sub>4</sub>, &hellip; over k-grams reveals the s
 constraints become non-local. The component count &beta;<sub>0</sub>(G<sub>k</sub>) explodes at
 a specific k, identifying the McNaughton&ndash;Papert locality horizon LT<sub>k</sub> [2] &mdash;
 the minimum window size needed to capture all sequential constraints. We compute this sequence
-for English phonotactics (134K words) and establish LT<sub>3</sub>.
+for English phonotactics (126K words) and establish LT<sub>3</sub>.
 </p>
 
 <!-- ============================================================ -->
@@ -171,7 +171,7 @@ The ratio &beta;<sub>1</sub>/|V| = 252/111 ≈ 2.27 is the normalized first Bett
 <h3>2.2 Phonology: 2D-Rich Grammar</h3>
 
 <p>
-For English phonotactics (CMUdict, 134K words, 39 phonemes), the allowed-bigram graph has
+For English phonotactics (CMUdict, 126K words, 39 phonemes), the allowed-bigram graph has
 39 vertices and 420 edges (via the de Bruijn construction at k=2, treating phoneme-level
 adjacency). However, the full constraint structure is best captured at the <em>k-gram</em>
 level. At the bigram level:
@@ -193,7 +193,7 @@ At the full constraint level, the Dowker complex K<sub>D</sub> (Definition 1b) c
 <strong>zero independent cycles</strong> (&beta;<sub>1</sub> = 0) when considering the
 non-bipartite full graph. This is the opposite of chemistry: <strong>2D-rich grammar</strong>,
 where constraint complexity resides in higher-dimensional void structures rather than cycles.
-The 249 forbidden bigrams (16.4%) amplify into 7,130 independent voids &mdash; a 28.6-fold
+The 250 forbidden bigrams (16.4%) amplify into 7,130 independent voids &mdash; a 28.6-fold
 amplification.
 </p>
 
@@ -255,7 +255,7 @@ to suffix (s<sub>2</sub>,&hellip;,s<sub>k</sub>) exists iff the k-gram
 the fragmentation of the sequential constraint space as window size increases.
 </div>
 
-<h3>3.1 English Phonotactics (CMUdict, 134K words)</h3>
+<h3>3.1 English Phonotactics (CMUdict, 126K words)</h3>
 
 <table>
   <tr><th>k</th><th>|V<sub>k</sub>|</th><th>|E<sub>k</sub>|</th><th>&beta;<sub>0</sub></th><th>&beta;<sub>1</sub></th><th>&beta;<sub>1</sub>/|V|</th></tr>
@@ -378,7 +378,7 @@ the Betti hierarchy is about topological complexity.
   <li><strong>Cross-domain Betti numbers for non-BOC domains</strong> are computed on
       reduced or approximate models. Full phonotactic Betti numbers (&beta;<sub>2</sub> = 7,130)
       use the Dowker complex of the phoneme co-occurrence relation and have not been
-      independently verified on all 134K words.</li>
+      independently verified on all 126K words.</li>
   <li><strong>Locality horizon threshold &theta;</strong> is empirically set at 5&times; for
       this analysis. Cross-domain calibration of &theta; (chemical, nuclear, protein domains)
       has not been performed.</li>
@@ -421,7 +421,7 @@ the Betti hierarchy is about topological complexity.
   Shin UOTA. Topological Signatures of Constraint Spaces. June 2026.<br>
   1 Theorem · 4 Definitions · 2 Findings · 6 Limitations · 9 References<br>
   OP3 (Betti&ndash;Grammar Correspondence) + OP4 (Locality Horizon).<br>
-  All Betti numbers recomputed with full CMUdict (134K words).<br>
+  All Betti numbers recomputed with full CMUdict (126K words).<br>
   <a href="Forbidden_Pattern_Functor.html">Parent paper</a> ·
   <a href="Forb_Survey.html">Survey</a> ·
   <a href="Forb_Functor_Tower.html">Tower</a> ·

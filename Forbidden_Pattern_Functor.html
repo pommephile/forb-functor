@@ -112,20 +112,19 @@ June 2026
 
 <div class="abstract">
 <strong>Abstract.</strong>
-We propose the <em>forbidden pattern functor</em> <span class="math-inline">Forb: CSS → BoolAlg</span>,
+We propose the <em>forbidden pattern functors</em> <span class="math-inline">UniForb, BiForb: CSS → BoolAlg</span>,
 which extracts Boolean constraints from any combinatorial symbol system — a triple
 <span class="math-inline">(S, F, C)</span> of a finite sign set <span class="math-inline">S</span>,
 an <span class="math-inline">n</span>-bit feature map <span class="math-inline">F: S → {0,1}ⁿ</span>, and a finite corpus
 <span class="math-inline">C ⊂ S*</span>. Forb maps each such system to the Boolean algebra of feature-level
 constraints that hold <em>absolutely</em> — satisfied by no observed bigram in the corpus.
-We prove that Forb is a contravariant functor (Theorem 3.1) that is antitone in the
-corpus (Theorem 3.2), and we establish the commutativity of three independent
+We prove that UniForb (single signs) and BiForb (adjacent pairs) are covariant functors (Theorem 3.1) and antitone in the corpus (Theorem 3.2), and we establish the commutativity of three independent
 mathematical formulations — coalgebra, Dowker simplicial complex, and formal concept
 analysis — that all encode the same forbidden-pattern space (Theorem 4.1). The
 construction is shown to specialise McNaughton–Papert local languages through
 feature compression (§1.1), to instantiate Angluin's positive-data learning
-conditions (§5), and to operate identically across chemistry (107.8M compounds),
-English phonotactics (134K words (CMUdict), four absolute rules extracted automatically), and
+conditions (§5), and to operate identically across chemistry (123.68M compounds),
+English phonotactics (CMUdict, 126K word spellings, 250 forbidden bigrams), and
 undeciphered scripts (Indus, Linear A, Proto-Elamite; the Proto-Elamite application
 yields 503 significant forbidden bigrams and 22 automatically classified sign-function
 classes from 1,585 CDLI texts, §6.3). The framework is subject to
@@ -215,8 +214,9 @@ Boolean constraints, constitutes a grammar extracted purely from silence.
 This paper formalises this operation as a functor:
 </p>
 
-<div class="math-block">Forb: CSS → BoolAlg
-  Forb(S, F, C) = { φ : ∀(s₁,s₂)∈S², φ(F(s₁),F(s₂))=1 ⇒ count((s₁,s₂), C)=0 }</div>
+<div class="math-block">UniForb, BiForb: CSS → BoolAlg
+UniForb(S, F, C) = P(X₁ ∖ {F(s) : s occurs in C})
+BiForb(S, F, C) = P(X₂ ∖ {(F(s₁),F(s₂)) : (s₁,s₂) occurs in C})</div>
 
 <p>
 where <span class="math-inline">CSS</span> is the category of Combinatorial Symbol
@@ -231,11 +231,10 @@ combinatorial symbol system of interest.
 
 <p>
 The operation was discovered in organic chemistry, where enumerating forbidden
-combinations of seven electronic-effect generators across 107.8 million compounds
+combinations of seven electronic-effect generators across 123.68 million compounds
 yielded Axiom A — a Boolean constraint with zero counterexamples at that scale
 (§1.2). The same pipeline, applied to English phonotactics with a seven-bit
-articulatory feature encoding, automatically extracted four absolute phonotactic
-rules from the CMU Pronouncing Dictionary (§1.3). The identical mathematics
+articulatory feature encoding, extracted the forbidden phoneme bigrams of the CMU Pronouncing Dictionary (§1.3; 250 of 1,521, 16.4%) and tested candidate feature-level rules against the full dictionary. The identical mathematics
 applies to undeciphered scripts (Indus, Linear A, Proto-Elamite) — with a
 complete Proto-Elamite analysis yielding 503 significant forbidden bigrams
 and 22 functional sign classes (§6.3) — and protein
@@ -293,9 +292,7 @@ enumerating concrete forbidden sign pairs, we extract Boolean constraints on
 feature vectors, reducing the description length from
 <span class="math-inline">O(|S|²)</span> to <span class="math-inline">O(2²ⁿ)</span>,
 which is an exponential compression when
-<span class="math-inline">2ⁿ ≪ |S|</span>. In the BOC case, <span class="math-inline">|S| = 128</span>
-r-vectors but only 7 features, compressing 16,384 possible bigrams into 16,384
-Boolean constraint candidates, of which fewer than 20 survive as absolute.
+<span class="math-inline">2ⁿ ≪ |S|</span>. In the BOC case the alphabet is the 2⁷ = 128 EEE profiles: 111 occur in the corpus and 17 never occur; feature-level compression turns the 17 absent profiles into 2 Boolean constraints, of which Axiom A is the central one.
 </p>
 
 <table>
@@ -324,11 +321,7 @@ subset</em> of Hayes–Wilson: instead of maximum-entropy weights, we extract
 only the constraints with weight → ∞ — the absolute, zero-exception rules.
 This is both a restriction (gradient rules are excluded) and a virtue:
 the rules that survive are Popperian — a single counterexample falsifies
-them. The English phonotactics verification (§6.2) confirms this relationship
-empirically: the four absolute rules extracted automatically by Forb correspond
-to three Hayes–Wilson constraints with effective infinite weight, while the
-two gradient rules (voicing agreement, heterorganic clusters) correspond
-to finite-weight constraints. The foundational framework for English
+them. The English phonotactics analysis (§6.2) illustrates the relationship empirically: the candidate rules extracted automatically by Forb have the same form as Hayes–Wilson constraints, and measuring their exception counts on the full CMUdict gives a gradient strength rather than an absolute weight. The foundational framework for English
 phonology is Chomsky &amp; Halle (1968), whose distinctive feature system is the
 intellectual precursor to the 7-bit articulatory encoding used in §6.2.
 </p>
@@ -479,15 +472,18 @@ generators:
 <span class="math-inline">ε_LU</span> (LUMO electrophilicity),
 <span class="math-inline">ν_π</span> (π nucleophilicity), and
 <span class="math-inline">ν_LP</span> (lone-pair nucleophilicity).
-A compound is encoded as the set of functional groups it contains, reduced
-to an r-vector (a 128-dimensional bit-vector indicating which of the
-<span class="math-inline">2⁷</span> EEE profiles are present).
+Each functional group has a 7-bit EEE profile (one bit per generator);
+a compound is encoded as an <strong>r-vector</strong>, the 128-bit incidence
+vector of the profiles it contains (one bit per EEE profile). The corpus-level
+object is the set of profiles that occur in at least one compound: 111 of the
+128 occur, 17 never occur. This is an instance of <strong>UniForb</strong>
+(single profiles); it is not a statement about ordered pairs.
 </p>
 
 <p>
 Applying the forbidden-pattern pipeline to a corpus of 21.4 million compounds
 yielded 20 candidate absolute constraints — Boolean formulas over the seven
-EEE features that no observed compound violated. Upon scaling to 107.8 million
+EEE features that no observed compound violated. Upon scaling to 123.68 million
 compounds, three of these constraints acquired counterexamples and were
 demoted; 17 remained absolute. The central one is:
 </p>
@@ -501,7 +497,7 @@ Interpretation: If a compound contains an acidic C–H bond
 π-nucleophile (<span class="math-inline">ν_π</span>) or a LUMO-level
 electrophile (<span class="math-inline">ε_LU</span>). Organic compounds
 violating this constraint — having an acidic C–H but lacking both
-complementary electronic structures — do not exist in the 107.8M-compound
+complementary electronic structures — do not exist in the 123.68M-compound
 corpus. A single counterexample would falsify Axiom A.
 </p>
 </div>
@@ -523,23 +519,26 @@ This five-step pipeline is the concrete origin of the abstract Forb functor.
 
 <p>
 To test the domain-neutrality claim, the same five-step pipeline was applied
-to the CMU Pronouncing Dictionary (~134K English words (CMUdict), 39 ARPABET phonemes).
+to the CMU Pronouncing Dictionary (cmudict.dict master, 126,038 word spellings; 39 ARPAbet phonemes; stress digits stripped).
 Each phoneme was encoded in 7 bits: consonant/vowel, voicing, place of
 articulation (2 bits), manner of articulation (2 bits), and a consonant/vowel
-marker. The pipeline enumerated all <span class="math-inline">39² = 1,521</span>
-possible phoneme bigrams, of which 909 (59.8%) were forbidden (<em>i.e.</em>,
-never appear in any CMUdict entry). From these 909, feature-level clustering
-extracted five rules, three of which are absolute (zero exceptions at scale):
+marker. The pipeline enumerated all <span class="math-inline">39² = 1,521</span> possible phoneme bigrams, of which 250 (16.4%) were forbidden (<em>i.e.</em>, never appear in any of the 126,038 CMUdict word spellings). Feature-level clustering proposed candidate rules; on the full CMUdict none of them is exceptionless, and we report the exception counts rather than claiming absolute status:
 </p>
 
 <table>
 <tr><th>#</th><th>Rule</th><th>Status</th><th>Linguistic Ground Truth</th></tr>
-<tr><td>R1</td><td><span class="math-inline">*HH + C</span> (<span class="math-inline">/h/</span> never before consonant)</td><td>✅ ABSOLUTE (0 exceptions)</td><td>Correct: <span class="math-inline">/h/</span> only appears before vowels in English</td></tr>
-<tr><td>R2</td><td><span class="math-inline">*ZH + [-voi] stop</span> (<span class="math-inline">/ʒ/</span> never before <span class="math-inline">/p,t,k/</span>)</td><td>✅ ABSOLUTE (0 exceptions)</td><td>Correct: <span class="math-inline">/ʒ/</span> is distributionally highly restricted</td></tr>
-<tr><td>R3</td><td><span class="math-inline">*T/D + SH/ZH</span> (affricate merger blocks coronals before palato-alveolars)</td><td>✅ ABSOLUTE (0 exceptions)</td><td>Correct: <span class="math-inline">T+SH → CH</span>, <span class="math-inline">D+ZH → J</span> obligatorily</td></tr>
-<tr><td>R4</td><td>Heterorganic voiceless stop clusters</td><td>⚠️ GRADIENT (3 exceptions)</td><td>Correct: "act" = <span class="math-inline">K+T</span>, "apt" = <span class="math-inline">P+T</span> exist</td></tr>
-<tr><td>R5</td><td>Obstruent voicing agreement</td><td>⚠️ GRADIENT (~17 exceptions)</td><td>Correct: English allows mixed-voice clusters across syllable boundaries</td></tr>
+<tr><td>R1</td><td><span class="math-inline">*HH + C</span> (<span class="math-inline">/h/</span> before consonant)</td><td>GRADIENT (234 exceptions, before L/M/N/R/W/Y)</td><td>Not absolute in CMUdict: "human", "Hugh" and similar forms</td></tr>
+<tr><td>R2</td><td><span class="math-inline">*ZH + [-voi] stop</span> (<span class="math-inline">/ʒ/</span> before <span class="math-inline">/p,t,k/</span>)</td><td>GRADIENT (3 exceptions: ZH+K)</td><td>Distributionally restricted, not exceptionless</td></tr>
+<tr><td>R3</td><td><span class="math-inline">*T/D + SH/ZH</span> (coronals before palato-alveolars)</td><td>GRADIENT (T+SH 10; D+SH 42; D+ZH 0; T+ZH 0)</td><td>Near-absolute only; the "0" cells are genuine gaps</td></tr>
+<tr><td>R4</td><td>Heterorganic voiceless stop clusters</td><td>GRADIENT (2,677 tokens, 6 pairs)</td><td>English ("act" = K+T, "apt" = P+T) requires them</td></tr>
+<tr><td>R5</td><td>Obstruent voicing agreement</td><td>GRADIENT (3,122 tokens, 89 types)</td><td>Mixed-voice clusters occur across syllable boundaries</td></tr>
 </table>
+<p style="font-size:0.85em;color:#666;">
+Recomputed from cmudict.dict (cmusphinx/cmudict, master, 2026-12-24): 126,038
+distinct word spellings, 39 ARPAbet phonemes (stress digits stripped), 800,114
+phoneme tokens. Earlier subsets ("33,374 words", "909 forbidden bigrams") are
+superseded; see data/CANONICAL_DATA.md.
+</p>
 
 <p>
 The key finding: the same seven-bit encoding and the same
@@ -691,121 +690,128 @@ can be compared only through their shared feature vocabulary.
 <h3 id="s3-1">3.1 Definition and Functoriality</h3>
 
 <p>
-Let <strong>BoolAlg</strong> be the category whose objects are finite Boolean
-algebras (equivalently, powerset algebras <span class="math-inline">P(X)</span>
-for finite <span class="math-inline">X</span>) and whose morphisms are
-Boolean algebra homomorphisms. We construct a <em>contravariant</em> functor
-<span class="math-inline">Forb: CSS^op → BoolAlg</span>.
+Let <strong>BoolAlg</strong> be the category of finite Boolean algebras
+(equivalently, powerset algebras <span class="math-inline">P(X)</span> for
+finite <span class="math-inline">X</span>) with Boolean homomorphisms as
+morphisms. The forbidden-pattern construction has two instances, one for
+single signs and one for adjacent pairs. We call them <strong>UniForb</strong>
+(unigram: one sign at a time) and <strong>BiForb</strong> (bigram: an ordered
+adjacent pair). Both are <em>covariant</em> functors
+<span class="math-inline">CSS → BoolAlg</span>.
+</p>
+
+<p>
+Write <span class="math-inline">X₁ = {0,1}ⁿ</span> for the space of sign
+feature vectors and <span class="math-inline">X₂ = X₁ × X₁</span> for the space
+of feature vectors of ordered pairs. For a CSS
+<span class="math-inline">A = (S, F, C)</span> let
+<span class="math-inline">U₁(A) ⊆ X₁</span> be the set of feature vectors
+attained by signs that occur in the corpus <span class="math-inline">C</span>,
+and let <span class="math-inline">U₂(A) ⊆ X₂</span> be the set of feature-vector
+pairs attained by ordered pairs <span class="math-inline">(s₁,s₂)</span> that
+occur adjacently in <span class="math-inline">C</span>. Put
+<span class="math-inline">𝔉₁(A) = X₁ ∖ U₁(A)</span> and
+<span class="math-inline">𝔉₂(A) = X₂ ∖ U₂(A)</span>: these are the
+<em>forbidden pattern sets</em> (the set of feature patterns that never occur).
 </p>
 
 <div class="definition">
-<div class="label">Definition 3.1 — The Forbidden Pattern Functor <span class="status-tag status-DEFINITIONAL">DEFINITIONAL</span></div>
+<div class="label">Definition 3.1 — UniForb and BiForb <span class="status-tag status-DEFINITIONAL">DEFINITIONAL</span></div>
 <p>
-<strong>On objects:</strong> For a CSS <span class="math-inline">(S, F, C)</span>,
-let <span class="math-inline">X = {0,1}ⁿ × {0,1}ⁿ</span> be the set of all
-possible feature-vector pairs for bigram classification. Define
-<span class="math-inline">Forb(S, F, C)</span> as the Boolean subalgebra of
-<span class="math-inline">P(X)</span> generated by the set:
-</p>
-<div class="math-block">Forb(S,F,C) = { φ ⊆ X : ∀(s₁,s₂)∈S²,
-  (F(s₁),F(s₂)) ∈ φ  ⇒  count((s₁,s₂), C) = 0 }</div>
-<p>
-Equivalently, <span class="math-inline">φ ∈ Forb(S,F,C)</span> iff every bigram
-whose feature-pair falls in <span class="math-inline">φ</span> is absent from
-the corpus. In computational terms,
-<span class="math-inline">Forb(S,F,C)</span> is the set of all feature-level
-Boolean constraints that the corpus satisfies absolutely.
+<strong>On objects.</strong>
+<span class="math-inline">UniForb(S, F, C) = P(𝔉₁(S, F, C))</span> and
+<span class="math-inline">BiForb(S, F, C) = P(𝔉₂(S, F, C))</span>, with the
+Boolean operations inherited from the ambient powersets (relative complement
+with respect to <span class="math-inline">𝔉ᵢ</span>).
 </p>
 <p>
-<strong>On morphisms:</strong> Given a CSS morphism
-<span class="math-inline">τ: (S₁,F₁,C₁) → (S₂,F₂,C₂)</span>, define
-<span class="math-inline">Forb(τ): Forb(S₂,F₂,C₂) → Forb(S₁,F₁,C₁)</span>
-by <span class="math-inline">Forb(τ)(φ) = φ</span> (the same subset of
-<span class="math-inline">X</span>). This is well-defined because feature
-preservation (<span class="math-inline">F₂ ∘ τ = F₁</span>) implies that
-<span class="math-inline">X</span> is identical for both systems: both map
-signs into <span class="math-inline">{0,1}ⁿ</span>, so the feature-pair
-space is independent of <span class="math-inline">S</span>.
+<strong>On morphisms.</strong> A CSS morphism
+<span class="math-inline">τ: A → B</span> satisfies
+<span class="math-inline">F_B ∘ τ = F_A</span> and corpus compatibility: every
+sign (respectively adjacent ordered pair) occurring in <span class="math-inline">C_A</span>
+occurs in <span class="math-inline">C_B</span>. Hence
+<span class="math-inline">U₁(A) ⊆ U₁(B)</span> and
+<span class="math-inline">U₂(A) ⊆ U₂(B)</span>, so
+<span class="math-inline">𝔉ᵢ(B) ⊆ 𝔉ᵢ(A)</span>. Define
+<span class="math-inline">Forbᵢ(τ): P(𝔉ᵢ(A)) → P(𝔉ᵢ(B))</span> by
+<span class="math-inline">φ ↦ φ ∩ 𝔉ᵢ(B)</span> (restriction of a forbidden
+pattern set to the target's forbidden universe).
 </p>
 </div>
 
 <div class="theorem">
-<div class="label">Theorem 3.1 — Functoriality of Forb <span class="status-tag status-DEDUCTIVE">DEDUCTIVE</span></div>
+<div class="label">Theorem 3.1 — Functoriality of UniForb and BiForb <span class="status-tag status-DEDUCTIVE">DEDUCTIVE</span></div>
 <p>
-<span class="math-inline">Forb: CSS^op → BoolAlg</span> is a contravariant functor.
+<span class="math-inline">UniForb: CSS → BoolAlg</span> and
+<span class="math-inline">BiForb: CSS → BoolAlg</span> are covariant functors.
 </p>
-<p><em>Proof.</em> We verify the two functor axioms.</p>
+<p><em>Proof.</em> We check the two functor axioms for
+<span class="math-inline">Forbᵢ</span> (the argument is identical for i = 1, 2).</p>
 <p>
-<strong>(i) Identity preservation.</strong>
-Let <span class="math-inline">id_{CSS}: (S,F,C) → (S,F,C)</span> be the
-identity morphism (the identity function on <span class="math-inline">S</span>).
-Then <span class="math-inline">Forb(id_{CSS})(φ) = φ</span> for all
-<span class="math-inline">φ</span>, which is the identity homomorphism on
-<span class="math-inline">Forb(S,F,C)</span>.
-</p>
-<p>
-<strong>(ii) Composition preservation.</strong>
-Let <span class="math-inline">τ₁: (S₁,F₁,C₁) → (S₂,F₂,C₂)</span> and
-<span class="math-inline">τ₂: (S₂,F₂,C₂) → (S₃,F₃,C₃)</span> be CSS morphisms.
-In <span class="math-inline">CSS^op</span>, composition reverses:
-<span class="math-inline">τ₁^op ∘ τ₂^op = (τ₂ ∘ τ₁)^op</span>.
-We must show <span class="math-inline">Forb(τ₂ ∘ τ₁) = Forb(τ₁) ∘ Forb(τ₂)</span>.
+<strong>(i) Identity.</strong> For
+<span class="math-inline">id: A → A</span> we have
+<span class="math-inline">𝔉ᵢ(A) = 𝔉ᵢ(A)</span> and
+<span class="math-inline">φ ↦ φ ∩ 𝔉ᵢ(A) = φ</span>, the identity homomorphism.
 </p>
 <p>
-For any <span class="math-inline">φ ∈ Forb(S₃,F₃,C₃)</span>:
-<span class="math-inline">Forb(τ₂ ∘ τ₁)(φ) = φ</span> (by definition of Forb on morphisms).
-Also: <span class="math-inline">Forb(τ₁)(Forb(τ₂)(φ)) = Forb(τ₁)(φ) = φ</span>.
-Therefore <span class="math-inline">Forb(τ₂ ∘ τ₁) = Forb(τ₁) ∘ Forb(τ₂)</span>.
+<strong>(ii) Composition.</strong> Let
+<span class="math-inline">τ₁: A → B</span> and
+<span class="math-inline">τ₂: B → D</span> be CSS morphisms. Then
+<span class="math-inline">Uᵢ(A) ⊆ Uᵢ(B) ⊆ Uᵢ(D)</span>, so
+<span class="math-inline">𝔉ᵢ(D) ⊆ 𝔉ᵢ(B) ⊆ 𝔉ᵢ(A)</span>. For
+<span class="math-inline">φ ∈ P(𝔉ᵢ(A))</span>:
+<span class="math-inline">Forbᵢ(τ₂ ∘ τ₁)(φ) = φ ∩ 𝔉ᵢ(D)</span>, and
+<span class="math-inline">Forbᵢ(τ₂)(Forbᵢ(τ₁)(φ)) = (φ ∩ 𝔉ᵢ(B)) ∩ 𝔉ᵢ(D) = φ ∩ 𝔉ᵢ(D)</span>.
+So <span class="math-inline">Forbᵢ(τ₂ ∘ τ₁) = Forbᵢ(τ₂) ∘ Forbᵢ(τ₁)</span>.
 </p>
 <p>
-The key step requiring verification is that <span class="math-inline">Forb(τ)</span>
-is indeed a Boolean algebra homomorphism. Since both domain and codomain are
-subalgebras of <span class="math-inline">P(X)</span> with <span class="math-inline">Forb(τ)(φ) = φ</span>,
-the map is literally the inclusion (or identity on the shared
-<span class="math-inline">X</span>-subsets), which trivially preserves
-<span class="math-inline">∧</span>, <span class="math-inline">∨</span>, and
-<span class="math-inline">¬</span>.
-</p>
-<p>
-<strong>Contravariance verification.</strong>
-For the above to be valid, we must verify that if
-<span class="math-inline">φ ∈ Forb(S₂,F₂,C₂)</span>, then
-<span class="math-inline">Forb(τ)(φ) = φ ∈ Forb(S₁,F₁,C₁)</span>.
-Suppose for contradiction that <span class="math-inline">φ ∉ Forb(S₁,F₁,C₁)</span>.
-Then there exists <span class="math-inline">(s₁, s₂) ∈ S₁ × S₁</span> such that
-<span class="math-inline">(F₁(s₁),F₁(s₂)) ∈ φ</span> and
-<span class="math-inline">count((s₁, s₂), C₁) > 0</span>. By corpus compatibility,
-<span class="math-inline">(τ(s₁), τ(s₂))</span> has positive count in
-<span class="math-inline">C₂</span>. By feature preservation,
-<span class="math-inline">(F₂(τ(s₁)), F₂(τ(s₂))) = (F₁(s₁), F₁(s₂)) ∈ φ</span>.
-Thus <span class="math-inline">φ</span> would fail to forbid a bigram with
-positive count in <span class="math-inline">C₂</span>, contradicting
-<span class="math-inline">φ ∈ Forb(S₂,F₂,C₂)</span>. Hence the containment
-<span class="math-inline">Forb(S₂,F₂,C₂) ⊆ Forb(S₁,F₁,C₁)</span> holds.
-This establishes that Forb is a well-defined contravariant functor. ∎
+<strong>Boolean homomorphism.</strong> For
+<span class="math-inline">φ, ψ ⊆ 𝔉ᵢ(A)</span> the map
+<span class="math-inline">φ ↦ φ ∩ 𝔉ᵢ(B)</span> preserves
+<span class="math-inline">∪</span>, <span class="math-inline">∩</span>
+(the Boolean algebra operations), sends the top
+<span class="math-inline">𝔉ᵢ(A)</span> to
+<span class="math-inline">𝔉ᵢ(A) ∩ 𝔉ᵢ(B) = 𝔉ᵢ(B)</span> (the top of the
+codomain), and sends
+<span class="math-inline">𝔉ᵢ(A) ∖ φ</span> to
+<span class="math-inline">(𝔉ᵢ(A) ∖ φ) ∩ 𝔉ᵢ(B) = 𝔉ᵢ(B) ∖ (φ ∩ 𝔉ᵢ(B))</span>,
+the complement in the codomain. Hence it is a Boolean homomorphism. ∎
 </p>
 <p style="font-size:0.85em;color:#888;">
-<em>Remark.</em> The action of Forb on morphisms is the inclusion map
-<span class="math-inline">Forb(τ)(φ) = φ</span>, independent of
-<span class="math-inline">τ</span>. This means Forb maps <em>all</em>
-CSS morphisms to the same identity-on-subsets homomorphism — the functor
-does not distinguish between different morphisms at the BoolAlg level.
-The contravariance manifests not in the morphism action itself but in the
-<em>direction reversal</em>: a morphism from system A to system B induces
-an inclusion <span class="math-inline">Forb(B) ⊆ Forb(A)</span> (proved
-in the contravariance verification above). The functor is therefore a
-presheaf on <strong>CSS</strong> whose restriction maps are subset
-inclusions — a structure that captures the monotonicity property
-(Theorem 3.2) but whose morphism-level discrimination is degenerate.
+<em>Remark.</em> The action of <span class="math-inline">Forbᵢ</span> on
+morphisms is restriction to the target's forbidden universe, not a bare
+identity: when <span class="math-inline">Uᵢ(A) ⊊ Uᵢ(B)</span> the homomorphism
+is a proper quotient (many forbidden patterns of A collapse to the same subset
+of <span class="math-inline">𝔉ᵢ(B)</span>). In particular, if
+<span class="math-inline">Uᵢ(A) = Uᵢ(B)</span> then the map is the identity —
+morphisms that do not change the observed feature patterns are invisible to
+the functor. This is the precise content of the earlier, incorrect claim that
+"contravariance manifests as inclusion": there is no contravariance, and the
+morphism action is generally not an inclusion.
 </p>
 </div>
 
-<div class="corollary">
-<div class="label">Corollary 3.1.1 — Forb as a Presheaf <span class="status-tag status-DEDUCTIVE">DEDUCTIVE</span></div>
 <p>
-Forb is a presheaf on <strong>CSS</strong> valued in
-<strong>BoolAlg</strong>. The restriction maps are inclusions:
-larger corpora yield more restrictive constraint sets.
+<strong>Which functor applies where.</strong> The BOC/CLOC chemistry
+application (§1.2, §6.1) enumerates single 7-bit r-vectors (128 possibilities,
+111 observed, 17 never observed): it is an instance of <strong>UniForb</strong>.
+The English phonotactics application (§1.3, §6.2) and the LLM decoding
+application (§6.5) constrain ordered adjacent pairs of phonemes or tokens: they
+are instances of <strong>BiForb</strong>. The remaining sections use
+<strong>BiForb</strong> unless stated otherwise; all results on monotonicity
+and convergence (Theorem 3.2, Theorem 3.3) hold verbatim for either
+<span class="math-inline">Forbᵢ</span>.
+</p>
+
+<div class="corollary">
+<div class="label">Corollary 3.1.1 — Antitone in the corpus <span class="status-tag status-DEDUCTIVE">DEDUCTIVE</span></div>
+<p>
+For fixed <span class="math-inline">(S, F)</span> and corpora
+<span class="math-inline">C ⊆ C'</span>, we have
+<span class="math-inline">Uᵢ(C) ⊆ Uᵢ(C')</span> and therefore
+<span class="math-inline">𝔉ᵢ(C') ⊆ 𝔉ᵢ(C)</span> and
+<span class="math-inline">Forbᵢ(C') ⊆ Forbᵢ(C)</span> as Boolean algebras: a
+larger corpus can only shrink the forbidden set.
 </p>
 </div>
 
@@ -1399,26 +1405,26 @@ which is tractable for small <span class="math-inline">n</span> (certainly for
 <p>
 The BOC (Biological Organic Coalgebra) framework encodes organic functional
 groups as 7-bit vectors over seven Electronic Effect Element (EEE) generators:
-ET, α_CH, ρ_rad, ε_π, ε_LU, ν_π, ν_LP. The 42 SMARTS patterns detect the
+ET, α_CH, ρ_rad, ε_π, ε_LU, ν_π, ν_LP. The 43 SMARTS patterns detect the
 presence of each EEE generator, and each compound is reduced to a 128-bit
-r-vector (one bit per EEE combination). The corpus C comprises 107.8M
+r-vector (one bit per EEE combination). The corpus C comprises 123.68M
 compounds from PubChem and ChEMBL.
 </p>
 
 <table>
 <tr><th>Step</th><th>Operation</th><th>Scale</th></tr>
-<tr><td>Encode</td><td>Compound → r-vector (128 bits)</td><td>107.8M compounds</td></tr>
-<tr><td>Enumerate</td><td>All possible r-vector combinations</td><td>128² = 16,384 bigrams</td></tr>
-<tr><td>Count</td><td>Frequency in corpus</td><td>Variable (many > 10⁶, some 0)</td></tr>
-<tr><td>Filter</td><td>Keep cnt = 0 + statistical significance test</td><td>17 surviving (3 demoted at scale)</td></tr>
-<tr><td>Compress</td><td>Cluster by EEE feature profiles → Boolean constraints</td><td>1 central axiom + corollaries</td></tr>
+<tr><td>Encode</td><td>Compound → 128-bit r-vector (incidence of 7-bit EEE profiles)</td><td>123.68M compounds</td></tr>
+<tr><td>Enumerate</td><td>All 2⁷ = 128 EEE profiles (UniForb: single profiles)</td><td>128 possible</td></tr>
+<tr><td>Count</td><td>Profile occurrence in corpus</td><td>111 observed / 17 absent</td></tr>
+<tr><td>Filter</td><td>Keep profiles with count = 0</td><td>17 profiles (20 candidates at 21.4M; 3 removed at 123.68M)</td></tr>
+<tr><td>Compress</td><td>Cluster the 17 absent profiles by EEE features → Boolean constraints</td><td>2 axioms (Axiom A is the central one)</td></tr>
 </table>
 
 <div class="finding">
 <div class="label">FINDING 6 — BOC Axiom A (Restated) <span class="status-tag status-EMPIRICAL">EMPIRICAL FINDING</span></div>
 <div class="math-block">α_CH = 1  ⇒  ν_π = 1  ∨  ε_LU = 1</div>
 <p>
-Status: <strong>Absolute at scale 107.8M</strong>. Zero counterexamples.
+Status: <strong>Absolute at scale 123.68M</strong>. Zero counterexamples.
 Falsifiable by a single compound containing an acidic C–H but lacking both
 a π-nucleophile and a LUMO-level electrophile.
 </p>
@@ -1441,23 +1447,19 @@ The results are reproduced here in more detail.
 
 <table>
 <tr><th>Parameter</th><th>Value</th></tr>
-<tr><td>Corpus</td><td>CMU Pronouncing Dictionary 0.7b</td></tr>
-<tr><td>Word count (parsed successfully)</td><td>33,374</td></tr>
-<tr><td>Phoneme inventory</td><td>39 (ARPABET)</td></tr>
+<tr><td>Corpus</td><td>cmudict.dict (cmusphinx/cmudict, master, downloaded 2026-12-24)</td></tr>
+<tr><td>Word count (distinct spellings)</td><td>126,038 (135,166 entries)</td></tr>
+<tr><td>Phoneme inventory</td><td>39 (ARPAbet; stress digits stripped)</td></tr>
+<tr><td>Phoneme tokens</td><td>800,114</td></tr>
 <tr><td>Feature encoding</td><td>7-bit: C/V (1), voice (1), place (2), manner (2), marker (1)</td></tr>
 <tr><td>Possible bigrams</td><td>39² = 1,521</td></tr>
-<tr><td>Observed bigrams</td><td>612 (40.2%)</td></tr>
-<tr><td>Forbidden bigrams</td><td>909 (59.8%)</td></tr>
-<tr><td>Extracted rules (absolute)</td><td>3</td></tr>
-<tr><td>Extracted rules (gradient)</td><td>2</td></tr>
+<tr><td>Observed bigrams</td><td>1,271 (83.6%)</td></tr>
+<tr><td>Forbidden bigrams</td><td>250 (16.4%)</td></tr>
+<tr><td>Candidate feature rules</td><td>5, all with exceptions on the full CMUdict (§1.3)</td></tr>
 </table>
 
 <p>
-The absolute rules (R1–R3 in §1.3) correspond to well-known English
-phonotactic constraints. Crucially, no phonology-specific programming
-was used — the pipeline is identical to the BOC chemistry pipeline, with
-only the feature encoding table changed. This is the empirical basis for
-the domain-neutrality claim.
+The candidate rules (R1–R5 in §1.3) are close to known English phonotactic constraints, but none is exceptionless once the full CMUdict is used; the series therefore reports them as gradient regularities with measured exception counts, not as absolute rules. Crucially, no phonology-specific programming was used — the pipeline is identical to the BOC chemistry pipeline, with only the feature encoding table changed.
 </p>
 
 <h3 id="s6-3">6.3 Undeciphered Scripts — Indus, Linear A, Proto-Elamite</h3>
@@ -2301,7 +2303,7 @@ the set, but in the <strong>asymptotic geometry of its boundary</strong>.
 <div class="label">FINDING 16 — Forb–Mandelbrot Structural Parallel <span class="status-tag status-STRUCTURAL">STRUCTURAL</span></div>
 <table>
 <tr><th></th><th>Mandelbrot Set</th><th>Forb Functor</th></tr>
-<tr><td>Definition</td><td><span class="math-inline">z ↦ z² + c</span> (algebraic)</td><td><span class="math-inline">Forb: CSS^op → BoolAlg</span> (combinatorial)</td></tr>
+<tr><td>Definition</td><td><span class="math-inline">z ↦ z² + c</span> (algebraic)</td><td><span class="math-inline">UniForb, BiForb: CSS → BoolAlg</span> (combinatorial)</td></tr>
 <tr><td>Input space</td><td>Complex plane ℂ</td><td>Feature hypercube {0,1}ⁿ</td></tr>
 <tr><td>Output object</td><td>Fractal boundary ∂M</td><td>Forbidden set F ⊂ {0,1}ⁿ</td></tr>
 <tr><td>Transcendental invariant</td><td><span class="math-inline">π</span> at cusp (Klebanoff 2001)</td><td><span class="math-inline">D_C(F)</span> via Baker (1966)</td></tr>
@@ -2403,7 +2405,7 @@ space (Proposition 5.1), monotonicity (Corollary 3.2.1), and the second
 Borel–Cantelli lemma. This resolves the central open question stated in the
 original manuscript: Forb is now established as an <em>inferential</em> tool,
 not merely a descriptive one. The empirical scaling evidence (BOC: 21.4M →
-107.8M, 3/20 constraints demoted; English phonotactics: stable at 134K words (CMUdict))
+123.68M, 3/20 constraints demoted; English phonotactics: stable at 126K words (CMUdict))
 is consistent with the theorem's predictions.
 </p>
 <p>
@@ -2580,16 +2582,13 @@ characteristic be expressed as a function of <span class="math-inline">D_C(F)</s
 <h2 id="s8">8. Conclusion</h2>
 
 <p>
-The forbidden pattern functor <span class="math-inline">Forb: CSS^op → BoolAlg</span>
-formalises an operation that was discovered in organic chemistry but whose
+The forbidden pattern functors <span class="math-inline">UniForb, BiForb: CSS → BoolAlg</span> formalise an operation that was discovered in organic chemistry but whose
 mathematical structure is independent of any particular domain. The key
 contributions of this paper are:
 </p>
 
 <ol style="margin:6px 0;">
-<li><strong>Functorial formulation</strong> (Theorem 3.1): Forb is a
-contravariant functor from the category of combinatorial symbol systems
-to Boolean algebras. The functorial structure guarantees that the
+<li><strong>Functorial formulation</strong> (Theorem 3.1): UniForb and BiForb are covariant functors from the category of combinatorial symbol systems to Boolean algebras. The functorial structure guarantees that the
 operation composes with symbol translations and respects the
 hierarchical organisation of corpora.</li>
 
@@ -2618,9 +2617,9 @@ Gold's impossibility theorem by restricting to a finite hypothesis
 space of Boolean constraints at fixed feature dimension.</li>
 
 <li><strong>Empirical verification</strong> (§6): The same pipeline operates
-identically on 107.8M organic compounds (chemistry) and 134K English (CMUdict)
-words (phonology), extracting domain-appropriate absolute constraints in
-both cases. The structural isomorphism extends to undeciphered scripts,
+identically on 123.68M organic compounds (chemistry; single r-vectors) and
+126K CMUdict word spellings (phonology; phoneme bigrams), producing candidate
+constraints in both cases. The structural isomorphism extends to undeciphered scripts,
 protein domain architectures, and large language model output.</li>
 
 <li><strong>LLM applications</strong> (§6.5–6.6): Forb-constrained decoding
