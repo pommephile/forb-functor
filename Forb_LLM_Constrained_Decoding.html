@@ -148,8 +148,7 @@ a separate sample corpus, not the training data of Llama-3.2-3B.</li>
 run and a token-level run, with no measurement of graph connectivity or
 percolation, cannot support the claim.</li>
 <li><strong>Parameter error.</strong> The earlier text wrote "at most
-2<sup>128</sup>" for the pair space; with a 128,256-token vocabulary the number
-of ordered token pairs is <span class="math-inline">128,256² = 16,449,588,736</span>
+2<sup>128</sup>" for the pair space; with a 128,256-token vocabulary the number of ordered token pairs is <span class="math-inline">128,256² = 16,449,601,536</span>
 (about 1.6×10<sup>10</sup>), and with an active set of <span class="math-inline">m</span>
 tokens it is <span class="math-inline">m²</span>.</li>
 </ol>
@@ -181,7 +180,7 @@ metric in the June version.
 <table>
 <tr><th>Quantity</th><th>Value</th></tr>
 <tr><td>Vocabulary size (Llama-3.2 tokeniser, as stated)</td><td>128,256</td></tr>
-<tr><td>Ordered token-ID pairs (full vocabulary)</td><td>128,256² = 16,449,588,736</td></tr>
+<tr><td>Ordered token-ID pairs (full vocabulary)</td><td>128,256² = 16,449,601,536</td></tr>
 <tr><td>Ordered pairs over m active token IDs</td><td>m²</td></tr>
 <tr><td>Forbidden fraction (if a corpus of T tokens realises at most T−1 distinct bigrams)</td><td>≥ 1 − (T−1)/128,256²</td></tr>
 </table>

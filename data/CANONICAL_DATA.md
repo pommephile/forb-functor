@@ -37,6 +37,14 @@ reproduce each number.
   (from a 33,374-word subset) is withdrawn.
 - The 33,374-word / 909-forbidden-bigrams numbers came from that subset and are
   **superseded**.
+- Topology (recomputed 2026-12-24 by `scripts/recompute_topology.py`): allowed-bigram
+  simple graph |V| = 39, |E| = 700 (18 self-bigrams separate), cycle rank 662;
+  de Bruijn β₀ = (1, 1, 260, 5,358, 25,362) and β₁/|V| = (31.62, 12.94, 3.41,
+  0.70, 0.11) for k = 2..6. The cmudict master snapshot was downloaded
+  2026-12-24; no commit hash of the cmudict repository is pinned (the script
+  checks its counts against this file and exits 1 on mismatch).
+- BOC graph: 111 observed r-vectors, 362 edges of the induced Q₇ subgraph
+  (Hamming distance 1), cycle rank 252 (Q₇ has 321; 69 lost).
 
 ## 3. Other domains
 

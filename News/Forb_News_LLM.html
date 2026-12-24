@@ -32,7 +32,7 @@
 
 <p>An earlier news item reported that a token-level forbidden-bigram mask made a small instruct model violate constraints in 79.7% of generated bigrams (versus 76.6% unconstrained) and called this a "controlled failure that proves the theory".</p>
 <p><strong>The measurement is withdrawn.</strong> The statistic counted the share of generated bigrams belonging to the forbidden set that the mask forbids; if the mask is applied with the same tokenisation as the counter, the share is <strong>0% by construction</strong>. Pooled over all prompts the June numbers were 180/240 = 75.0% constrained versus 76.6% unconstrained, not an increase; the corpus token count (113,404) did not match the stated 10.8M-character corpus; and the mask corpus was a sample, not the model's training data.</p>
-<div class="highlight-box"><strong>Status.</strong> OP7 (feature-compressed LLM decoding) is <strong>Open</strong>. The revised note keeps only: the retraction, the definitional fact that a correct token-level mask yields zero forbidden bigrams, the size arithmetic (128,256² = 16,449,588,736 ordered token pairs), and a seven-point checklist for a valid re-measurement.</div>
+<div class="highlight-box"><strong>Status.</strong> OP7 (feature-compressed LLM decoding) is <strong>Open</strong>. The revised note keeps only: the retraction, the definitional fact that a correct token-level mask yields zero forbidden bigrams, the size arithmetic (128,256² = 16,449,601,536 ordered token pairs), and a seven-point checklist for a valid re-measurement.</div>
 <p>The parent paper correspondingly makes no claim that a bigram mask gives a safety or truth guarantee: it is a form-level hard mask (DEFINITIONAL, Finding 9).</p>
 
 <h2>References</h2>

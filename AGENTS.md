@@ -4,16 +4,18 @@
 
 **Status:** 7 papers + 7 News & Views pages (HTML) | Author: Shin UOTA | Language: English | Licence: CC BY 4.0
 
+Sizes below are file size in KiB rounded down.
+
 ## Papers
 
 | File | Size |
 |------|:---:|
-| `Forbidden_Pattern_Functor.html` | 144KB |
+| `Forbidden_Pattern_Functor.html` | 147KB |
 | `OP11_Categorical_Unification.html` | 13KB |
-| `Forb_PA_Godel.html` | 14KB |
+| `Forb_PA_Godel.html` | 15KB |
 | `Forb_Survey.html` | 18KB |
 | `Forb_Functor_Tower.html` | 11KB |
-| `Forb_Topological_Grammar.html` | 18KB |
+| `Forb_Topological_Grammar.html` | 19KB |
 | `Forb_LLM_Constrained_Decoding.html` | 12KB |
 
 ## News & Views
@@ -21,7 +23,7 @@
 | File | Size |
 |------|:---:|
 | `News/Forb_News_Fundamental.html` | 4KB |
-| `News/Forb_News_Tower.html` | 3KB |
+| `News/Forb_News_Tower.html` | 4KB |
 | `News/Forb_News_LLM.html` | 3KB |
 | `News/Forb_News_Survey.html` | 5KB |
 | `News/Forb_News_Unification.html` | 3KB |

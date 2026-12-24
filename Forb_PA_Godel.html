@@ -72,7 +72,7 @@ ordinal" <span class="math-inline">|T|<sub>Forb</sub></span> and the density
 <span class="math-inline">f<sub>T</sub></span>. Two of them fail for reasons
 recorded in §3–§4: with equivalence classes modulo pure predicate-calculus
 logic, <span class="math-inline">|T|<sub>Forb</sub> = ω</span> for every
-consistent <span class="math-inline">T</span>, so it is not an invariant; and
+object <span class="math-inline">T</span> of PAext, so it is not an invariant; and
 <span class="math-inline">f<sub>T</sub>(n)</span> is not finite without
 bounding the quantifier complexity of the sentences counted. What remains is
 the minimal forbidden rank <span class="math-inline">r<sub>min</sub>(PA)</span>
@@ -165,38 +165,48 @@ is the minimal independent Π₁ sentence under this measure is open
 (<span class="math-inline">PA-OP1</span>).
 </p>
 
-<h2>3. Why |T|<sub>Forb</sub> = ω for every T (it is not an invariant)</h2>
+<h2>3. Why the rank cannot serve as an invariant</h2>
 <div class="proposition">
-<div class="label">Proposition 3.1 — The rank is always ω <span class="status-tag status-DEDUCTIVE">DEDUCTIVE</span></div>
+<div class="label">Proposition 3.1 — Representative rank is ω for every object of PAext <span class="status-tag status-DEDUCTIVE">DEDUCTIVE</span></div>
 <p>
+Let <span class="math-inline">T</span> be an object of PAext (Definition 1.1:
+consistent, Σ₁-sound, recursively axiomatisable, <span class="math-inline">T ⊇ PA</span>).
 With classes taken modulo pure predicate-calculus equivalence and rank measured
-by complexity of representatives, for every consistent <span class="math-inline">T</span>
-the forbidden spectrum is unbounded: <span class="math-inline">sup rank Forb<sub>PA</sub>(T) = ω</span>.
+on the representatives (the reading used in the June computation), the
+forbidden spectrum is unbounded:
+<span class="math-inline">sup rank Forb<sub>PA</sub>(T) = ω</span>.
 </p>
-<p><em>Argument.</em> Take a true Π₁ sentence <span class="math-inline">φ</span>
-unprovable in <span class="math-inline">T</span> (exists by Gödel I) and a
-T-provable Π₁ sentence <span class="math-inline">ζ<sub>m</sub></span> of
+<p><em>Argument.</em> Since <span class="math-inline">T ∈ PAext</span>,
+Gödel's first theorem gives a true Π₁ sentence <span class="math-inline">φ</span>
+with <span class="math-inline">T ⊬ φ</span>. Let
+<span class="math-inline">ζ<sub>m</sub></span> be a T-provable Π₁ sentence of
 complexity <span class="math-inline">m</span> (for instance a conjunction of
-<span class="math-inline">m</span> distinct provable Π₁ instances such as
+<span class="math-inline">m</span> distinct provable instances such as
 <span class="math-inline">0 + k = k</span>). Then
 <span class="math-inline">φ ∧ ζ<sub>m</sub></span> is true and unprovable in
 <span class="math-inline">T</span> (if <span class="math-inline">T ⊢ φ ∧ ζ<sub>m</sub></span>
 then <span class="math-inline">T ⊢ φ</span>, since <span class="math-inline">T ⊢ ζ<sub>m</sub></span>),
-and its complexity is at least <span class="math-inline">m</span>. Hence
-classes of arbitrarily large representative complexity exist, and the rank
-supremum is <span class="math-inline">ω</span> regardless of
-<span class="math-inline">T</span>.
-</p>
-<p>
-If one takes rank as the <em>minimum</em> over all representatives, the witness
-above collapses onto <span class="math-inline">[φ]</span>; the minimum then
-depends on the normal form chosen and is not invariant under a change of
-presentation. Either way there is no invariant "Forb ordinal" comparable to the
-proof-theoretic ordinal <span class="math-inline">ε₀</span>. (The
-proof-theoretic ordinal remains the right notion of proof strength; this
-construction does not recover it.)
+and its representative complexity is at least <span class="math-inline">m</span>.
+So classes of arbitrarily large representative complexity exist.
 </p>
 </div>
+
+<p>
+<strong>Two readings of "rank", and what is and is not proved.</strong>
+(i) <em>Representative rank</em> (the reading above, and the one used in the
+June computation): Proposition 3.1 gives <span class="math-inline">ω</span>
+for every object of PAext, so it carries no information and is not an invariant.
+(ii) <em>Minimum rank</em> (minimum complexity over all representatives of the
+class — the object that <span class="math-inline">r<sub>min</sub></span> uses):
+the witness <span class="math-inline">φ ∧ ζ<sub>m</sub></span> above collapses
+onto <span class="math-inline">[φ]</span>, so Proposition 3.1 does
+<strong>not</strong> show unboundedness under this reading; that is left open
+(see PA-OP3). Under either reading the value depends on the normal form chosen
+and is not invariant under a change of presentation. In particular there is no
+invariant "Forb ordinal" comparable to the proof-theoretic ordinal
+<span class="math-inline">ε₀</span>; the proof-theoretic ordinal remains the
+right notion of proof strength, and this construction does not recover it.
+</p>
 
 <h2>4. Why f<sub>T</sub>(n) is not finite as stated</h2>
 <p>

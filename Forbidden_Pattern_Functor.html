@@ -138,7 +138,7 @@ among them the feature-dimension question (OP2) is conjectural, and the
 i.i.d. convergence of Forb(C) is proved here (Theorem 3.3). The contribution is
 the functorial unification of several traditions surveyed in §1.1, together with
 the empirical analyses above.
-</div></div>
+</div>
 
 <div class="toc">
 <strong>Contents</strong>
@@ -236,11 +236,8 @@ combinatorial symbol system of interest.
 The operation was discovered in organic chemistry, where enumerating forbidden
 combinations of seven electronic-effect generators across 123.68 million compounds
 yielded Axiom A — a Boolean constraint with zero counterexamples at that scale
-(§1.2). The same pipeline, applied to English phonotactics with a seven-bit
-articulatory feature encoding, extracted the forbidden phoneme bigrams of the CMU Pronouncing Dictionary (§1.3; 250 of 1,521, 16.4%) and tested candidate feature-level rules against the full dictionary. The identical mathematics
-applies to undeciphered scripts (Indus, Linear A, Proto-Elamite) — with a
-complete Proto-Elamite analysis yielding 503 significant forbidden bigrams
-and 22 functional sign classes (§6.3) — and protein
+(§1.2). The same pipeline, applied to English phonotactics with a 6-bit articulatory feature encoding, extracted the forbidden phoneme bigrams of the CMU Pronouncing Dictionary (§1.3; 250 of 1,521, 16.4%) and tested candidate feature-level rules against the full dictionary. The identical mathematics
+applies to undeciphered scripts (Indus, Linear A, Proto-Elamite) — with a Proto-Elamite analysis yielding 503 forbidden bigrams that pass an expected-frequency ≥ 1 screen (a screen, not a significance test) and 22 functional sign classes (§6.3) — and protein
 domain architectures (§6). The structural identity across domains is not
 coincidental: it is guaranteed by the functorial nature of Forb.
 </p>
@@ -315,7 +312,7 @@ This is both a restriction (gradient rules are excluded) and a virtue:
 the rules that survive are Popperian — a single counterexample falsifies
 them. The English phonotactics analysis (§6.2) illustrates the relationship empirically: the candidate rules extracted automatically by Forb have the same form as Hayes–Wilson constraints, and measuring their exception counts on the full CMUdict gives a gradient strength rather than an absolute weight. The foundational framework for English
 phonology is Chomsky &amp; Halle (1968), whose distinctive feature system is the
-intellectual precursor to the 7-bit articulatory encoding used in §6.2.
+intellectual precursor to the 6-bit articulatory encoding used in §6.2.
 </p>
 
 <div class="finding">
@@ -325,8 +322,7 @@ Forb is the <strong>deterministic, domain-neutral specialisation</strong> of
 Hayes–Wilson's probabilistic, phonology-specific learner. The novel contribution
 is not the extraction algorithm per se but (a) the domain-neutral formulation
 via the CSS category, (b) the functorial proof that the same operation works
-across chemistry, linguistics, and protein science, and (c) the three-way
-equivalence proof (§4.4) connecting the extraction to coalgebra and topology.
+across chemistry, linguistics, and protein science, and (c) the three-description equivalence proof (§4.4) connecting the extraction to coalgebra and formal concept analysis (the Dowker complex is not part of it).
 </div>
 
 <h4>1.1.3 Formal Concept Analysis — Ganter &amp; Wille (1999)</h4>
@@ -334,16 +330,15 @@ equivalence proof (§4.4) connecting the extraction to coalgebra and topology.
 <p>
 Ganter and Wille (1999) developed Formal Concept Analysis (FCA), which extracts
 a complete lattice of <em>concepts</em> from a formal context — a binary relation
-between objects and attributes. The <em>attribute exploration</em> algorithm
-enumerates <em>proper premises</em> (also called <em>pseudo-intents</em>),
-which are minimal combinations of attributes whose absence characterises
-the context. Proper premises are exactly the Boolean constraints extracted
-by Forb: each proper premise <span class="math-inline">P</span> says "no object
-satisfies <span class="math-inline">P</span>," which translates to "the feature
-combination encoded by <span class="math-inline">P</span> is a forbidden
-pattern." The Forb functor is FCA's attribute exploration <em>specialised to
-sequential data</em>: the objects are bigrams obtained from a corpus, and the
-attributes are feature conditions on the first and second sign of each bigram.
+between objects and attributes. In FCA a formal context yields a concept lattice, and the
+<em>pseudo-intents</em> form a canonical basis of implications (Duquenne–Guigues).
+The Forb reading is <strong>not</strong> via pseudo-intents: the extracted
+constraints are the <em>minimal empty-extent attribute sets</em> of the bigram
+context (Proposition 4.7). The two notions differ — pseudo-intents with empty
+extent neither coincide with the minimal empty-extent sets nor enumerate them
+(counterexample in §4.3). What carries over is the idea of a canonical basis of
+attribute implications; the objects are bigrams obtained from a corpus and the
+attributes are feature conditions on the first and the second sign.
 </p>
 
 <table>
@@ -356,9 +351,10 @@ attributes are feature conditions on the first and second sign of each bigram.
 
 <p>
 <strong>Contribution type:</strong> Specialisation + convergence analysis.
-Forb is FCA attribute exploration restricted to the sequential bigram context,
+Forb restricts the FCA view to the sequential bigram context (reading its
+constraints as minimal empty-extent attribute sets, not as pseudo-intents),
 with the added structure of a corpus-size monotonicity theorem and a convergence
-theorem (Theorem 3.3) that FCA does not provide for general contexts.
+theorem (Theorem 3.3).
 </p>
 
 <h4>1.1.4 Computational Learning Theory — Gold (1967) &amp; Angluin (1980)</h4>
@@ -374,9 +370,9 @@ operates in a regime where the <em>hypothesis space is finite</em> (the Boolean
 algebra over <span class="math-inline">2n</span> variables has
 <span class="math-inline">2^(2^(2n))</span> elements — finite for any fixed
 <span class="math-inline">n</span>), which satisfies Angluin's condition
-trivially: each Boolean constraint is its own tell-tale (any bigram that
-satisfies the constraint but is absent from the corpus). We make this
-connection precise in §5.
+trivially: for a finite class, each language is its own finite tell-tale, and
+no absent bigram is needed for that argument. We make this connection precise
+in §5.
 </p>
 
 <h4>1.1.5 Protein Domain Co-occurrence — Apic et al. (2001)</h4>
@@ -462,12 +458,13 @@ generators:
 <span class="math-inline">ε_LU</span> (LUMO electrophilicity),
 <span class="math-inline">ν_π</span> (π nucleophilicity), and
 <span class="math-inline">ν_LP</span> (lone-pair nucleophilicity).
-Each functional group has a 7-bit EEE profile (one bit per generator);
-a compound is encoded as an <strong>r-vector</strong>, the 128-bit incidence
-vector of the profiles it contains (one bit per EEE profile). The corpus-level
-object is the set of profiles that occur in at least one compound: 111 of the
-128 occur, 17 never occur. This is an instance of <strong>UniForb</strong>
-(single profiles); it is not a statement about ordered pairs.
+Each functional group has a 7-bit EEE profile (one bit per generator); these
+7-bit profiles are the <strong>r-vectors</strong> of the canonical data
+(128 possibilities). A compound can be written as its 128-bit <em>incidence
+vector</em> over the r-vectors (one bit per profile). The corpus-level object is
+the set of r-vectors that occur in at least one compound: 111 of the 128 occur,
+17 never occur. This is an instance of <strong>UniForb</strong> (single
+r-vectors); it is not a statement about ordered pairs.
 </p>
 
 <p>
@@ -475,7 +472,8 @@ Applying the forbidden-pattern pipeline to a corpus of 21.4 million compounds
 yielded 20 candidate absolute constraints — Boolean formulas over the seven
 EEE features that no observed compound violated. Upon scaling to 123.68 million
 compounds, three of these constraints acquired counterexamples and were
-demoted; 17 remained absolute. The central one is:
+dropped; the 17 r-vectors that never occur were then compressed to 2 Boolean
+axioms. The central one is:
 </p>
 
 <div class="finding">
@@ -531,7 +529,7 @@ superseded; see data/CANONICAL_DATA.md.
 </p>
 
 <p>
-The key finding: the same seven-bit encoding and the same
+The key finding: the same 6-bit encoding and the same
 <span class="math-inline">cnt=0 → cluster → extract</span> pipeline produces
 linguistically correct results without any phonology-specific programming.
 The rules were <em>extracted automatically</em>, not hardcoded. This is the
@@ -784,14 +782,22 @@ morphism action is generally not an inclusion.
 <div class="finding">
 <div class="label">MECHANISED CHECK (Lean 4, no Mathlib) <span class="status-tag status-DEDUCTIVE">DEDUCTIVE</span></div>
 <p>
-The statements of Theorem 3.1 and Corollary 3.1.1, together with the BOC
-counts used in §6.1, are machine-checked in <code>lean/Forb.lean</code>
-(run <code>lean lean/Forb.lean</code>; Lean 4.37, no Mathlib): the Boolean
-homomorphism laws of the action φ ↦ φ ∩ 𝔉₂(B) (<code>AlgMap_top/join/meet/compl</code>),
-functoriality (<code>AlgMap_id</code>, <code>AlgMap_comp</code>), monotonicity
-(<code>forbidden_mono</code>), and the counts 16 Axiom-A violators
-(<code>axiomA_count</code>) and 17 absent / 111 observed r-vectors
-(<code>boc_counts</code>).
+Part of the statement of Theorem 3.1 and the BOC counts are machine-checked
+in <code>lean/Forb.lean</code> (run <code>lean lean/Forb.lean</code>; Lean
+4.37, no Mathlib): the Boolean homomorphism laws of the action
+φ ↦ φ ∩ 𝔉₂(B) (<code>AlgMap_top/join/meet/compl</code>), functoriality
+(<code>AlgMap_id</code>, <code>AlgMap_comp</code>), monotonicity
+(<code>forbidden_mono</code>), and the combinatorial counts 16 Axiom-A
+violators (<code>axiomA_count</code>) and 17 absent / 111 observed r-vectors
+(<code>boc_counts</code>). <strong>Scope of the formalisation:</strong>
+<code>AlgMap</code>, functoriality and monotonicity are formalised for the
+bigram model at fixed <span class="math-inline">n</span>; the unigram object
+(<code>UniCSS</code>, <code>U1</code>, <code>forbidden1</code>) is defined in
+Lean but not developed further; Corollary 3.1.1 is formalised as the set
+inclusion (<code>forbidden_mono</code>), not as a containment of Boolean
+algebras; <code>boc_counts</code> counts bit patterns and does not read
+compound data. Lean checks the proofs and counts above, not the empirical
+claims of §6.
 </p>
 </div>
 
@@ -814,8 +820,10 @@ For fixed <span class="math-inline">(S, F)</span> and corpora
 <span class="math-inline">C ⊆ C'</span>, we have
 <span class="math-inline">Uᵢ(C) ⊆ Uᵢ(C')</span> and therefore
 <span class="math-inline">𝔉ᵢ(C') ⊆ 𝔉ᵢ(C)</span> and
-<span class="math-inline">Forbᵢ(C') ⊆ Forbᵢ(C)</span> as Boolean algebras: a
-larger corpus can only shrink the forbidden set.
+<span class="math-inline">Forbᵢ(C') ⊆ Forbᵢ(C)</span> (the Lean formalisation
+covers the set inclusion of the forbidden part; a containment of the Boolean
+algebras themselves is definitional once the forbidden sets are ordered by
+inclusion): a larger corpus can only shrink the forbidden set.
 </p>
 </div>
 
@@ -1152,8 +1160,8 @@ be its feature rectangle. Then:
 <span class="math-inline">[P] ⊆ 𝔉₂(S,F,C)</span>;</li>
 <li><span class="math-inline">P</span> is inclusion-minimal with
 <span class="math-inline">P' = ∅</span> iff <span class="math-inline">[P]</span>
-is a minimal forbidden feature set: no proper sub-rectangle
-<span class="math-inline">[Q] ⊊ [P]</span> (<span class="math-inline">Q ⊊ P</span>)
+is a minimal forbidden feature set: no strictly larger rectangle
+<span class="math-inline">[Q] ⊋ [P]</span> (for <span class="math-inline">Q ⊊ P</span>)
 is disjoint from <span class="math-inline">U₂</span>.</li>
 </ol>
 <p>
@@ -1205,9 +1213,12 @@ checked by direct enumeration (<code>data/fca_counterexample.py</code>).
 <div class="theorem">
 <div class="label">Theorem 4.1 — Equivalence of the Coalgebraic, Graph and FCA Descriptions <span class="status-tag status-DEDUCTIVE">DEDUCTIVE</span></div>
 <p>
-For a CSS <span class="math-inline">(S, F, C)</span> the following three
-descriptions carry the same information at the level of the forbidden bigram
-set, and project to the same feature-level constraints:
+For a CSS <span class="math-inline">(S, F, C)</span>: (1) and (2) are two
+descriptions of the forbidden bigram set, and (3) is the corresponding
+description of the feature-level forbidden set
+<span class="math-inline">𝔉₂(S,F,C)</span> (defined directly from the observed
+feature pairs <span class="math-inline">U₂</span>, not as the image of the
+forbidden bigrams — see the note below):
 </p>
 <ol style="margin:6px 0;">
 <li><strong>Coalgebra</strong>: the complement
@@ -1224,15 +1235,22 @@ context <span class="math-inline">K_C</span>, mapped to
 <p><em>Proof.</em> (1) ⇔ (2) is definitional: both say
 <span class="math-inline">count((s₁,s₂),C) = 0</span> for the ordered pair
 <span class="math-inline">(s₁,s₂)</span>. (3): Proposition 4.7 maps minimal
-empty-extent sets bijectively onto minimal forbidden feature sets, and the
-feature projection <span class="math-inline">(s₁,s₂) ↦ (F(s₁),F(s₂))</span>
-sends the forbidden bigram set to <span class="math-inline">𝔉₂</span>
-(surjective onto 𝔉₂ by definition of U₂). ∎
+empty-extent sets bijectively onto minimal rectangles
+<span class="math-inline">[P] ⊆ 𝔉₂</span> (minimal forbidden feature sets),
+where <span class="math-inline">𝔉₂ = X₂ ∖ U₂</span> by definition. ∎
 </p>
 <p style="font-size:0.85em;color:#888;">
 <em>What is <strong>not</strong> claimed.</em> (a) The pseudo-intents of
 <span class="math-inline">L(K_C)</span> do not enumerate the minimal
-forbidden constraints (counterexample above). (b) The Dowker complex
+forbidden constraints (counterexample above). (d) The feature projection
+<span class="math-inline">(s₁,s₂) ↦ (F(s₁),F(s₂))</span> does <em>not</em> map
+the forbidden bigram set onto <span class="math-inline">𝔉₂</span> in general.
+Counterexample: <span class="math-inline">S = {a,b}</span> with both signs
+having feature vector 0 and corpus <span class="math-inline">{aa}</span>: the
+forbidden sign pairs <span class="math-inline">ab, ba, bb</span> all project to
+<span class="math-inline">(0,0)</span>, while
+<span class="math-inline">𝔉₂ = {(0,1),(1,0),(1,1)}</span>. Equality holds when
+<span class="math-inline">F</span> is injective. (b) The Dowker complex
 <span class="math-inline">K(R_C)</span> is a different object (Definition 4.3):
 its 1-simplices are pairs with a common successor, not observed bigrams, and
 no equivalence with the bigram set is asserted. (c) The diagram drawn in the
@@ -1402,7 +1420,7 @@ compounds from PubChem and ChEMBL.
 
 <table>
 <tr><th>Step</th><th>Operation</th><th>Scale</th></tr>
-<tr><td>Encode</td><td>Compound → 128-bit r-vector (incidence of 7-bit EEE profiles)</td><td>123.68M compounds</td></tr>
+<tr><td>Encode</td><td>Compound → 128-bit incidence vector over 7-bit EEE r-vectors (profiles)</td><td>123.68M compounds</td></tr>
 <tr><td>Enumerate</td><td>All 2⁷ = 128 EEE profiles (UniForb: single profiles)</td><td>128 possible</td></tr>
 <tr><td>Count</td><td>Profile occurrence in corpus</td><td>111 observed / 17 absent</td></tr>
 <tr><td>Filter</td><td>Keep profiles with count = 0</td><td>17 profiles (20 candidates at 21.4M; 3 removed at 123.68M)</td></tr>
@@ -1429,8 +1447,7 @@ chemical domain.
 <h3 id="s6-2">6.2 English Phonotactics — Empirical Verification</h3>
 
 <p>
-As described in §1.3, the BOC pipeline was applied to the CMU Pronouncing
-Dictionary with a 7-bit articulatory feature encoding for 39 ARPABET phonemes.
+As described in §1.3, the BOC pipeline was applied to the CMU Pronouncing Dictionary with a 6-bit articulatory feature encoding for 39 ARPABET phonemes.
 The results are reproduced here in more detail.
 </p>
 
@@ -1517,7 +1534,7 @@ At the feature level (3 bits → 8 feature vectors, 64 ordered feature pairs):
 6 feature pairs are observed and 58 are forbidden; the feature map is injective
 on the 5 signs here, so no compression occurs. No feature-level rule is
 asserted for this 19-pair fragment (the June "f₃=1 ⇒ ¬f₁(next)" rule was
-falsified by the observed pair (S₃,S₂) under its own encoding and is withdrawn).
+falsified by the observed pair (S₂,S₅) under its own encoding and is withdrawn).
 </p>
 </div>
 
@@ -1594,8 +1611,7 @@ administrative notation.
 <p>
 To our knowledge this is an early automated, corpus-driven extraction of candidate constraints from an undeciphered script; the "first fully automated" claim of the June version is withdrawn. It demonstrates
 that the Forb functor's domain-neutrality is not merely formal but
-operationally realisable: the same pipeline that extracted Axiom A from
-BOC chemistry and absolute phonotactic rules from English produced
+operationally realisable: the same pipeline that extracted Axiom A from BOC chemistry and candidate phonotactic patterns from English (each with measured exceptions on the full dictionary, §1.3) produced
 functional sign classes from Proto-Elamite — with no domain-specific
 modification beyond the choice of feature encoding (numeral co-occurrence
 in lieu of visual-structural features).
@@ -1691,15 +1707,14 @@ of vocabulary size.
 </p>
 
 <p>
-<strong>Scope.</strong> Forb-constrained decoding prevents
-<em>structural hallucination</em> — the generation of token sequences whose
-adjacent bigrams violate the training distribution's grammar. It does
-<em>not</em> prevent factual hallucination (e.g. asserting that Tokyo is the
-capital of the United States), because factual errors can be expressed using
-perfectly grammatical token sequences. The constraint operates on
-<em>form</em>, not <em>content</em>. This distinction parallels the difference
-between syntax and semantics in linguistics: Forb guarantees syntactic
-well-formedness with respect to the training corpus, not propositional truth.
+<strong>Scope.</strong> Forb-constrained decoding, as defined above, is a
+form-level mask: it excludes adjacent token pairs that do not occur in the
+chosen corpus <span class="math-inline">C</span>. It does <em>not</em> prevent
+factual hallucination (e.g. asserting that Tokyo is the capital of the United
+States), because factual errors can be expressed with perfectly corpus-legal
+token pairs, and it makes no claim about the model's training data unless
+<span class="math-inline">C</span> is that data. The constraint operates on
+<em>form</em>, not <em>content</em>.
 </p>
 
 <h4>6.5.1 On the withdrawn decoding experiments</h4>
@@ -1718,8 +1733,8 @@ transition". No LLM decoding result is claimed in this paper; OP7 is Open.
 <h3 id="s6-6">6.6 LLM Output as a Combinatorial Symbol System — Structural Fingerprinting</h3>
 
 <p>
-The Forb functor can be applied not only to the training corpus but to the
-LLM's <em>output</em> as well. Let
+The Forb functor can be applied not only to a corpus but to an LLM's
+<em>output</em> as well. Let
 <span class="math-inline">C_gen</span> be a corpus of text generated by
 a particular LLM under a particular decoding regime (temperature, sampling
 parameters). Then:
@@ -1729,27 +1744,25 @@ parameters). Then:
 
 <p>
 This is the set of Boolean constraints that the LLM, in practice,
-<em>never violates</em>. It is an <strong>empirical signature</strong> of
-the model's architectural biases, training data distribution, and decoding
-parameters — a fingerprint that is measurable, falsifiable, and
-domain-neutral.
+<em>never violates</em>. It would be a candidate signature of the model's decoding behaviour — a
+fingerprint proposal that is testable in principle but has not been measured
+(OP8 = Open).
 </p>
 
 <div class="finding">
-<div class="label">FINDING 11 — EMPIRICAL FINGERPRINT — Forb as Model Invariant <span class="status-tag status-EMPIRICAL">EMPIRICAL OBSERVATION</span></div>
+<div class="label">FINDING 11 — PROPOSED FINGERPRINT (DESIGN ONLY; OP8 = Open) <span class="status-tag status-CONJECTURAL">CONJECTURAL PROPOSAL</span></div>
 <p>
-Two different LLMs (or the same LLM under different decoding regimes)
-generate distinct <span class="math-inline">Forb(C_gen)</span> profiles.
-The difference
+No experiment for OP8 exists. The proposal is: if two LLMs (or the same LLM
+under different decoding regimes) generated distinct
+<span class="math-inline">Forb(C_gen)</span> profiles, the difference
 </p>
 <div class="math-block">Forb(LLM_A) Δ Forb(LLM_B)</div>
 <p>
-is a <em>structural divergence measure</em> — a catalogue of patterns
-that one model can produce and the other cannot. This measure is orthogonal
-to perplexity, BLEU, or standard benchmark scores: two models with identical
-perplexity may have systematically different forbidden-pattern profiles,
-revealing architectural differences invisible to standard metrics.
-</p>
+would be a candidate <em>structural divergence measure</em> — a catalogue of
+patterns that one model produces and the other does not. Whether it is
+orthogonal to perplexity or benchmark scores, and whether two models with
+similar perplexity differ in this profile, is untested (OP8 = Open; the June
+version's "empirical observation" is withdrawn).</p>
 </div>
 
 <p>
@@ -1816,9 +1829,11 @@ objective.
 <h3 id="s6-7">6.7 Neural Sparsity and the Forb Functor</h3>
 
 <p>
-The observation that 98.9% of possible bigrams in a single-work, word-level English corpus
-are forbidden (§6.5.1, word-level empirical result with <em>Alice in Wonderland</em>,
-1,046-word vocabulary) resonates with a deeper principle in neuroscience:
+The observation that most possible adjacent pairs are unobserved in a
+natural-language corpus — for English phoneme bigrams 250 of 1,521 (16.4%) are
+forbidden, and the unobserved fraction is larger at the word level, though no
+word-level number is claimed here (the June 98.9% figure came from the withdrawn
+experiment, §6.5.1) — resonates with a deeper principle in neuroscience:
 biological neural networks are <em>sparse</em> — they use only a small fraction
 of their possible connections, and the unused ones are systematically
 eliminated. This section sketches the structural homology between the Forb
@@ -1883,22 +1898,22 @@ statistically matched to natural scene structure.
 </p>
 
 <p>
-The Forb functor captures the <em>combinatorial</em> analogue of this principle.
-For the 1,046-word vocabulary of <em>Alice in Wonderland</em>, only 1.10%
-of possible adjacent-word pairs are ever observed. This is not a constraint
-imposed by the analyst; it is an empirical property of the corpus — natural
-language is a "sparse code" in the combinatorial sense. The Forb functor
-renders this sparsity as a Boolean algebra:
-</p>
+The Forb functor captures a <em>combinatorial</em> analogue of this principle:
+for any finite corpus the fraction of unobserved pairs,
+<span class="math-inline">|𝔉(C)| / |S|²</span>, is typically large — measured
+here only for English phoneme bigrams, where it is 250/1,521 = 16.4% (cmudict,
+126,038 word spellings). A word-level figure was reported in the June version
+(1.10% observed for a 1,046-word vocabulary); that run is withdrawn (§6.5.1)
+and no word-level number is claimed. Treating the sparsity as a "sparse code"
+is an analogy, not a measurement:</p>
 
-<div class="math-block">|Forb(C)| / |S|² = 98.90%　（fraction of impossible bigrams）</div>
+<div class="math-block">|𝔉(C)| / |S|²  （unobserved fraction; measured: 16.4% for English phoneme bigrams）</div>
 
 <p>
-In neural terms, this suggests that a language-processing circuit need only
-encode the observed 1.10% of transitions — a ~100-fold reduction in
-representational cost — with the remaining 98.90% pruned or inhibited as
-"structurally impossible." The Forb functor provides the mathematical
-machinery to compute exactly which transitions belong in which category.
+In neural terms, this suggests (illustratively) that a language-processing
+circuit might encode only observed transitions and prune the rest; the Forb
+functor supplies the bookkeeping for "which transitions are observed" but no
+claim is made that a brain does this.
 </p>
 
 <h4>6.7.3 Free Energy Principle and Forbidden-Pattern Surprisal</h4>
@@ -1968,7 +1983,7 @@ and formal language theory — is an open question (see OP9).
 
 <h2 id="s6-8">6.8 Fractal Dimension and Transcendental Invariants of the Forbidden Set</h2>
 
-<p style="font-size:0.85em;color:#666;"><strong>Finding numbering:</strong> FINDING 1–12 are in §§1–6.7, FINDING 13 is in §6.7.3, and FINDINGS 14–16 are in this section.</p>
+<p style="font-size:0.85em;color:#666;"><strong>Finding numbering:</strong> FINDING 1–9 and 11–12 are in §§1–6.7, FINDING 13 is in §6.7.3, and FINDINGS 14–16 are in this section; FINDING 10 was retired in the 2026-12-24 revision.</p>
 
 <p>
 The preceding sections established that the Forb functor maps a combinatorial symbol
@@ -1984,7 +1999,7 @@ at the boundary of the Mandelbrot set.
 <h3 id="s6-8-1">6.8.1 Cantor Dimension of the Forbidden Set</h3>
 
 <p>
-Let <span class="math-inline">F = Forb(S,F,C) ⊂ {0,1}ⁿ</span> be the set of
+Let <span class="math-inline">𝔉 = 𝔉(S,F,C) ⊆ {0,1}ⁿ</span> be the set of
 r-vectors (feature profiles) that never appear in the corpus
 <span class="math-inline">C</span>. Not all <span class="math-inline">n</span>
 dimensions vary within <span class="math-inline">F</span>. Define the
@@ -2034,14 +2049,14 @@ combinatorial symbol systems—is <strong>transcendental</strong>.
 <div class="theorem">
 <div class="label">Theorem 6.2 — Transcendental Dimension of the Forbidden Set <span class="status-tag status-DEDUCTIVE">DEDUCTIVE</span></div>
 <p>
-Let <span class="math-inline">𝔉 = 𝔉(S,F,C) ⊆ {0,1}ⁿ</span> be the forbidden
-feature set (an element of the Boolean algebra <span class="math-inline">UniForb(CSS)</span>),
-with non-frozen dimension count <span class="math-inline">k</span>. If
-<span class="math-inline">|F|</span> and 2 are multiplicatively independent—
+Let <span class="math-inline">𝔉 = 𝔉(S,F,C) ⊆ {0,1}ⁿ</span> be a forbidden
+feature set with <span class="math-inline">|𝔉| &gt; 1</span> and non-frozen
+dimension count <span class="math-inline">k ≥ 1</span> (so
+<span class="math-inline">D_C(𝔉) = log₂|𝔉|/k</span> is defined). If
+<span class="math-inline">|𝔉|</span> and 2 are multiplicatively independent—
 i.e., there exist no non-zero integers <span class="math-inline">p,q</span>
-such that <span class="math-inline">|F|^p = 2^q</span>—then the Cantor
-dimension <span class="math-inline">D_C(F) = log₂(|F|)/k</span> is
-transcendental.
+such that <span class="math-inline">|𝔉|^p = 2^q</span>—then
+<span class="math-inline">D_C(𝔉)</span> is transcendental.
 </p>
 </div>
 
@@ -2056,32 +2071,32 @@ independent over the field of algebraic numbers
 <span class="math-inline">ℚ̅</span>.</p>
 
 <p>Apply this with <span class="math-inline">m = 2</span>,
-<span class="math-inline">α₁ = |F|</span>,
+<span class="math-inline">α₁ = |𝔉|</span>,
 <span class="math-inline">α₂ = 2</span>. Both are algebraic (they are integers).
-By hypothesis, <span class="math-inline">|F|</span> and 2 are multiplicatively
-independent, so <span class="math-inline">log(|F|)</span> and <span class="math-inline">log(2)</span>
+By hypothesis, <span class="math-inline">|𝔉|</span> and 2 are multiplicatively
+independent, so <span class="math-inline">log(|𝔉|)</span> and <span class="math-inline">log(2)</span>
 are linearly independent over <span class="math-inline">ℚ</span>. Baker's
 theorem then implies they are linearly independent over
 <span class="math-inline">ℚ̅</span>.<sup>†</sup> Consequently, their ratio
-<span class="math-inline">log(|F|)/log(2) = log₂(|F|)</span> cannot be algebraic
+<span class="math-inline">log(|𝔉|)/log(2) = log₂(|𝔉|)</span> cannot be algebraic
 — if it were, we would have a non-trivial
 <span class="math-inline">ℚ̅</span>-linear relation
-<span class="math-inline">1 · log(|F|) + (−log₂(|F|)) · log(2) = 0</span>.</p>
+<span class="math-inline">1 · log(|𝔉|) + (−log₂(|𝔉|)) · log(2) = 0</span>.</p>
 
-<p>Thus <span class="math-inline">log₂(|F|)</span> is transcendental. Dividing by
+<p>Thus <span class="math-inline">log₂(|𝔉|)</span> is transcendental. Dividing by
 the integer <span class="math-inline">k</span> preserves transcendence (if
 <span class="math-inline">k · D_C</span> were algebraic,
 <span class="math-inline">D_C</span> would be algebraic as well, contradiction,
 since algebraic numbers form a field closed under multiplication by rationals).
-Hence <span class="math-inline">D_C(F) = log₂(|F|)/k</span> is transcendental. ∎
+Hence <span class="math-inline">D_C(𝔉) = log₂(|𝔉|)/k</span> is transcendental. ∎
 </p>
 <p style="font-size:0.82em;color:#666;margin-top:6px;">
 <sup>†</sup> The same conclusion follows from the Gelfond–Schneider theorem (1934):
-if <span class="math-inline">log₂(|F|)</span> were algebraic and irrational,
-then <span class="math-inline">2^{log₂(|F|)} = |F|</span> would be transcendental
-by Gelfond–Schneider, contradicting that <span class="math-inline">|F|</span> is
-an integer. The case of rational <span class="math-inline">log₂(|F|)</span> would
-imply <span class="math-inline">|F|^p = 2^q</span> for some integers
+if <span class="math-inline">log₂(|𝔉|)</span> were algebraic and irrational,
+then <span class="math-inline">2^{log₂(|𝔉|)} = |𝔉|</span> would be transcendental
+by Gelfond–Schneider, contradicting that <span class="math-inline">|𝔉|</span> is
+an integer. The case of rational <span class="math-inline">log₂(|𝔉|)</span> would
+imply <span class="math-inline">|𝔉|^p = 2^q</span> for some integers
 <span class="math-inline">p,q</span>, contradicting multiplicative independence.
 The Gelfond–Schneider form above is sufficient for the single-feature statement; Baker's theorem is quoted for the multi-feature version in the literature.
 </p>
@@ -2127,24 +2142,24 @@ of the allowed region — there are no interior forbidden points.
 <div class="proof-sketch">
 <div class="label">Proof</div>
 <p>
-Axiom A states: <span class="math-inline">α_CH (bit 5) ⇒ ν_π (bit 2) ∨ ε_LU (bit 1)</span>.
+Axiom A states: <span class="math-inline">α_CH (bit 1) ⇒ ν_π (bit 5) ∨ ε_LU (bit 4)</span>
+(coordinates <span class="math-inline">0 = ET, 1 = α_CH, 2 = ρ_rad, 3 = ε_π, 4 = ε_LU, 5 = ν_π, 6 = ν_LP</span>).
 A pattern is forbidden by Axiom A iff
 <span class="math-inline">α_CH = 1, ν_π = 0, ε_LU = 0</span>.</p>
 
-<p>For any such pattern <span class="math-inline">f</span>, flip
-<span class="math-inline">ν_π</span> from 0 to 1. The resulting pattern
-<span class="math-inline">f'</span> has <span class="math-inline">ν_π = 1</span>,
+<p>For any such pattern <span class="math-inline">x</span>, flip
+<span class="math-inline">ε_LU</span> from 0 to 1. The resulting pattern
+<span class="math-inline">x'</span> has <span class="math-inline">ε_LU = 1</span>,
 satisfying Axiom A's consequent, and is therefore <em>not</em> forbidden by
-Axiom A. Moreover, <span class="math-inline">f'</span> has
-<span class="math-inline">ε_LU = 0</span>, so it cannot be the sole residual
-forbidden pattern 1111010 (which has <span class="math-inline">ε_LU = 1</span>).
-All 16 Axiom A patterns thus have an allowed neighbour — verified empirically:
-all 16 flipped patterns appear in the PubChem corpus with frequencies ranging
-from 8 to 48,791,424.</p>
+Axiom A. It also cannot be the sole residual forbidden pattern 1111010, which
+has <span class="math-inline">ε_LU = 0</span>. So each of the 16 Axiom A
+patterns has an allowed neighbour (the per-vector allowed-neighbour counts are
+tabulated in the OP11 note: 2–6 for these 16 vectors).</p>
 
-<p>For the residual pattern 1111010, flipping
-<span class="math-inline">ν_π → 1</span> yields 1111110, which appears in the
-corpus (1,731 compounds). Hence all 17 forbidden patterns lie at distance 1
+<p>For the residual pattern 1111010
+(<span class="math-inline">ε_LU = 0, ν_π = 1</span>; 1111010 in coordinate
+order), flipping <span class="math-inline">ε_LU → 1</span> yields 1111110,
+which is an allowed vector. Hence all 17 forbidden patterns lie at distance 1
 from the allowed set. ∎</p>
 </div>
 
@@ -2193,9 +2208,9 @@ acting as a single, densely connected obstacle in <span class="math-inline">Q₇
 
 <p>
 The high Betti number <span class="math-inline">β₁ = 252</span> indicates that
-the allowed complex is topologically rich in 1-dimensional structure — the
-forbidden set creates 252 independent cycles (holes) in the graph of chemically
-realisable electronic configurations. These cycles correspond to alternative
+the allowed subgraph has 252 independent cycles — 69 fewer than
+<span class="math-inline">Q₇</span>'s 321 (the 17 forbidden vertices remove
+them). These cycles correspond to alternative
 pathways around forbidden r-vectors, each representing a distinct
 "detour" in chemical possibility space. The absence of higher Betti numbers
 (<span class="math-inline">β₂, β₃</span>) is a structural limitation of the
@@ -2239,9 +2254,11 @@ purely algebraic terms can, at its <em>boundary</em> or in its
 <em>limit</em>, encode real numbers that are not algebraic — numbers that carry
 more information than any finite algebraic expression can contain. For the
 Mandelbrot set, the boundary geometry encodes <span class="math-inline">π</span>;
-for the Forb functor, the forbidden set's filling fraction encodes
-<span class="math-inline">log(|F|)/log(2)</span>, which by Baker's theorem is
-generically transcendental.
+for the Forb functor, the Cantor dimension of the forbidden set,
+<span class="math-inline">log₂|𝔉|/k</span>, is transcendental whenever
+<span class="math-inline">|𝔉|</span> is not a power of 2 (Theorem 6.2) — a
+number-theoretic fact about <span class="math-inline">log₂|𝔉|</span>, not a
+genericity statement.
 </p>
 </div>
 
@@ -2279,12 +2296,14 @@ Forb.
 <div class="open-problem" style="border-left-color:#2980b9;margin:18px 0;padding:14px 18px;background:#f8f9fa;">
 <div class="num" style="font-weight:bold;color:#2980b9;">OBSERVATION (n = 2 domains) — Genericity of Transcendental Forb Dimensions</div>
 <p>
-<strong>Caveat.</strong> Only two Forb applications to date have yielded
-prime forbidden-set sizes: CLOC (<span class="math-inline">|F| = 17</span>)
-and Proto-Elamite (<span class="math-inline">|F| = 503</span> significant
-forbidden bigrams, §6.3). With <span class="math-inline">n = 2</span> data
-points, the claim that Forb sets "generically" have prime size is a conjecture,
-not a finding. Were the pattern to hold across additional domains, it would
+<strong>Caveat.</strong> Two small primary counts are in hand: CLOC
+(<span class="math-inline">|𝔉| = 17</span> absent r-vectors) and a screened
+Proto-Elamite subset (<span class="math-inline">503</span> of the
+<span class="math-inline">466² − 9,791 = 207,365</span> unobserved sign pairs,
+§6.3 — a screen, not a significance test, and not the size of the full
+forbidden set). With <span class="math-inline">n = 2</span> cases, one of them
+a screened subset, the claim that Forb sets "generically" have prime size is
+not a finding; no genericity claim is made. Were the pattern to hold across additional domains, it would
 have two structural explanations: (a) by the prime number theorem, the density
 of primes near <span class="math-inline">N</span> is
 ~ <span class="math-inline">1/ln(N)</span>, so prime
@@ -2302,8 +2321,7 @@ remains an open empirical question.
 <!-- Companion box -->
 <div class="companion-box">
 Supplementary data and code for §6.8 — Betti number computation, Cantor
-dimension verification, and the Surface Theorem proof — are available in the
-companion repository. The flag complex homology was computed over
+dimension verification, and the Surface Theorem proof — are available in the companion repository (not included in this archive). The flag complex homology was computed over
 <span class="math-inline">ℤ₂</span> using Gaussian elimination on the
 boundary matrices of the allowed subgraph of
 <span class="math-inline">Q₇</span> (111 vertices, 362 edges, 0 triangles).
@@ -2364,10 +2382,10 @@ class, which for <span class="math-inline">2n</span> Boolean variables is <span 
 <div class="open-problem">
 <div class="num">OP3 — Betti Numbers of the Forbidden Pattern Complex. <strong>[CONJECTURAL — see Forb_Topological_Grammar.html; the earlier "resolution" is withdrawn]</strong></div>
 <p>
-The Dowker complex <span class="math-inline">K(C)</span> (or its feature
-quotient <span class="math-inline">K_F(C)</span>) has topological invariants
-— Betti numbers, Euler characteristic — that encode structural properties
-of the grammar. Do these invariants characterise the <em>expressive power</em>
+The directed bigram graph <span class="math-inline">D_C</span> and the
+allowed-subgraph cycle ranks (§6.8.4; see Forb_Topological_Grammar.html) — not
+the Dowker complex, for which no number is computed — may have invariants that
+encode structural properties of the grammar. Do these invariants characterise the <em>expressive power</em>
 of the language? For instance, a grammar with few generating constraints
 but many forbidden patterns should have low Betti numbers (the forbidden
 patterns are consequences of a small generating set). Conversely, a grammar
@@ -2423,8 +2441,8 @@ steric or folding constraints) emerge at scale.
 <div class="num">OP7 — Forb-Constrained Decoding for Neural Language Models. <strong>[OPEN — the June 2026 token-level experiment is withdrawn (see Forb_LLM_Constrained_Decoding.html); feature-compressed decoding is not attempted anywhere]</strong></div>
 <p>
 Implement and evaluate Forb-constrained decoding on a production LLM.
-Key empirical questions: (a) What fraction of structural hallucinations
-are eliminated by constraining to training-corpus bigrams? (b) Does the
+Key empirical questions: (a) What fraction of output token pairs absent from a fixed corpus
+are eliminated by constraining to that corpus's bigrams? (b) Does the
 constraint reduce output diversity (measured by token-level entropy or
 type-token ratio)? (c) Can the constraint be applied tokeniser-agnostically
 via feature compression
@@ -2469,7 +2487,7 @@ shrinkage, and can its closure be predicted from corpus statistics alone?
 </div>
 
 <div class="open-problem">
-<div class="num">OP10 — Transcendental Invariants of the Forb Functor. <strong>[RESOLVED (core result) — see §6.8.1, Theorem 6.2; sub-questions (a)–(e) remain open]</strong></div>
+<div class="num">OP10 — Transcendental Invariants of the Forb Functor. <strong>[RESOLVED (core result) — see §6.8.2, Theorem 6.2; sub-questions (a)–(e) remain open]</strong></div>
 <p>
 §6.8 establishes that the Cantor dimension
 <span class="math-inline">D_C(F) = log₂(|F|)/k</span> of the forbidden set is
@@ -2484,6 +2502,14 @@ number)? (b) Is there a topological invariant of the finite forbidden set beyond
 region (§6.8.4) and the fractal dimensions of the forbidden set — can the Euler
 characteristic be expressed as a function of <span class="math-inline">D_C(F)</span>?
 </p>
+</div>
+
+<div class="open-problem" style="margin:18px 0;padding:14px 18px;background:#f8f9fa;">
+<div class="num" style="font-weight:bold;color:#7f8c8d;">OP11 — Forb–Mandelbrot categorical unification. <strong>[WITHDRAWN — see OP11_Categorical_Unification.html]</strong></div>
+</div>
+
+<div class="open-problem" style="margin:18px 0;padding:14px 18px;background:#f8f9fa;">
+<div class="num" style="font-weight:bold;color:#2980b9;">OP12 — Locality horizon (de Bruijn β₀ sequence). <strong>[OPEN — see Forb_Topological_Grammar.html]</strong></div>
 </div>
 
 <!-- ============================================================ -->
@@ -2529,15 +2555,17 @@ space of Boolean constraints at fixed feature dimension.</li>
 <li><strong>Empirical verification</strong> (§6): The same pipeline operates
 identically on 123.68M organic compounds (chemistry; single r-vectors) and
 126K CMUdict word spellings (phonology; phoneme bigrams), producing candidate
-constraints in both cases. The structural isomorphism extends to undeciphered scripts,
-protein domain architectures, and large language model output.</li>
+constraints in both cases. One undeciphered script (Proto-Elamite) is analysed as a case study; protein
+domain architectures are designed only (OP6 = Unimplemented) and LLM output
+fingerprinting is a proposal (OP8 = Open).</li>
 
-<li><strong>LLM applications</strong> (§6.5–6.6): Forb-constrained decoding
-provides mathematically guaranteed hard constraints on neural language
-model output, structurally preventing training-corpus violations — a
-guarantee that RLHF and prompt engineering cannot offer. The Forb
-fingerprint of LLM output offers a new model evaluation dimension
-orthogonal to perplexity and benchmark scores.</li>
+<li><strong>LLM applications</strong> (§6.5–6.6): Forb-constrained decoding is
+a form-level hard mask over a fixed corpus <span class="math-inline">C</span>
+(Finding 9, DEFINITIONAL): it excludes token pairs that do not occur in
+<span class="math-inline">C</span>. No safety, truth, or model-quality
+guarantee is claimed, and no comparison with RLHF is made; the June decoding
+experiments are withdrawn (OP7 = Open). Fingerprinting LLM output is a
+proposal with no experiment (OP8 = Open).</li>
 
 <li><strong>Neural homology</strong> (§6.7): The Forb functor exhibits structural
 homology with three neuroscientific frameworks — Changeux &amp; Danchin's
@@ -2563,14 +2591,16 @@ has Betti numbers <span class="math-inline">β₀ = 1, β₁ = 252</span>. The v
 
 <p>
 The contribution is <em>unification</em>, not invention of components.
-The components — coalgebras (Sweedler 1969; Rutten 2000), Dowker complexes
-(Dowker 1952), formal concept analysis (Ganter &amp; Wille 1999), and
-strictly local languages (McNaughton &amp; Papert 1971) — are well-established.
-The novel contribution is the proof that they are equivalent representations
-of the same operation, the functorial formulation that makes the
-domain-neutrality precise, and the empirical demonstration that the resulting
-pipeline works across chemistry, linguistics, archaeology, and protein science
-without modification.
+The components — coalgebras (Sweedler 1969; Rutten 2000), directed graphs,
+formal concept analysis (Ganter &amp; Wille 1999), and strictly local
+languages (McNaughton &amp; Papert 1971); the Dowker complex (Dowker 1952) is
+mentioned but is not part of the equivalence — are well-established.
+The novel contribution is the functorial formulation that makes the
+domain-neutrality precise, the equivalence of the coalgebra, directed-graph and
+FCA descriptions at the level of the forbidden bigram set (Theorem 4.1; the
+Dowker complex is not part of it), and two empirical analyses (BOC chemistry,
+English phonotactics) plus one Proto-Elamite case study. Protein domains are
+designed only, not implemented (OP6 = Unimplemented).
 </p>
 
 <!-- ============================================================ -->
@@ -2663,16 +2693,18 @@ was used in §6.3). Full reproducibility requires
 publication of the pipeline code, which is planned as a companion
 resource.</li>
 
-<li><strong>Structural vs. factual hallucination.</strong>
-Forb-constrained decoding (§6.5) prevents structural hallucination
-(bigrams absent from training) but does not address factual hallucination
-(false assertions using grammatical token sequences). The constraint
-operates on form, not propositional content. Users of Forb-constrained
-decoding should not expect it to function as a factuality guarantee.</li>
+<li><strong>Form-level mask, not factuality or safety.</strong>
+Forb-constrained decoding (§6.5) is a mask on token pairs with respect to a
+chosen corpus <span class="math-inline">C</span>: it does not address factual
+hallucination (false assertions using corpus-legal pairs), does not establish
+anything about a model's training data unless <span class="math-inline">C</span>
+is that data, and is not a factuality or safety guarantee. The June wording
+("training-corpus violations", RLHF comparison) is withdrawn together with the
+experiments.</li>
 
-<li><strong>LLM fingerprinting is empirical, not deductive.</strong>
-The claims in §6.6 about Forb(C_gen) as a model fingerprint
-are empirical observations awaiting systematic validation. The
+<li><strong>LLM fingerprinting is a proposal, not a result.</strong>
+The §6.6 material about Forb(C_gen) as a model fingerprint is a design only;
+no experiment exists (OP8 = Open). The
 convergence of Forb(C_gen) to a limit algebra Forb_∞ (Conjecture 6.1)
 is unproven, and the relationship between fingerprint distance and
 downstream benchmark performance is unexplored (OP8).</li>
@@ -2749,7 +2781,7 @@ downstream benchmark performance is unexplored (OP8).</li>
 
 <div class="footer">
 Shin UOTA · The Forbidden Pattern Functor · June 2026 · revised 2026-12-24<br>
-Revision notes: steps recorded in README/AGENTS; machine-checked core in lean/Forb.lean
+Revision notes: correction notes in each HTML and data/op_status.json; machine-checked core in lean/Forb.lean
 </div>
 
 

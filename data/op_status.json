@@ -15,7 +15,7 @@
     "OP3": {
       "title": "Betti numbers -> grammar expressivity",
       "status": "Conjectural",
-      "note": "G independence is conjectured; the claimed resolution via Forb_Topological_Grammar has been withdrawn. The numbers in that paper are being recomputed (see Topology revision)."
+      "note": "G independence is conjectured; the claimed resolution via Forb_Topological_Grammar has been withdrawn. Numbers recomputed 2026-12-24 (graph cycle ranks; no beta2 claimed)."
     },
     "OP4": {
       "title": "Connection to Chomsky hierarchy",
@@ -49,7 +49,7 @@
     "OP10": {
       "title": "Transcendental necessary and sufficient condition",
       "status": "Resolved",
-      "where": "OP11_Categorical_Unification.html Theorem 6.1; Forb_Survey.html Theorem 1",
+      "where": "OP11_Categorical_Unification.html Theorem 2.1; Forb_Survey.html Theorem 1",
       "note": "Gelfond-Schneider applicability is an explicit assumption in the proof."
     },
     "OP11": {

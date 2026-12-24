@@ -1,18 +1,25 @@
 #!/usr/bin/env python3
-"""Recompute the numbers quoted in the Topology paper (revised 2026-12-24).
+"""Recompute and check the numbers quoted in the Topology paper (revised 2026-12-24).
 
 Usage:
-    python3 scripts/recompute_topology.py [path/to/cmudict.dict]
+    python3 scripts/recompute_topology.py [path/to/cmudict.dict] [--check]
 
 If no path is given, cmudict.dict is downloaded from
 https://raw.githubusercontent.com/cmusphinx/cmudict/master/cmudict.dict
-(cached in data/cmudict.dict).
+(cached in data/cmudict.dict; no commit hash is pinned — run `git log -1`
+on the cmudict repository yourself if you need one).
 
-Conventions (all stated in the paper):
+With --check (or by default when the canonical constants below are set),
+the printed counts are compared with data/CANONICAL_DATA.md and a mismatch
+exits 1.  The BOC row is an arithmetic recount of the published 17-vector
+list (not a database query); the atomic/Standard Model/nuclear rows of the
+paper are not computed here.
+
+Conventions:
   * 39 ARPAbet phonemes; stress digits stripped; "(n)" variant markers stripped
     from word spellings; only the first pronunciation of each spelling is used.
-  * Bigram graph: vertices = 39 phonemes, edges = distinct adjacent phoneme
-    pairs observed in the corpus (counts do not matter here).
+  * Bigram graph: vertices = 39 phonemes, undirected non-loop edges = distinct
+    adjacent phoneme pairs observed.
   * de Bruijn graph G_k (k = 2..6): vertices = all distinct (k-1)-grams
     occurring in the corpus; edges = all distinct k-grams (undirected for
     connectivity).  beta0 = number of connected components; beta1 = E - V + beta0.
@@ -29,13 +36,25 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(HERE, 'data', 'cmudict.dict')
 VALID = set('AA AE AH AO AW AY B CH D DH EH ER EY F G HH IH IY JH K L M N NG OW OY P R S SH T TH UH UW V W Y Z ZH'.split())
 
+EXPECT = dict(words=126038, phonemes=39, tokens=800114, bigram_types=1271,
+              forbidden=250, simple_edges=700, simple_beta1=662,
+              beta0=(1, 1, 260, 5358, 25362))
+
 
 def load(path):
+    """Read cmudict; return {spelling: tuple of phonemes}.
+
+    Inline '#' comments are stripped.  For each spelling the first line with a
+    pronunciation consisting only of valid ARPAbet phonemes is kept.
+    """
     words = {}
-    for line in open(path, encoding='utf-8', errors='replace'):
-        if line.startswith(';;;') or not line.strip():
+    for raw in open(path, encoding='utf-8', errors='replace'):
+        line = raw.split('#', 1)[0].strip()
+        if not line or line.startswith(';;;'):
             continue
         parts = line.split()
+        if len(parts) < 2:
+            continue
         w = parts[0].split('(')[0].lower()
         ps = tuple(p.rstrip('012') for p in parts[1:])
         if ps and set(ps) <= VALID:
@@ -67,27 +86,44 @@ def debruijn_stats(words, k):
 
 
 def main():
-    path = sys.argv[1] if len(sys.argv) > 1 else CACHE
+    args = [a for a in sys.argv[1:] if a != '--check']
+    path = args[0] if args else CACHE
     if not os.path.exists(path):
         print('downloading cmudict ...', flush=True)
         urllib.request.urlretrieve(URL, path)
     words = load(path)
     toks = sum(len(v) for v in words.values())
     ph = sorted({x for v in words.values() for x in v})
-    print(f'words={len(words)} phonemes={len(ph)} tokens={toks}')
-    # bigram graph
     big = {tuple(ps[i:i + 2]) for ps in words.values() for i in range(len(ps) - 1)}
-    print(f'bigram types={len(big)} forbidden={len(ph) ** 2 - len(big)} '
-          f'({100 * (len(ph) ** 2 - len(big)) / len(ph) ** 2:.1f}%)')
+    und = {frozenset(b) for b in big if b[0] != b[1]}
+    loops = {b for b in big if b[0] == b[1]}
+    simple_beta1 = len(und) - len(ph) + 1 if ph else 0
+    got = dict(words=len(words), phonemes=len(ph), tokens=toks,
+               bigram_types=len(big), forbidden=len(ph) ** 2 - len(big),
+               simple_edges=len(und), simple_beta1=simple_beta1)
+    print(f"words={got['words']} phonemes={got['phonemes']} tokens={got['tokens']}")
+    print(f"bigram types={got['bigram_types']} forbidden={got['forbidden']} "
+          f"({100 * got['forbidden'] / len(ph) ** 2:.1f}%)")
+    print(f"simple graph: |V|={len(ph)} |E|={len(und)} loops={len(loops)} cycle_rank={simple_beta1}")
     prev = None
+    b0s = []
     for k in (2, 3, 4, 5, 6):
         V, E, b0, b1 = debruijn_stats(words, k)
+        b0s.append(b0)
         ratio = '' if prev is None else f'{b0 / prev:.2f}'
         print(f'G{k}: |V|={V} |E|={E} beta0={b0} beta1={b1} beta1/|V|={b1 / V:.2f} '
               f'beta0_ratio={ratio}')
         prev = b0
-    print(f'BOC: Q7 V=128 E=448 beta1={7 * 64 - 128 + 1}; '
+    print(f'BOC (recount, not computed from data): Q7 V=128 E=448 beta1={7 * 64 - 128 + 1}; '
           f'observed V=111 E=362 beta1={362 - 111 + 1}; lost cycles={7 * 64 - 128 + 1 - (362 - 111 + 1)}')
+    bad = [k for k in ('words', 'phonemes', 'tokens', 'bigram_types', 'forbidden',
+                       'simple_edges', 'simple_beta1') if got[k] != EXPECT[k]]
+    if tuple(b0s) != EXPECT['beta0']:
+        bad.append(f"beta0={tuple(b0s)} != {EXPECT['beta0']}")
+    if bad:
+        print('CANONICAL MISMATCH:', bad)
+        sys.exit(1)
+    print('canonical check OK')
 
 
 if __name__ == '__main__':
