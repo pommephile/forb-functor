@@ -1,0 +1,66 @@
+{
+  "updated": "2026-12-24",
+  "note": "Single source of truth for the Forb series OP statuses. Every HTML file must agree with this table; scripts/verify_op_consistency.py enforces it.",
+  "open_problems": {
+    "OP1": {
+      "title": "Convergence theorem",
+      "status": "Resolved",
+      "where": "Forbidden_Pattern_Functor.html Theorem 3.3 (i.i.d. sampling)"
+    },
+    "OP2": {
+      "title": "Feature dimension lower bound",
+      "status": "Conjectural",
+      "note": "Survey Theorem 4 is unproved and the lower-bound title is wrong: an injectivity argument gives a sufficient condition (n >= ceil(log2|S|)); status lowered to CONJECTURAL, title 'Injectivity suffices'."
+    },
+    "OP3": {
+      "title": "Betti numbers -> grammar expressivity",
+      "status": "Conjectural",
+      "note": "G independence is conjectured; the claimed resolution via Forb_Topological_Grammar has been withdrawn. The numbers in that paper are being recomputed (see Topology revision)."
+    },
+    "OP4": {
+      "title": "Connection to Chomsky hierarchy",
+      "status": "Open",
+      "note": "Main/OP11 numbering. The locality-horizon problem that the Survey and Topology paper also called OP4 is now OP12."
+    },
+    "OP5": {
+      "title": "n-gram extension (k >= 2)",
+      "status": "Open",
+      "note": "The trigram claim depends on a manuscript not included in this repository; withdrawn until that manuscript is included."
+    },
+    "OP6": {
+      "title": "Protein domain forbidden pairs",
+      "status": "Unimplemented",
+      "note": "Pipeline designed only."
+    },
+    "OP7": {
+      "title": "Feature-compressed LLM decoding",
+      "status": "Partial",
+      "note": "Token-level decoding reported in Forb_LLM_Constrained_Decoding.html; feature compression not attempted; the reported rates are under revision (see review B11)."
+    },
+    "OP8": {
+      "title": "LLM topological fingerprinting",
+      "status": "Open",
+      "note": "No fingerprinting experiment exists; the earlier 'Implemented' pointer to LLM 5.3 was an OP7 section."
+    },
+    "OP9": {
+      "title": "Neural pruning / free energy unification",
+      "status": "Open"
+    },
+    "OP10": {
+      "title": "Transcendental necessary and sufficient condition",
+      "status": "Resolved",
+      "where": "OP11_Categorical_Unification.html Theorem 6.1; Forb_Survey.html Theorem 1",
+      "note": "Gelfond-Schneider applicability is an explicit assumption in the proof."
+    },
+    "OP11": {
+      "title": "Forb-Mandelbrot categorical unification",
+      "status": "Withdrawn",
+      "note": "The bifunctor B is not well-defined (both projections assign different values to the same pair) and the Emergence isomorphism is not established; kept as an analogy only."
+    },
+    "OP12": {
+      "title": "Locality horizon (de Bruijn Betti sequence)",
+      "status": "Open",
+      "note": "Moved from the Survey/Topology OP4 to resolve the double definition of OP4. The LT3 claim is retracted (theta=5 gives LT2); a null model is required."
+    }
+  }
+}

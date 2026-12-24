@@ -30,7 +30,7 @@
 
 ## Checks
 
-- `python3 scripts/verify_op_consistency.py` — OP tables agree across Main / Survey / OP11.
+- `python3 scripts/verify_op_consistency.py` — every OP status mention in all 14 HTML files is checked against `data/op_status.json`.
 - `python3 scripts/verify_external.py` — optional Qwen-Max audit (needs `DASHSCOPE_API_KEY`).
 - `scripts/pre-commit` — runs the local check (and the external check when the key is set).
 

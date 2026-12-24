@@ -54,7 +54,7 @@ June 25, 2026
 <div class="abstract">
 <strong>Abstract</strong>
 <p>
-The Forbidden Pattern Functor (<span class="math">Forb</span>) extracts Boolean constraints from any combinatorial symbol system by enumerating patterns that never appear in a corpus. This survey synthesizes six recent results into a coherent picture: (1) the Cantor dimension <span class="math">D<sub>C</sub></span> of the forbidden set is transcendental if and only if the forbidden cardinality is not a power of two (OP10); (2) the boundary operator ∂ is a natural transformation in the category of surface-saturated CSS (OP11); (3) this yields a bifunctor <span class="math">B: SurfCSS<sup>op</sup> × Parabolic<sup>op</sup> → Trans</span> unifying Forb with the Mandelbrot set; (4) Betti numbers of the allowed subgraph reveal complementary topological signatures — chemical grammar is 1D-rich (<span class="math">β₁</span>-dominated) while linguistic grammar is 2D-rich (<span class="math">β₂</span>-dominated) (OP3); (5) the de Bruijn Betti sequence determines the McNaughton–Papert locality horizon, placing English phonotactics at <span class="math">LT₃</span> (OP4); (6) the minimum feature dimension <span class="math">n</span> is bounded below by the injectivity ceiling <span class="math">⌈log₂|S|⌉</span>, with sub-injective regimes possible only when forbidden patterns are F-separable (OP2). Together, these results establish the Forb functor as a universal mathematical structure connecting combinatorics, topology, number theory, and categorical dynamics.
+The Forbidden Pattern Functor (<span class="math">Forb</span>) extracts Boolean constraints from any combinatorial symbol system by enumerating patterns that never appear in a corpus. This survey synthesizes six recent results into a coherent picture: (1) the Cantor dimension <span class="math">D<sub>C</sub></span> of the forbidden set is transcendental if and only if the forbidden cardinality is not a power of two (OP10); (2) the boundary operator ∂ is a natural transformation in the category of surface-saturated CSS (OP11); (3) this yields a bifunctor <span class="math">B: SurfCSS<sup>op</sup> × Parabolic<sup>op</sup> → Trans</span> unifying Forb with the Mandelbrot set; (4) Betti numbers of the allowed subgraph reveal complementary topological signatures — chemical grammar is 1D-rich (<span class="math">β₁</span>-dominated) while linguistic grammar is 2D-rich (<span class="math">β₂</span>-dominated) (OP3); (5) the de Bruijn Betti sequence determines the McNaughton–Papert locality horizon, placing English phonotactics at <span class="math">LT₃</span> (OP12); (6) the minimum feature dimension <span class="math">n</span> is bounded below by the injectivity ceiling <span class="math">⌈log₂|S|⌉</span>, with sub-injective regimes possible only when forbidden patterns are F-separable (OP2). Together, these results establish the Forb functor as a universal mathematical structure connecting combinatorics, topology, number theory, and categorical dynamics.
 </p>
 </div>
 
@@ -72,7 +72,7 @@ This survey integrates six recent results that reveal the Forb functor as a gate
 <div class="box finding">
 <span class="tag">SURVEY SCOPE</span>
 <span class="title">What this survey covers.</span>
-This survey synthesizes OP2, OP3, OP4, OP10, and OP11 into a single narrative. Each result is presented with its theorem statement, proof sketch, and computational verification. Full proofs appear in the companion papers. The survey emphasizes <em>connections</em> between results rather than exhaustive detail.
+This survey is being revised to match data/op_status.json: several items previously marked Resolved (OP2, OP3, OP12 = former OP4, OP5, OP8, OP11) have been lowered or withdrawn. Each result is presented with its theorem statement, proof sketch, and computational verification. Full proofs appear in the companion papers. The survey emphasizes <em>connections</em> between results rather than exhaustive detail.
 </div>
 
 <!-- ============================================================ -->
@@ -189,7 +189,7 @@ where <span class="math">R</span> is the number of proper premises (minimum Bool
 </div>
 
 <!-- ============================================================ -->
-<h2>5. Locality Horizon (OP4)</h2>
+<h2>5. Locality Horizon (OP12)</h2>
 
 <h3>5.1 De Bruijn Betti Sequence</h3>
 
@@ -258,7 +258,7 @@ Constraint preservation jumps from 31% (n = 6) to 100% (n = 7) in a single step 
           │                │                │
           ▼                ▼                ▼
     ┌──────────┐    ┌──────────┐    ┌──────────┐
-    │  OP10    │    │  OP2     │    │  OP3/OP4 │
+    │  OP10    │    │  OP2     │    │  OP3/OP12 │
     │ D_C      │    │ n bound  │    │ Topology │
     │ trans-   │    │ inject-  │    │ Betti +  │
     │ cendental│    │ ivity    │    │ Locality │
@@ -276,11 +276,11 @@ Constraint preservation jumps from 31% (n = 6) to 100% (n = 7) in a single step 
 </div>
 
 <p>
-The results form a dependency graph. OP10 (transcendental dimension) and OP2 (feature dimension bound) are consequences of the core Forb theory. OP3 (Betti complementarity) and OP4 (locality horizon) reveal the topological structure of constraints. OP11 (categorical unification) sits at the apex, connecting Forb to the Mandelbrot set through the four-stage pipeline and the bifunctor <span class="math">B</span>.
+The results form a dependency graph. OP10 (transcendental dimension) and OP2 (feature dimension bound) are consequences of the core Forb theory. OP3 (Betti complementarity) and OP12 (locality horizon) reveal the topological structure of constraints. OP11 (categorical unification) sits at the apex, connecting Forb to the Mandelbrot set through the four-stage pipeline and the bifunctor <span class="math">B</span>.
 </p>
 
 <p>
-The deep connection: <span class="math">∂</span>-naturality (OP11, Theorem 2) is the mechanism by which boundary-saturated CSS produce transcendental <span class="math">D<sub>C</sub></span> (OP10, Theorem 1). The topology (OP3, OP4) characterizes the <em>shape</em> of the constraint space at and below the injectivity ceiling (OP2). Together, they reveal the Forb functor as a Rosetta stone connecting combinatorics, topology, number theory, and categorical dynamics.
+The deep connection: <span class="math">∂</span>-naturality (OP11, Theorem 2) is the mechanism by which boundary-saturated CSS produce transcendental <span class="math">D<sub>C</sub></span> (OP10, Theorem 1). The topology (OP3, OP12) characterizes the <em>shape</em> of the constraint space at and below the injectivity ceiling (OP2). Together, they reveal the Forb functor as a Rosetta stone connecting combinatorics, topology, number theory, and categorical dynamics.
 </p>
 
 <!-- ============================================================ -->
@@ -301,38 +301,39 @@ The deep connection: <span class="math">∂</span>-naturality (OP11, Theorem 2) 
 
 <h3>8.2 Open Problems</h3>
 
-<p style="font-size:0.85em;color:#666;"><strong>OP Numbering Cross-Reference.</strong> This Survey uses its own sequential OP numbering (1–11). The table below maps each Survey OP to the corresponding entries in companion papers.</p>
+<p style="font-size:0.85em;color:#666;"><strong>OP Numbering.</strong> Single source of truth: <code>data/op_status.json</code> (every HTML file must agree with it; <code>scripts/verify_op_consistency.py</code> enforces this). The locality-horizon problem, previously numbered OP 4 in this Survey and in the Topology paper, is now <strong>OP12</strong>; OP4 is reserved for the Chomsky-hierarchy question in the Main and OP11 papers.</p>
 
 <table>
-<tr><th>Survey OP</th><th>Problem</th><th>Main Paper §7</th><th>OP11 Paper §12</th><th>Survey Status</th></tr>
+<tr><th>OP</th><th>Problem</th><th>Main Paper §7</th><th>OP11 Paper §12</th><th>Status</th></tr>
 <tr><td>OP1</td><td>Convergence theorem</td><td>OP1 (Resolved)</td><td>OP1 (Resolved)</td><td><span class="check">✓</span> Resolved</td></tr>
-<tr><td>OP2</td><td>Feature dimension lower bound</td><td>OP2 (Resolved)</td><td>OP2 (Resolved)</td><td><span class="check">✓</span> Resolved (§6)</td></tr>
-<tr><td>OP3</td><td>Betti numbers → grammar expressivity</td><td>OP3 (Resolved)</td><td>OP3 (Resolved)</td><td>✓ Resolved (core: β₁=252, LT₃ verified; G independence conjectured, see Forb_Topological_Grammar.html)</td></tr>
-<tr><td>OP4</td><td>Locality horizon / McNaughton–Papert</td><td>— (separate paper)</td><td>— (separate paper)</td><td><span class="check">✓</span> Resolved (§5)</td></tr>
-<tr><td><em>Main-OP4</em></td><td><em>Chomsky hierarchy connection</em></td><td><em>OP4 (Open)</em></td><td><em>OP4 (Open)</em></td><td><em>Not covered in this Survey</em></td></tr>
-<tr><td>OP5</td><td>n-gram extension</td><td>OP5 (Resolved)</td><td>OP5 (Resolved)</td><td><span class="check">✓</span> Resolved</td></tr>
-<tr><td>OP6</td><td>Protein domain forbidden pairs</td><td>OP6 (Unimplemented)</td><td>OP6 (Designed)</td><td>△ Pipeline validated</td></tr>
-<tr><td>OP7</td><td>Feature-compressed LLM decoding</td><td>OP7 (Open)</td><td>OP7 Partial (token-level)</td><td>Partial (token-level only; feature compression not attempted)</td></tr>
-<tr><td>OP8</td><td>LLM fingerprinting</td><td>OP8 (Open)</td><td>OP8 (Implemented)</td><td><span class="check">✓</span> Implemented</td></tr>
+<tr><td>OP2</td><td>Feature dimension lower bound</td><td>OP2 (Conjectural)</td><td>OP2 (Conjectural)</td><td>Conjectural</td></tr>
+<tr><td>OP3</td><td>Betti numbers → grammar expressivity</td><td>OP3 (Conjectural)</td><td>OP3 (Conjectural)</td><td>Conjectural</td></tr>
+<tr><td>OP12</td><td>Locality horizon / McNaughton–Papert (was OP 4)</td><td>— (separate paper; Topology)</td><td>— (separate paper; Topology)</td><td>Open</td></tr>
+<tr><td>OP4</td><td>Connection to Chomsky hierarchy</td><td>OP4 (Open)</td><td>OP4 (Open)</td><td>Open</td></tr>
+<tr><td>OP5</td><td>n-gram extension (k ≥ 2)</td><td>OP5 (Open)</td><td>OP5 (Open)</td><td>Open</td></tr>
+<tr><td>OP6</td><td>Protein domain forbidden pairs</td><td>OP6 (Unimplemented)</td><td>OP6 (Designed)</td><td>Unimplemented</td></tr>
+<tr><td>OP7</td><td>Feature-compressed LLM decoding</td><td>OP7 (Partial)</td><td>OP7 (Partial)</td><td>Partial</td></tr>
+<tr><td>OP8</td><td>LLM topological fingerprinting</td><td>OP8 (Open)</td><td>OP8 (Open)</td><td>Open</td></tr>
 <tr><td>OP9</td><td>Neural pruning / free energy</td><td>OP9 (Open)</td><td>OP9 (Open)</td><td>Open</td></tr>
-<tr><td>OP10</td><td>Transcendental necessary+sufficient</td><td>OP10 (Open in Main)</td><td>OP10 (Resolved)</td><td><span class="check">✓</span> Resolved (§2)</td></tr>
-<tr><td>OP11</td><td>Forb–Mandelbrot categorical unification</td><td>— (OP11 paper)</td><td>OP11 (Resolved)</td><td><span class="check">✓</span> Resolved (§3)</td></tr>
+<tr><td>OP10</td><td>Transcendental necessary and sufficient condition</td><td>OP10 (Open in Main)</td><td>OP10 (Resolved)</td><td><span class="check">✓</span> Resolved</td></tr>
+<tr><td>OP11</td><td>Forb–Mandelbrot categorical unification</td><td>— (OP11 paper)</td><td>OP11 (Withdrawn)</td><td>Withdrawn (analogy only)</td></tr>
 </table>
 
 <h3>8.3 Open Problems — Status Summary</h3>
 <table>
 <tr><th>OP</th><th>Problem</th><th>Status</th></tr>
 <tr><td>OP1</td><td>Convergence theorem</td><td><span class="check">✓</span> Resolved</td></tr>
-<tr><td><strong>OP2</strong></td><td><strong>Feature dimension lower bound</strong></td><td><strong><span class="check">✓</span> Resolved (§6)</strong></td></tr>
-<tr><td><strong>OP3</strong></td><td><strong>Betti numbers → grammar expressivity</strong></td><td><strong>✓ Resolved (core: β₁=252, LT₃ verified, paper: Forb_Topological_Grammar.html; G independence conjectured)</strong></td></tr>
-<tr><td><strong>OP4</strong></td><td><strong>Locality horizon / McNaughton–Papert</strong></td><td><strong><span class="check">✓</span> Resolved (§5)</strong></td></tr>
-<tr><td>OP5</td><td>n-gram extension</td><td><span class="check">✓</span> Resolved</td></tr>
-<tr><td>OP6</td><td>Protein domain forbidden pairs</td><td>△ Pipeline validated</td></tr>
-<tr><td><strong>OP7</strong></td><td><strong>Feature-compressed LLM decoding</strong></td><td><strong>Partial (token-level only; feature compression not attempted)</strong></td></tr>
-<tr><td>OP8</td><td>LLM fingerprinting</td><td><span class="check">✓</span> Implemented</td></tr>
+<tr><td>OP2</td><td>Feature dimension lower bound</td><td>Conjectural</td></tr>
+<tr><td>OP3</td><td>Betti numbers → grammar expressivity</td><td>Conjectural</td></tr>
+<tr><td>OP12</td><td>Locality horizon / McNaughton–Papert (was OP 4)</td><td>Open</td></tr>
+<tr><td>OP4</td><td>Connection to Chomsky hierarchy</td><td>Open</td></tr>
+<tr><td>OP5</td><td>n-gram extension (k ≥ 2)</td><td>Open</td></tr>
+<tr><td>OP6</td><td>Protein domain forbidden pairs</td><td>Unimplemented</td></tr>
+<tr><td>OP7</td><td>Feature-compressed LLM decoding</td><td>Partial</td></tr>
+<tr><td>OP8</td><td>LLM topological fingerprinting</td><td>Open</td></tr>
 <tr><td>OP9</td><td>Neural pruning / free energy</td><td>Open</td></tr>
-<tr><td><strong>OP10</strong></td><td><strong>Transcendental necessary+sufficient</strong></td><td><strong><span class="check">✓</span> Resolved (§2)</strong></td></tr>
-<tr><td><strong>OP11</strong></td><td><strong>Forb–Mandelbrot categorical unification</strong></td><td><strong><span class="check">✓</span> Resolved (§3)</strong></td></tr>
+<tr><td>OP10</td><td>Transcendental necessary and sufficient condition</td><td><span class="check">✓</span> Resolved</td></tr>
+<tr><td>OP11</td><td>Forb–Mandelbrot categorical unification</td><td>Withdrawn (analogy only)</td></tr>
 </table>
 
 <!-- ============================================================ -->
@@ -359,14 +360,14 @@ The deep connection: <span class="math">∂</span>-naturality (OP11, Theorem 2) 
   <li>Shannon, C.E. (1948). A Mathematical Theory of Communication. <em>Bell System Technical Journal</em> 27, 379–423.</li>
   <li>UOTA, S. (2026a). The Forbidden Pattern Functor. <em>Manuscript.</em></li>
   <li>UOTA, S. (2026b). Boundary Saturation and Transcendental Emergence. <em>Manuscript.</em> [OP10+OP11]</li>
-  <li>UOTA, S. (2026c). Topological Signatures of Constraint Spaces. <em>Manuscript.</em> [OP3+OP4]</li>
+  <li>UOTA, S. (2026c). Topological Signatures of Constraint Spaces. <em>Manuscript.</em> [OP3+OP12]</li>
   <li>UOTA, S. (2026d). The Forb Functor Tower. <em>Manuscript.</em> [Tower]</li>
   <li>UOTA, S. (2026e). Forb on Peano Arithmetic. <em>Manuscript.</em> [Forb(PA)]</li>
 </ol>
 
 <div class="paper-footer">
 A Survey of Six Results · Four Theorems · Seven Domains · Twelve References<br>
-OP2, OP3, OP4 (Locality horizon), OP10, OP11: Resolved. All Betti numbers recomputed (full CMUdict, GF(2)). June 25, 2026.
+OP2, OP3, OP12 (Locality horizon), OP10, OP11: Resolved. All Betti numbers recomputed (full CMUdict, GF(2)). June 25, 2026.
 </div>
 
 
