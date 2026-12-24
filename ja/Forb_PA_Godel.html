@@ -58,7 +58,7 @@ Shin UOTA<br>
 
 <div class="abstract">
 <strong>要旨。</strong>
-無矛盾で Σ₁-健全な再帰的公理化可能な拡張 <span class="math-inline">T ⊇ PA</span> に対する、禁止パターン構成の集合値の類似を記録する。<span class="math-inline">Forb<sub>PA</sub>(T)</span> は <span class="math-inline">T</span> で証明できない真の Π₁ 文の同値類の集合である。これは親論文の CSS 関手 <span class="math-inline">UniForb, BiForb: CSS → BoolAlg</span> <em>ではない</em>。集合値で、別の圏の上に生きている。Gödel の第1不完全性定理は <span class="math-inline">Forb<sub>PA</sub>(PA) ≠ ∅</span>、Π₁ 完全性は <span class="math-inline">Forb<sub>PA</sub>(T) = ∅</span> という文になる。6月版は三つの不変量を提案した — スペクトル、「Forb 順位」<span class="math-inline">|T|<sub>Forb</sub></span>、密度 <span class="math-inline">f<sub>T</sub></span>。そのうち二つは §3–§4 の理由で失敗する: 純粋述語計算の論理的同値で類を取ると、PAext のどの対象 <span class="math-inline">T</span> でも <span class="math-inline">|T|<sub>Forb</sub> = ω</span> となり不変量でない。また <span class="math-inline">f<sub>T</sub>(n)</span> は、数える文の量化子複雑度を制限しなければ有限でない。残るのは、<em>固定した</em>構文尺度と<em>固定した</em>文の生成方式に対する最小禁止順位 <span class="math-inline">r<sub>min</sub>(PA)</span> で、これは PA から独立な最も単純な無矛盾 Π₁ 文という未解決問題と同値である。Π₁ 文36本の有限探索では、この方式で <span class="math-inline">r<sub>min</sub>(PA) ≤ 25</span> が見つかる。順位1–9と11は PA が判定し、順位10は生成された文がなく、12–24もなく、最初の未判定は順位25の <span class="math-inline">Con(PA)</span> である。
+無矛盾で Σ₁-健全な再帰的公理化可能な拡張 <span class="math-inline">T ⊇ PA</span> に対する、禁止パターン構成の集合値の類似を記録する。<span class="math-inline">Forb<sub>PA</sub>(T)</span> は <span class="math-inline">T</span> で証明できない真の Π₁ 文の同値類の集合である。これは親論文の CSS 関手 <span class="math-inline">UniForb, BiForb: CSS → BoolAlg</span> <em>ではない</em>。集合値で、別の圏の上に生きている。Gödel の第1不完全性定理は <span class="math-inline">Forb<sub>PA</sub>(PA) ≠ ∅</span>、Π₁ 完全性は <span class="math-inline">Forb<sub>PA</sub>(T) = ∅</span> という文になる。6月版は三つの不変量を提案した — スペクトル、「Forb 順位」<span class="math-inline">|T|<sub>Forb</sub></span>、密度 <span class="math-inline">f<sub>T</sub></span>。そのうち二つは §3–§4 の理由で失敗する: 純粋述語計算の論理的同値で類を取り、複雑度を代表元の上で測ると、PAext のどの対象 <span class="math-inline">T</span> でも禁止文はいくらでも大きい複雑度（<span class="math-inline">ω</span>）を持ち、順位は不変量の情報を持たない。また <span class="math-inline">f<sub>T</sub>(n)</span> は、数える文の量化子複雑度を制限しなければ有限でない。残るのは、<em>固定した</em>構文尺度と<em>固定した</em>文の生成方式に対する最小禁止順位 <span class="math-inline">r<sub>min</sub>(PA)</span> で、これは PA から独立な最も単純な無矛盾 Π₁ 文という未解決問題と同値である。Π₁ 文36本の有限探索では、この方式で <span class="math-inline">r<sub>min</sub>(PA) ≤ 25</span> が見つかる。順位1–9と11は PA が判定し、順位10は生成された文がなく、12–24もなく、最初の未判定は順位25の <span class="math-inline">Con(PA)</span> である。
 </div>
 
 <div class="correction">
@@ -88,7 +88,7 @@ Shin UOTA<br>
 
 <h2>2. スペクトル（意味が残るもの）</h2>
 <p>
-Π₁ 論理式の構文複雑度 <span class="math-inline">c(φ)</span>（例: 固定した正規形での結合子と量化子の数）と、<span class="math-inline">c</span> の昇順に Π₁ 文を数え上げる生成方式を固定する。<em>禁止スペクトル</em>は、<span class="math-inline">Forb<sub>PA</sub>(T)</span> が複雑度 <span class="math-inline">n</span> の類を持つ順位 <span class="math-inline">n</span> の集合である（代表元の最小値を取る）。尺度と方式に依存し、圏論的不変量ではなく経験的な対象である。
+Π₁ 論理式の構文複雑度 <span class="math-inline">c(φ)</span>（例: 固定した正規形での結合子と量化子の数）と、<span class="math-inline">c</span> の昇順に Π₁ 文を数え上げる生成方式を固定する。<em>禁止スペクトル</em>は、<span class="math-inline">Forb<sub>PA</sub>(T)</span> が複雑度 <span class="math-inline">n</span> の類を持つ順位 <span class="math-inline">n</span> の集合である（最小の読み: 類には代表元にわたる複雑度の最小値を割り当てる。§3 で、個々の文の代表元複雑度とは分けて扱う）。尺度と方式に依存し、圏論的不変量ではなく経験的な対象である。
 </p>
 <p>
 <strong>計算による例（6月の探索）。</strong>生成した Π₁ 文36本では、順位1–9と11はすべて PA が判定し、順位10はサンプルになく、12–24もない。最初の未判定文は順位25の <span class="math-inline">Con(PA)</span>。よってこの方式で <span class="math-inline">r<sub>min</sub>(PA) ≤ 25</span>。6月の要旨の「順位10–24は空」「ギャップの境界は決まらない」は訂正する。順位10はそこで何も生成していないだけで、<span class="math-inline">r<sub>min</sub></span> は方式に対する上界であって厳密な値ではない。<span class="math-inline">Con(PA)</span> がこの尺度での最小の独立 Π₁ 文かどうかは未解決（<span class="math-inline">PA-OP1</span>）。
@@ -96,9 +96,9 @@ Shin UOTA<br>
 
 <h2>3. 順位が不変量にならない理由</h2>
 <div class="proposition">
-<div class="label">命題 3.1 — 代表元の順位は PAext のどの対象でも ω <span class="status-tag status-DEDUCTIVE">DEDUCTIVE</span></div>
+<div class="label">命題 3.1 — 代表元複雑度は PAext のどの対象でも非有界 <span class="status-tag status-DEDUCTIVE">DEDUCTIVE</span></div>
 <p>
-<span class="math-inline">T</span> を PAext の対象（定義 1.1: 無矛盾、Σ₁-健全、再帰的公理化可能、<span class="math-inline">T ⊇ PA</span>）とする。類を純粋述語計算の同値で取り、順位を代表元の上で測る（6月の計算の読み）と、禁止スペクトルは上に有界でない: <span class="math-inline">sup rank Forb<sub>PA</sub>(T) = ω</span>。
+<span class="math-inline">T</span> を PAext の対象（定義 1.1: 無矛盾、Σ₁-健全、再帰的公理化可能、<span class="math-inline">T ⊇ PA</span>）とする。類を純粋述語計算の同値で取り、複雑度 <span class="math-inline">c</span> を個々の禁止文の上で測る（6月の計算の代表元の読み）と、代表元複雑度は上に有界でない: <span class="math-inline">sup{ c(φ) : φ ∈ Forb<sub>PA</sub>(T) } = ω</span>。これは代表元複雑度についての主張で、最小の読みのスペクトル順位についての主張ではない。
 </p>
 <p><em>論証。</em><span class="math-inline">T ∈ PAext</span> なので Gödel 第1定理により、真の Π₁ 文 <span class="math-inline">φ</span> で <span class="math-inline">T ⊬ φ</span> なるものがある。複雑度 <span class="math-inline">m</span> の T 証明可能な Π₁ 文 <span class="math-inline">ζ<sub>m</sub></span>（例: <span class="math-inline">0 + k = k</span> のような証明可能な実例 <span class="math-inline">m</span> 個の連言）を取る。すると <span class="math-inline">φ ∧ ζ<sub>m</sub></span> は真で <span class="math-inline">T</span> で証明不能（<span class="math-inline">T ⊢ φ ∧ ζ<sub>m</sub></span> なら <span class="math-inline">T ⊢ ζ<sub>m</sub></span> なので <span class="math-inline">T ⊢ φ</span>）、代表元の複雑度は少なくとも <span class="math-inline">m</span>。よって任意に大きい代表元複雑度の類が存在する。
 </p>
@@ -107,7 +107,7 @@ Shin UOTA<br>
 <p>
 <strong>「順位」の二つの読みと、証明されること・されないこと。</strong>
 (i) <em>代表元の順位</em>（上の読みで、6月の計算の読み）: 命題 3.1 は PAext のどの対象でも <span class="math-inline">ω</span> を与えるので、情報を持たず不変量ではない。
-(ii) <em>最小順位</em>（類の全代表元にわたる複雑度の最小値 — <span class="math-inline">r<sub>min</sub></span> が使う対象）: 上の証人 <span class="math-inline">φ ∧ ζ<sub>m</sub></span> は <span class="math-inline">[φ]</span> に潰れるので、命題 3.1 はこの読みでの非有界性を<strong>示さない</strong>。未解決とする（PA-OP3 参照）。どちらの読みでも値は選んだ正規形に依存し、表示を変えても不変ではない。とくに証明論的順序数 <span class="math-inline">ε₀</span> に比べるべき不変な「Forb 順序数」は存在しない。証明論的順序数が証明の強さの正しい概念であり、この構成はそれを回復しない。
+(ii) <em>最小順位</em>（類の全代表元にわたる複雑度の最小値 — <span class="math-inline">r<sub>min</sub></span> が使う対象）: 上の証人 <span class="math-inline">φ ∧ ζ<sub>m</sub></span> は <span class="math-inline">[φ]</span> に潰れるので、命題 3.1 はこの読みでの非有界性を<strong>示さない</strong>。ここでは主張せず、未解決のままとする。どちらの読みでも値は選んだ正規形に依存し、表示を変えても不変ではない。とくに証明論的順序数 <span class="math-inline">ε₀</span> に比べるべき不変な「Forb 順序数」は存在しない。証明論的順序数が証明の強さの正しい概念であり、この構成はそれを回復しない。
 </p>
 
 <h2>4. f<sub>T</sub>(n) が書いたままでは有限でない理由</h2>
@@ -119,7 +119,7 @@ Shin UOTA<br>
 <ol>
 <li><strong>PA-OP1 — 最小禁止順位。</strong>明示的に固定した複雑度尺度と文の方式で <span class="math-inline">r<sub>min</sub>(PA)</span> を求めよ（本稿の標本で上界25）。</li>
 <li><strong>PA-OP2 — Forb 密度の漸近。</strong>上で固定した正規形での <span class="math-inline">f<sub>PA</sub>(n)</span> の増え方を求めよ。Chaitin の Ω との関係は推測である。</li>
-<li><strong>PA-OP3 — Forb–順序数の対応 [撤回]。</strong>予想 <span class="math-inline">|T|<sub>Forb</sub> ≈ ω<sup>|T|</sup></span> は型が誤りで、命題 3.1 により順位はどの <span class="math-inline">T</span> でも自明（<span class="math-inline">ω</span>）である。</li>
+<li><strong>PA-OP3 — Forb–順序数の対応 [撤回]。</strong>予想 <span class="math-inline">|T|<sub>Forb</sub> ≈ ω<sup>|T|</sup></span> は型が誤りで、命題 3.1 により代表元複雑度はどの <span class="math-inline">T</span> でも非有界（<span class="math-inline">ω</span>）である。最小の読みは決まっていない。</li>
 <li><strong>PA-OP4 — 自然な Π₁ 独立文。</strong>PA から独立な自然な（メタ数学的でない）Π₁ 文を見つけよ。</li>
 <li><strong>PA-OP5 — Forb と forcing。</strong>集合値の Forb は Cohen forcing とどう相互作用するか。</li>
 <li><strong>PA-OP6 — 計算の規模。</strong>数え上げを36文よりはるかに大きくせよ。このノートでは行っていない。</li>

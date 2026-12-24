@@ -71,9 +71,10 @@ We compute graph invariants of the constraint spaces extracted by
 <span class="math-inline">UniForb, BiForb: CSS → BoolAlg</span>.
 Two constructions are kept apart. (i) The <em>allowed-bigram graph</em>:
 39 phoneme vertices for English, 700 undirected edges (718 pairs including 18
-self-bigrams), 1 component, cycle rank 662; for BOC chemistry (111 observed
-r-vectors, 362 edges) the same graph is a connected induced subgraph of the
-bipartite 7-cube and has cycle rank 252 (69 of the 321 cycles of Q₇ are lost).
+self-bigrams), 1 component, cycle rank 662; for BOC chemistry the corresponding
+<em>allowed-profile graph</em> (111 observed 7-bit EEE profiles, 362 edges of
+Hamming adjacency) is a connected induced subgraph of the bipartite 7-cube and
+has cycle rank 252 (69 of the 321 cycles of Q₇ are lost).
 (ii) The <em>de Bruijn graph sequence</em> G₂, …, G₆ over k-grams of the corpus:
 for English (cmudict master, 126,038 word spellings, 39 ARPAbet phonemes) the
 sequences are β₀ = (1, 1, 260, 5,358, 25,362) and β₁/|V| = (31.6, 12.9, 3.4, 0.70,
@@ -101,8 +102,9 @@ flag complex has no triangles, as for bipartite hypercubes); (d) the label
 "LT_k" for forbidden k-gram constraints (they are SL_k; LT_k is a different,
 stricter class). The English de Bruijn table and the English bigram counts are produced by
 <code>scripts/recompute_topology.py</code> from the cmudict master snapshot
-(downloaded 2026-12-24; no commit hash is recorded, and the script does not
-check its input against the canonical values). The BOC row is a recount from
+(downloaded 2026-12-24; no commit hash is recorded). The script checks its word,
+phoneme and token counts and the β₀ sequence against hard-coded expected values
+(exit 1 on mismatch), but it does not check |E_k|, β₁, or the β₁/|V| column. The BOC row is a recount from
 the published 17-vector list; the atomic E1, Standard Model and nuclear rows
 are carried over from June and are unverified (see
 <code>data/CANONICAL_DATA.md</code>).
@@ -201,7 +203,7 @@ is a descriptive summary, not a theorem; it depends on conventions for R.
 <tr><td>Standard Model</td><td>11</td><td>7</td><td>30</td><td>0.836</td><td>prior computation (not recomputed here)</td></tr>
 <tr><td>Nuclear chart (reduced)</td><td>231</td><td>6</td><td>319</td><td>0.148</td><td>prior computation (not recomputed here)</td></tr>
 <tr><td>BOC/CLOC chemistry</td><td>252</td><td>2</td><td>111</td><td>0.144</td><td>recomputed from 362 edges / 111 vertices (2 axioms in data/CANONICAL_DATA.md)</td></tr>
-<tr><td>English phonotactics</td><td>1,233 (G₂ multigraph) / 662 (simple)</td><td>4</td><td>39</td><td>1.053 (β₁ = 1,233) / 0.961 (β₁ = 662)</td><td>recomputed from cmudict (R = candidate rules of §1.3 of [1])</td></tr>
+<tr><td>English phonotactics</td><td>1,233 (G₂ multigraph) / 662 (simple)</td><td>5</td><td>39</td><td>1.317 (β₁ = 1,233) / 1.202 (β₁ = 662)</td><td>recomputed from cmudict (R = 5, the candidate rules R1–R5 of §1.3 of [1])</td></tr>
 </table>
 <p style="font-size:0.85em;color:#666;">
 R is not defined uniformly across the six domains in the earlier version; the
@@ -347,7 +349,7 @@ cross-word phonotactics and word-boundary effects are outside the data.</li>
 
 <div class="footer">
   Shin UOTA. Topological Signatures of Constraint Spaces. June 2026; revised 2026-12-24.<br>
-  1 Theorem · 4 Definitions · 1 Finding · 6 Limitations · 9 References<br>
+    1 Theorem · 4 Definitions · 1 Finding block (labelled FINDING 2) · 6 Limitations · 9 References<br>
   OP3 (conjectural) + OP12 (open). Numbers recomputed by scripts/recompute_topology.py.<br>
   <a href="Forbidden_Pattern_Functor.html">Parent paper</a> ·
   <a href="Forb_Survey.html">Survey</a> ·

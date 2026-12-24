@@ -321,8 +321,9 @@ Hayes &amp; Wilson (2008) is the closest prior work. The relationship is:
 Forb is the <strong>deterministic, domain-neutral specialisation</strong> of
 Hayes–Wilson's probabilistic, phonology-specific learner. The novel contribution
 is not the extraction algorithm per se but (a) the domain-neutral formulation
-via the CSS category, (b) the functorial proof that the same operation works
-across chemistry, linguistics, and protein science, and (c) the three-description equivalence proof (§4.4) connecting the extraction to coalgebra and formal concept analysis (the Dowker complex is not part of it).
+via the CSS category, (b) the functorial proof that the same operation applies
+across domains (implemented and verified for chemistry and phonology; designed
+only for protein science, OP6), and (c) the three-description equivalence proof (§4.4) connecting the extraction to coalgebra and formal concept analysis (the Dowker complex is not part of it).
 </div>
 
 <h4>1.1.3 Formal Concept Analysis — Ganter &amp; Wille (1999)</h4>
@@ -508,9 +509,9 @@ This five-step pipeline is the concrete origin of the abstract Forb functor.
 <p>
 To test the domain-neutrality claim, the same five-step pipeline was applied
 to the CMU Pronouncing Dictionary (cmudict.dict master, 126,038 word spellings; 39 ARPAbet phonemes; stress digits stripped).
-Each phoneme was encoded in 7 bits: consonant/vowel, voicing, place of
-articulation (2 bits), manner of articulation (2 bits), and a consonant/vowel
-marker. The pipeline enumerated all <span class="math-inline">39² = 1,521</span> possible phoneme bigrams, of which 250 (16.4%) were forbidden (<em>i.e.</em>, never appear in any of the 126,038 CMUdict word spellings). Feature-level clustering proposed candidate rules; on the full CMUdict none of them is exceptionless, and we report the exception counts rather than claiming absolute status:
+Each phoneme was encoded in 6 bits: consonant/vowel (1), voicing (1), place of
+articulation (2), manner of articulation (2). (The June version counted an
+extra C/V "marker" bit that duplicated the first bit; it is dropped.) The pipeline enumerated all <span class="math-inline">39² = 1,521</span> possible phoneme bigrams, of which 250 (16.4%) were forbidden (<em>i.e.</em>, never appear in any of the 126,038 CMUdict word spellings). Feature-level clustering proposed candidate rules; on the full CMUdict none of them is exceptionless, and we report the exception counts rather than claiming absolute status:
 </p>
 
 <table>
@@ -551,8 +552,8 @@ or functional contradiction. The Forb functor, applied to Pfam domain
 architectures, would systematically enumerate all domain pairs, identify
 those with count = 0 across all of UniProt, and compress the forbidden set
 into Boolean constraints over domain-level features. This is the protein-level
-analogue of BOC Axiom A, and the same Python pipeline operates with only a
-symbol-table substitution (§6.4).
+analogue of BOC Axiom A, and the same Python pipeline is designed to operate
+with only a symbol-table substitution (§6.4; not yet implemented, OP6).
 </p>
 
 <!-- ============================================================ -->
@@ -595,8 +596,8 @@ It replaces the concrete sign identity with a structural profile, enabling
 the compression step that distinguishes Forb from McNaughton–Papert local
 languages. The dimension <span class="math-inline">n</span> is a
 domain-specific choice; empirically <span class="math-inline">n = 7</span>
-suffices for both chemistry (seven EEE generators) and phonology (seven
-articulatory features), but no proof of minimality currently exists
+suffices for chemistry (seven EEE generators) and <span class="math-inline">n = 6</span>
+for phonology (six articulatory features), but no proof of minimality currently exists
 (Open Problem 2, §7).
 </p>
 
@@ -1044,8 +1045,9 @@ on <span class="math-inline">S</span> whose simplices are the finite sets
 this Dowker complex has as 1-simplices the pairs of signs that share a common
 successor — <em>not</em> the observed bigrams. The two constructions are
 therefore kept apart: <span class="math-inline">D_C</span> carries the
-forbidden bigrams; <span class="math-inline">K(R_C)</span> is a topological
-invariant of the co-successor relation used in the Topology paper.
+forbidden bigrams; <span class="math-inline">K(R_C)</span> is the Dowker complex of the co-successor relation; the Topology paper instead
+uses a within-word co-occurrence complex (its Definition 1b), and neither is
+computed in the present analysis.
 </p>
 </div>
 
@@ -1060,8 +1062,16 @@ feature complex on <span class="math-inline">X₂ = {0,1}ⁿ × {0,1}ⁿ</span> 
 faces are the subsets of <span class="math-inline">U₂(S,F,C)</span> (observed
 feature pairs). Then the elements of the forbidden set
 <span class="math-inline">𝔉₂(S,F,C)</span> are exactly the vertices outside
-this complex, and the minimal forbidden feature constraints are the minimal
-non-faces of <span class="math-inline">K_F(C)</span>.
+this complex. Because the faces are the subsets of
+<span class="math-inline">U₂</span>, the minimal non-faces are just the
+singletons <span class="math-inline">{x}</span> with
+<span class="math-inline">x ∈ 𝔉₂</span>; the irreducible forbidden feature
+constraints are instead the <em>maximal forbidden boxes</em> of
+<span class="math-inline">𝔉₂</span>: sub-boxes
+<span class="math-inline">B₁ × B₂ ⊆ 𝔉₂</span> (each
+<span class="math-inline">Bᵢ</span> equal to
+<span class="math-inline">X₁ = {0,1}ⁿ</span> or a singleton) that are maximal
+with this property (Proposition 4.7).
 </p>
 </div>
 
@@ -1152,34 +1162,57 @@ with extent <span class="math-inline">P' = {g ∈ G : g ≤ every m ∈ P}</span
 closure <span class="math-inline">P'' = (P')'</span>. For
 <span class="math-inline">P ⊆ M</span> let
 <span class="math-inline">[P] = {x ∈ X₂ : x satisfies every condition in P}</span>
-be its feature rectangle. Then:
+be its feature rectangle. Call <span class="math-inline">P ⊆ M</span>
+<em>consistent</em> if it contains at most one condition
+<span class="math-inline">(i, v)</span> for each position
+<span class="math-inline">i ∈ {1,2}</span>. For consistent
+<span class="math-inline">P</span>, <span class="math-inline">P ↦ [P]</span>
+is a bijection onto the sub-boxes <span class="math-inline">B₁ × B₂</span> of
+<span class="math-inline">X₂</span> (each <span class="math-inline">Bᵢ</span>
+equal to <span class="math-inline">X₁</span> or a singleton <span class="math-inline">{v}</span>).
+Without this restriction a syntactically inconsistent
+<span class="math-inline">P</span> such as <span class="math-inline">{1a, 1b}</span>
+has <span class="math-inline">[P] = ∅</span> and becomes a spurious minimal
+empty-extent set (see the counterexample below). Then:
 </p>
 <ol style="margin:6px 0;">
 <li><span class="math-inline">P' = ∅</span> iff
 <span class="math-inline">[P] ∩ U₂(S,F,C) = ∅</span>, i.e.
 <span class="math-inline">[P] ⊆ 𝔉₂(S,F,C)</span>;</li>
-<li><span class="math-inline">P</span> is inclusion-minimal with
-<span class="math-inline">P' = ∅</span> iff <span class="math-inline">[P]</span>
-is a minimal forbidden feature set: no strictly larger rectangle
-<span class="math-inline">[Q] ⊋ [P]</span> (for <span class="math-inline">Q ⊊ P</span>)
-is disjoint from <span class="math-inline">U₂</span>.</li>
+<li><span class="math-inline">P</span> (consistent) is inclusion-minimal
+among consistent sets with <span class="math-inline">P' = ∅</span> iff
+<span class="math-inline">[P]</span> is a maximal forbidden box: no strictly
+larger sub-box <span class="math-inline">[Q] ⊋ [P]</span> (for consistent
+<span class="math-inline">Q ⊊ P</span>) is disjoint from
+<span class="math-inline">U₂</span>.</li>
 </ol>
 <p>
-Hence minimal empty-extent attribute sets are in bijection with the minimal
-non-faces of the feature complex <span class="math-inline">K_F(C)</span>
-(Proposition 4.4); these are the irreducible Boolean constraints of
-<span class="math-inline">BiForb(S,F,C)</span>.
+Hence the inclusion-minimal <em>consistent</em> empty-extent attribute sets
+are in bijection with the maximal forbidden boxes of
+<span class="math-inline">𝔉₂(S,F,C)</span> (Proposition 4.4); these boxes are
+the irreducible forbidden feature constraints of
+<span class="math-inline">BiForb(S,F,C)</span>. Without the consistency
+restriction the correspondence fails: only one of the three minimal
+empty-extent sets in the counterexample below is consistent, and it is the
+one that yields the single forbidden vertex.
 </p>
 <p><em>Proof.</em> (1) An observed bigram <span class="math-inline">g=(s₁,s₂)</span>
 satisfies all attributes in <span class="math-inline">P</span> iff
 <span class="math-inline">(F(s₁),F(s₂)) ∈ [P]</span>; so
 <span class="math-inline">P' ≠ ∅</span> iff
 <span class="math-inline">[P]</span> meets <span class="math-inline">U₂</span>.
-(2) Immediate from (1): <span class="math-inline">Q ⊊ P</span> gives
-<span class="math-inline">[Q] ⊋ [P]</span>, so minimality of
-<span class="math-inline">P</span> among empty-extent sets is exactly
-minimality of <span class="math-inline">[P]</span> among forbidden feature
-sets. ∎
+(2) For consistent <span class="math-inline">P</span>, the assignment
+<span class="math-inline">P ↦ [P]</span> is injective (each
+<span class="math-inline">(i,v) ∈ P</span> is read back from the
+<span class="math-inline">i</span>-th factor of the box) and onto the
+sub-boxes. <span class="math-inline">Q ⊊ P</span> gives
+<span class="math-inline">[Q] ⊋ [P]</span>, and conversely every strictly larger
+sub-box containing <span class="math-inline">[P]</span> is
+<span class="math-inline">[Q]</span> for a consistent
+<span class="math-inline">Q ⊊ P</span>. So minimality of
+<span class="math-inline">P</span> among consistent empty-extent sets is
+exactly maximality of <span class="math-inline">[P]</span> among forbidden
+boxes. ∎
 </p>
 </div>
 
@@ -1203,8 +1236,16 @@ only forbidden bigram is <span class="math-inline">(b,b)</span> and
 <p>
 Thus the empty-extent pseudo-intents are neither minimal nor in bijection with
 the minimal forbidden constraints; the correct statement is Proposition 4.7
-above (minimal empty-extent sets, not pseudo-intents). This counterexample is
-checked by direct enumeration (<code>data/fca_counterexample.py</code>).
+above (minimal <em>consistent</em> empty-extent sets ↔ maximal forbidden boxes,
+not pseudo-intents). Note also that of the three minimal empty-extent sets
+listed above only <span class="math-inline">{1b,2b}</span> is consistent: it
+gives the one-element box <span class="math-inline">{(1,1)}</span>, the
+forbidden vertex <span class="math-inline">(b,b)</span>, while
+<span class="math-inline">{1a,1b}</span> and
+<span class="math-inline">{2a,2b}</span> are syntactically inconsistent
+(<span class="math-inline">[P] = ∅</span> for lack of a valuation). This
+counterexample is checked by direct enumeration
+(<code>data/fca_counterexample.py</code>).
 </p>
 </div>
 
@@ -1226,18 +1267,18 @@ forbidden bigrams — see the note below):
 transition relation (Proposition 4.2).</li>
 <li><strong>Directed graph</strong>: the non-arcs of
 <span class="math-inline">D_C = (S, R_C)</span> (Proposition 4.4).</li>
-<li><strong>FCA</strong>: the minimal empty-extent attribute sets of the
-context <span class="math-inline">K_C</span>, mapped to
-<span class="math-inline">X₂</span> via <span class="math-inline">P ↦ [P]</span>
-(Proposition 4.7); these are the minimal non-faces of the feature complex
-<span class="math-inline">K_F(C)</span>.</li>
+<li><strong>FCA</strong>: the maximal forbidden boxes of the context
+<span class="math-inline">K_C</span>, namely the images
+<span class="math-inline">[P]</span> of the inclusion-minimal <em>consistent</em>
+empty-extent attribute sets (Proposition 4.7); these are the irreducible
+Boolean constraints defining <span class="math-inline">𝔉₂(S,F,C)</span>.</li>
 </ol>
 <p><em>Proof.</em> (1) ⇔ (2) is definitional: both say
 <span class="math-inline">count((s₁,s₂),C) = 0</span> for the ordered pair
-<span class="math-inline">(s₁,s₂)</span>. (3): Proposition 4.7 maps minimal
-empty-extent sets bijectively onto minimal rectangles
-<span class="math-inline">[P] ⊆ 𝔉₂</span> (minimal forbidden feature sets),
-where <span class="math-inline">𝔉₂ = X₂ ∖ U₂</span> by definition. ∎
+<span class="math-inline">(s₁,s₂)</span>. (3): Proposition 4.7 maps the minimal consistent
+empty-extent attribute sets bijectively onto the maximal forbidden boxes
+<span class="math-inline">[P] ⊆ 𝔉₂</span>, where
+<span class="math-inline">𝔉₂ = X₂ ∖ U₂</span> by definition. ∎
 </p>
 <p style="font-size:0.85em;color:#888;">
 <em>What is <strong>not</strong> claimed.</em> (a) The pseudo-intents of
@@ -1268,8 +1309,9 @@ transitions), the directed graph gives the combinatorial reading (non-arcs),
 and the FCA context gives the feature-compressed reading (minimal empty-extent
 attribute sets). The feature-level compression is many-to-one on bigrams (the
 projection <span class="math-inline">(s₁,s₂) ↦ (F(s₁),F(s₂))</span> is not
-injective) and bijective on minimal constraints between the FCA side and the
-Boolean algebra side. Statements that went beyond this (a topological
+injective), while on the feature side minimal consistent empty-extent
+attribute sets correspond bijectively to maximal forbidden boxes (the
+irreducible Boolean constraints of <span class="math-inline">BiForb</span>). Statements that went beyond this (a topological
 equivalence via the Dowker complex; a pseudo-intent bijection) are withdrawn.
 </p>
 </div>
@@ -1414,7 +1456,7 @@ The BOC (Biological Organic Coalgebra) framework encodes organic functional
 groups as 7-bit vectors over seven Electronic Effect Element (EEE) generators:
 ET, α_CH, ρ_rad, ε_π, ε_LU, ν_π, ν_LP. The 43 SMARTS patterns detect the
 presence of each EEE generator, and each compound is reduced to a 128-bit
-r-vector (one bit per EEE combination). The corpus C comprises 123.68M
+incidence vector over the 7-bit EEE r-vectors (one bit per profile). The corpus C comprises 123.68M
 compounds from PubChem and ChEMBL.
 </p>
 
@@ -1601,8 +1643,8 @@ with the concatenative syntax of sexagesimal numerical notation.
 <strong>Comparison with prior work.</strong> Englund (1998) and Dahl (2005)
 classified Proto-Elamite signs into functional categories (commodities,
 personnel, numerals) through manual epigraphic analysis. The Forb pipeline
-recovers a functionally equivalent classification from bigram absence
-patterns alone — without access to sign readings, iconographic
+yields a comparable 22-class clustering purely from numeral co-occurrence
+profiles (presence, not absence patterns) — without access to sign readings, iconographic
 identification, or archaeological context. The 22-class clustering
 represents a <em>purely distributional</em> grammar of Proto-Elamite
 administrative notation.
@@ -1661,7 +1703,7 @@ Given a trained language model with vocabulary <span class="math-inline">S</span
 a corpus <span class="math-inline">C</span>, and the Forb functor, define the
 <em>constrained next-token distribution</em>:
 </p>
-<div class="math-block">P_forb(x | x_{<t}) ∝ P_LLM(x | x_{<t}) · 𝟙[(x_{t-1}, x) ∉ Forb_bigram(C)]</div>
+<div class="math-block">P_forb(x | x_{&lt;t}) ∝ P_LLM(x | x_{&lt;t}) · 𝟙[(x_{t-1}, x) ∉ Forb_bigram(C)]</div>
 <p>
 where <span class="math-inline">Forb_bigram(C)</span> is the set of bigrams with
 count zero in <span class="math-inline">C</span>. The indicator
@@ -2154,7 +2196,8 @@ satisfying Axiom A's consequent, and is therefore <em>not</em> forbidden by
 Axiom A. It also cannot be the sole residual forbidden pattern 1111010, which
 has <span class="math-inline">ε_LU = 0</span>. So each of the 16 Axiom A
 patterns has an allowed neighbour (the per-vector allowed-neighbour counts are
-tabulated in the OP11 note: 2–6 for these 16 vectors).</p>
+tabulated in the OP11 note: 2–3 for these 16 vectors; the residual vector
+1111010 has 6).</p>
 
 <p>For the residual pattern 1111010
 (<span class="math-inline">ε_LU = 0, ν_π = 1</span>; 1111010 in coordinate
@@ -2278,7 +2321,7 @@ transcendental for every non-degenerate CSS) is false: if the grammar is just
 Axiom A, then <span class="math-inline">|F| = 16</span>,
 <span class="math-inline">k = 4</span> and
 <span class="math-inline">D_C = log₂(16)/4 = 1</span>, a rational number. It
-also contradicted Theorem 6.1 of the OP11 note (rational iff the forbidden
+also contradicted Theorem 2.1 of the OP11 note (rational iff the forbidden
 count is a power of 2). Nothing replaces it.
 </p>
 </div>
@@ -2286,8 +2329,8 @@ count is a power of 2). Nothing replaces it.
 <p>
 Nor is "transcendence generator" an appropriate description: for a finite
 feature space the value <span class="math-inline">log₂|F|/k</span> is
-determined by the integer <span class="math-inline">|F|</span> alone
-(Theorem 6.2), so the phenomenon is the familiar fact that
+determined by the integers <span class="math-inline">|F|</span> and
+<span class="math-inline">k</span> alone (Theorem 6.2), so the phenomenon is the familiar fact that
 <span class="math-inline">log₂ n</span> is transcendental for
 <span class="math-inline">n</span> not a power of 2, not a property special to
 Forb.
@@ -2344,9 +2387,12 @@ three facts already established in the paper: finiteness of the hypothesis
 space (Proposition 5.1), monotonicity (Corollary 3.2.1), and the second
 Borel–Cantelli lemma. This resolves the central open question stated in the
 original manuscript: Forb is now established as an <em>inferential</em> tool,
-not merely a descriptive one. The empirical scaling evidence (BOC: 21.4M →
-123.68M, 3/20 constraints demoted; English phonotactics: stable at 126K words (CMUdict))
-is consistent with the theorem's predictions.
+not merely a descriptive one. For the BOC chemistry data the scaling evidence
+(21.4M → 123.68M, 3 of 20 candidate constraints demoted) is consistent with the
+theorem's predictions. No English word-count scaling series is available: the
+only earlier subset (33,374 words, 909 of 1,521 forbidden) differs sharply from
+the full CMUdict figure (250 of 1,521), so stability at 126K words is not
+claimed here.
 </p>
 <p>
 <strong>Remaining gap</strong> (see the Remark following Theorem 3.3). The
@@ -2368,7 +2414,7 @@ since every Forb application to date (§6) uses a sequential corpus.
 <p>
 What is the minimum <span class="math-inline">n</span> required to capture
 the true grammar of a given CSS? Empirically, <span class="math-inline">n = 7</span>
-works for both chemistry and phonology, but this may be coincidental.
+works for chemistry and <span class="math-inline">n = 6</span> for phonology, but this may be coincidental.
 An information-theoretic bound may exist: the feature encoding must
 distinguish at least the minimal forbidden patterns, which requires
 <span class="math-inline">n ≥ log₂(|Forb_min|)</span>. However, the
@@ -2627,8 +2673,7 @@ and OP1 for the formal extension problem).</strong></li>
 <li><strong>Feature dimension <span class="math-inline">n</span> is a hyperparameter.</strong>
 The choice of <span class="math-inline">n</span> is an inductive bias
 that determines which grammars are expressible. While
-<span class="math-inline">n = 7</span> works empirically for two
-domains, there is no theoretical guarantee that <span class="math-inline">n</span>
+<span class="math-inline">n = 7</span> (chemistry) and <span class="math-inline">n = 6</span> (phonology) work empirically, there is no theoretical guarantee that <span class="math-inline">n</span>
 is sufficient for a given domain, nor a method for determining the
 minimal sufficient <span class="math-inline">n</span> a priori.</li>
 
@@ -2647,11 +2692,12 @@ inscriptions with an average of 5 signs each) may be near the lower
 bound of statistical reliability.</li>
 
 <li><strong>No computational implementation for scripts or proteins.</strong>
-While the chemistry and phonology pipelines are fully implemented and
-verified, the Indus script, Linear A, and protein domain
-applications remain at the design stage (Proto-Elamite is now fully
-analysed with 503 forbidden bigrams and 22 functional sign classes
-automatically extracted; see §6.3).</li>
+The chemistry and phonology pipelines were run in the working repository (the
+analysis code is not deposited in this archive); the Indus script, Linear A
+and protein-domain applications remain at the design stage. Proto-Elamite is
+analysed in §6.3: 503 forbidden bigrams pass an expected-frequency ≥ 1
+screen (a screen, not a significance test) and 22 sign clusters come from
+numeral co-occurrence profiles.</li>
 
 <li><strong>Feature engineering is domain-dependent.</strong>
 The functor <span class="math-inline">Forb</span> is domain-neutral, but

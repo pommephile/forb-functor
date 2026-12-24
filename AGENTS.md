@@ -2,7 +2,7 @@
 
 > UniForb, BiForb: CSS → BoolAlg — universal constraint extraction from combinatorial symbol systems
 
-**Status:** 7 papers + 7 News & Views pages (HTML) | Author: Shin UOTA | Language: English | Licence: CC BY 4.0
+**Status:** 7 papers + 7 News & Views pages (HTML) | Author: Shin UOTA | Language: English (canonical) + Japanese (`ja/`, abridged main paper) | Licence: CC BY 4.0
 
 Sizes below are file size in KiB rounded down.
 
@@ -10,9 +10,9 @@ Sizes below are file size in KiB rounded down.
 
 | File | Size |
 |------|:---:|
-| `Forbidden_Pattern_Functor.html` | 147KB |
-| `OP11_Categorical_Unification.html` | 13KB |
-| `Forb_PA_Godel.html` | 15KB |
+| `Forbidden_Pattern_Functor.html` | 151KB |
+| `OP11_Categorical_Unification.html` | 14KB |
+| `Forb_PA_Godel.html` | 16KB |
 | `Forb_Survey.html` | 18KB |
 | `Forb_Functor_Tower.html` | 11KB |
 | `Forb_Topological_Grammar.html` | 19KB |
@@ -24,27 +24,27 @@ Sizes below are file size in KiB rounded down.
 |------|:---:|
 | `News/Forb_News_Fundamental.html` | 4KB |
 | `News/Forb_News_Tower.html` | 4KB |
-| `News/Forb_News_LLM.html` | 3KB |
+| `News/Forb_News_LLM.html` | 4KB |
 | `News/Forb_News_Survey.html` | 5KB |
 | `News/Forb_News_Unification.html` | 3KB |
 | `News/Forb_News_PA_Encoding.html` | 4KB |
-| `News/Forb_News_Topology.html` | 3KB |
+| `News/Forb_News_Topology.html` | 4KB |
 
 ## Japanese edition (ja/)
 
-- `ja/` — Japanese translations of the 7 papers, same filenames as the English originals.
-- `ja/News/` — Japanese translations of the 7 News pages.
+- `ja/` — Japanese versions of the 7 papers, same filenames as the English originals (the main paper is an abridged translation; English is canonical).
+- `ja/News/` — Japanese versions of the 7 News pages.
 - English is the canonical text; every ja page links back to its English original and every English page now links to its Japanese version.
 
 ## Checks
 
-- `python3 scripts/verify_op_consistency.py` — every OP status mention in all 14 HTML files is checked against `data/op_status.json`.
+- `python3 scripts/verify_op_consistency.py` — every OP status mention in all 28 HTML files (English + `ja/`) is checked against `data/op_status.json`.
 - `python3 scripts/verify_external.py` — optional Qwen-Max audit (needs `DASHSCOPE_API_KEY`).
 - `scripts/pre-commit` — runs the local check (and the external check when the key is set).
 
 ## Lean
 
-- `lean lean/Forb.lean` — machine-checked core (Thm 3.1, Cor 3.1.1, Axiom A counts). Lean 4, no Mathlib.
+- `lean lean/Forb.lean` — machine-checked core for a fixed-n bigram model (functoriality, monotonicity, Axiom A counts; Cor 3.1.1 as set inclusion; Unigram objects defined only). Lean 4, no Mathlib.
 
 ## Notes
 

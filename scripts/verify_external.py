@@ -18,7 +18,7 @@ def extract_ops(fname):
     with open(path, 'r', encoding='utf-8') as f:
         content = f.read()
     ops = []
-    for m in re.finditer(r'(OP\d+[^<]*(?:<(?:td|span|div)[^>]*>)*[^<]*(?:Open|Resolved|Partial|Implemented|RESOLVED)[^<]*)', content):
+    for m in re.finditer(r'(OP\d+[^<]*(?:<(?:td|span|div)[^>]*>)*[^<]*(?:Open|Resolved|Partial|Implemented|RESOLVED|Conjectural|Withdrawn|Unimplemented)[^<]*)', content):
         clean = re.sub(r'<[^>]+>', ' ', m.group(0))
         clean = re.sub(r'\s+', ' ', clean).strip()
         if len(clean) > 5 and clean not in ops:
@@ -40,7 +40,7 @@ for name, fname in [('Survey', 'Forb_Survey.html'), ('Main', 'Forbidden_Pattern_
 
 prompt = """External audit: verify OP (Open Problem) status consistency across 3 Forb series papers.
 
-Known: Survey OP4 (Locality horizon) ≠ Main/OP11 OP4 (Chomsky hierarchy) — these are different OPs with the same number. Do NOT flag this as inconsistency.
+The locality-horizon problem is numbered OP12 in the current canonical table (an older numbering called it OP4); every OPn must mean the same open problem in all papers.
 
 Flag ONLY genuine mismatches where the SAME OP has different status in different papers.
 

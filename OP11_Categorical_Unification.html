@@ -113,7 +113,8 @@ This note replaces the June 2026 "categorical unification" of the Forbidden
 Pattern Functor with the Mandelbrot set (OP11) by a much smaller claim. One
 statement survives as a theorem: the Cantor dimension
 <span class="math">D<sub>C</sub>(𝔉) = log₂|𝔉| / k</span> of a finite forbidden
-feature set <span class="math">𝔉 ⊆ {0,1}<sup>k</sup></span> is rational when
+feature set <span class="math">𝔉 ⊆ {0,1}<sup>n</sup></span> (with <span class="math">k ≤ n</span>
+the number of active, non-frozen coordinates) is rational when
 <span class="math">|𝔉|</span> is a power of 2 and transcendental otherwise
 (Theorem 2.1, via Gelfond–Schneider). Beyond that, the comparison between the
 two constructions is presented as a <em>structural analogy</em> — a table of
@@ -161,7 +162,7 @@ Axiom A set; the corrected table is §4 below.
 <span class="math">𝔉 ⊆ {0,1}ⁿ</span> be the set of feature vectors not
 attained by the corpus (UniForb; in the bigram case
 <span class="math">𝔉 ⊆ {0,1}ⁿ × {0,1}ⁿ</span>). The examples below use
-n = k = 7 and the BOC r-vectors.
+n = 7 and the BOC r-vectors (k = 5 active coordinates).
 </p>
 <p>
 <strong>Mandelbrot side.</strong> For <span class="math">z ↦ z² + c</span> on
@@ -180,8 +181,8 @@ different scaling, <span class="math">N(ε)·ε → π</span>, holds at the neck
 <div class="theorem">
 <div class="label">Theorem 2.1 — Transcendental Dichotomy (OP10) <span class="status-tag status-DEDUCTIVE">DEDUCTIVE</span></div>
 <p>
-Let <span class="math">k ≥ 1</span> and let
-<span class="math">𝔉 ⊆ {0,1}<sup>k</sup></span> be non-empty, with
+Let <span class="math">𝔉 ⊆ {0,1}<sup>n</sup></span> be non-empty with
+<span class="math">k ≥ 1</span> active coordinates, and
 <span class="math">D<sub>C</sub> := log₂|𝔉| / k</span>. Then
 <span class="math">D<sub>C</sub></span> is rational iff
 <span class="math">|𝔉|</span> is a power of 2; if
@@ -216,7 +217,7 @@ note.
 <table>
 <tr><th>Stage</th><th>Forb side</th><th>Mandelbrot side</th></tr>
 <tr><td>Algebraic specification</td><td>finite feature space <span class="math">{0,1}<sup>k</sup></span>, feature map <span class="math">F</span></td><td><span class="math">z ↦ z² + c</span>, <span class="math">c = 1/4</span></td></tr>
-<tr><td>Escape / forbidden set</td><td><span class="math">𝔉 = {0,1}<sup>k</sup> ∖ F(C)</span> (forbidden feature vectors)</td><td><span class="math">M = {c : z<sub>n</sub> ↛ ∞}</span></td></tr>
+<tr><td>Escape / forbidden set</td><td><span class="math">𝔉 = {0,1}<sup>n</sup> ∖ F(C)</span> (forbidden feature vectors)</td><td><span class="math">M = {c : z<sub>n</sub> ↛ ∞}</span></td></tr>
 <tr><td>Boundary</td><td>the complement of the observed feature set</td><td>the boundary <span class="math">∂M</span> at the cusp <span class="math">c = 1/4</span></td></tr>
 <tr><td>Transcendental quantity</td><td><span class="math">D<sub>C</sub> = log₂|𝔉|/k</span> (Theorem 2.1)</td><td><span class="math">π = lim<sub>ε→0</sub> N(ε)·√ε</span> (Klebanoff 2001)</td></tr>
 </table>

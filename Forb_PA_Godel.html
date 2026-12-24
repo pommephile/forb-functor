@@ -71,8 +71,10 @@ The June 2026 version proposed three invariants — the spectrum, the "Forb
 ordinal" <span class="math-inline">|T|<sub>Forb</sub></span> and the density
 <span class="math-inline">f<sub>T</sub></span>. Two of them fail for reasons
 recorded in §3–§4: with equivalence classes modulo pure predicate-calculus
-logic, <span class="math-inline">|T|<sub>Forb</sub> = ω</span> for every
-object <span class="math-inline">T</span> of PAext, so it is not an invariant; and
+logic and complexity measured on representatives, forbidden sentences have
+arbitrarily large complexity (<span class="math-inline">ω</span>) for every
+object <span class="math-inline">T</span> of PAext, so the rank carries no
+invariant information; and
 <span class="math-inline">f<sub>T</sub>(n)</span> is not finite without
 bounding the quantifier complexity of the sentences counted. What remains is
 the minimal forbidden rank <span class="math-inline">r<sub>min</sub>(PA)</span>
@@ -147,8 +149,9 @@ and a generation scheme that enumerates Π₁ sentences by increasing
 <span class="math-inline">c</span>. The <em>forbidden spectrum</em> is the set
 of ranks <span class="math-inline">n</span> at which
 <span class="math-inline">Forb<sub>PA</sub>(T)</span> has a class of
-complexity <span class="math-inline">n</span> (taking the minimum over
-representatives). It depends on the measure and the scheme; it is an
+complexity <span class="math-inline">n</span> (the minimal reading: a class is
+assigned the minimum complexity over its representatives; §3 keeps this apart
+from the representative complexity of an individual sentence). It depends on the measure and the scheme; it is an
 empirical object, not a categorical invariant.
 </p>
 <p>
@@ -167,14 +170,17 @@ is the minimal independent Π₁ sentence under this measure is open
 
 <h2>3. Why the rank cannot serve as an invariant</h2>
 <div class="proposition">
-<div class="label">Proposition 3.1 — Representative rank is ω for every object of PAext <span class="status-tag status-DEDUCTIVE">DEDUCTIVE</span></div>
+<div class="label">Proposition 3.1 — Representative complexity is unbounded for every object of PAext <span class="status-tag status-DEDUCTIVE">DEDUCTIVE</span></div>
 <p>
 Let <span class="math-inline">T</span> be an object of PAext (Definition 1.1:
 consistent, Σ₁-sound, recursively axiomatisable, <span class="math-inline">T ⊇ PA</span>).
-With classes taken modulo pure predicate-calculus equivalence and rank measured
-on the representatives (the reading used in the June computation), the
-forbidden spectrum is unbounded:
-<span class="math-inline">sup rank Forb<sub>PA</sub>(T) = ω</span>.
+With classes taken modulo pure predicate-calculus equivalence and the
+complexity <span class="math-inline">c</span> measured on individual forbidden
+sentences (the representative reading used in the June computation), the
+representative complexities are unbounded:
+<span class="math-inline">sup{ c(φ) : φ ∈ Forb<sub>PA</sub>(T) } = ω</span>.
+This is a statement about representative complexity, not about the spectrum
+rank of the minimal reading.
 </p>
 <p><em>Argument.</em> Since <span class="math-inline">T ∈ PAext</span>,
 Gödel's first theorem gives a true Π₁ sentence <span class="math-inline">φ</span>
@@ -200,8 +206,8 @@ for every object of PAext, so it carries no information and is not an invariant.
 class — the object that <span class="math-inline">r<sub>min</sub></span> uses):
 the witness <span class="math-inline">φ ∧ ζ<sub>m</sub></span> above collapses
 onto <span class="math-inline">[φ]</span>, so Proposition 3.1 does
-<strong>not</strong> show unboundedness under this reading; that is left open
-(see PA-OP3). Under either reading the value depends on the normal form chosen
+<strong>not</strong> show unboundedness under this reading; that is not claimed
+here and remains open. Under either reading the value depends on the normal form chosen
 and is not invariant under a change of presentation. In particular there is no
 invariant "Forb ordinal" comparable to the proof-theoretic ordinal
 <span class="math-inline">ε₀</span>; the proof-theoretic ordinal remains the
@@ -230,8 +236,9 @@ complexity measure and sentence scheme. (Upper bound 25 in our sample.)</li>
 above; relation to Chaitin's Ω is speculative.</li>
 <li><strong>PA-OP3 — Forb–ordinal correspondence [WITHDRAWN].</strong> The
 conjecture <span class="math-inline">|T|<sub>Forb</sub> ≈ ω<sup>|T|</sup></span>
-was type-incorrect, and Proposition 3.1 shows the rank is trivial
-(<span class="math-inline">ω</span>) for every <span class="math-inline">T</span>.</li>
+was type-incorrect, and Proposition 3.1 shows that representative complexity is
+unbounded (<span class="math-inline">ω</span>) for every
+<span class="math-inline">T</span>; the minimal reading is not settled.</li>
 <li><strong>PA-OP4 — Natural Π₁ independent statement.</strong> Find a natural
 (non-metamathematical) Π₁ statement independent of PA.</li>
 <li><strong>PA-OP5 — Forb and forcing.</strong> Does a set-valued Forb interact

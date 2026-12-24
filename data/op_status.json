@@ -10,7 +10,7 @@
     "OP2": {
       "title": "Feature dimension lower bound",
       "status": "Conjectural",
-      "note": "Survey Theorem 4 is unproved and the lower-bound title is wrong: an injectivity argument gives a sufficient condition (n >= ceil(log2|S|)); status lowered to CONJECTURAL, title 'Injectivity suffices'."
+      "note": "Survey Theorem 4 is unproved; an injectivity argument gives only a sufficient condition (n >= ceil(log2|S|)). Status is CONJECTURAL; the title stays 'Feature dimension lower bound' (an earlier 'Injectivity suffices' title was not adopted)."
     },
     "OP3": {
       "title": "Betti numbers -> grammar expressivity",

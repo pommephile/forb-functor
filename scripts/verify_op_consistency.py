@@ -2,11 +2,12 @@
 """Forb series: check every OP status mention against data/op_status.json.
 
 Checks (all must pass; exit 1 otherwise):
-  1. canonical file and all 14 expected HTML files exist;
+  1. canonical file and all 28 expected HTML files (English + Japanese) exist;
   2. every OP status table row agrees with the canonical status, and an
      unknown/empty status cell is an error (not ignored);
   3. bracket tags "OPn ... [WORD ...]" agree;
-  4. prose claims of the form "OPn ... is/are/= STATUS" agree;
+  4. prose claims of the form "OPn ... is/are/was/were/has been/= STATUS" agree
+     (case-insensitive on the status word);
   5. the locality-horizon problem is numbered OP12 (not OP4);
   6. Survey and Survey News each carry 12 OP rows.
 
@@ -26,7 +27,10 @@ PAPERS = ['Forbidden_Pattern_Functor.html', 'Forb_Survey.html', 'OP11_Categorica
 NEWS = ['Forb_News_Fundamental.html', 'Forb_News_LLM.html', 'Forb_News_PA_Encoding.html',
         'Forb_News_Survey.html', 'Forb_News_Topology.html', 'Forb_News_Tower.html',
         'Forb_News_Unification.html']
-FILES = PAPERS + ['News/' + n for n in NEWS]
+FILES = (PAPERS + ['News/' + n for n in NEWS]
+         + ['ja/' + p for p in PAPERS] + ['ja/News/' + n for n in NEWS])
+SURVEYS = ('Forb_Survey.html', 'News/Forb_News_Survey.html',
+           'ja/Forb_Survey.html', 'ja/News/Forb_News_Survey.html')
 
 STATUSES = ('Withdrawn', 'Conjectural', 'Partial', 'Unimplemented', 'Resolved', 'Open')
 STATUS_RE = re.compile(r'\b(' + '|'.join(STATUSES) + r')\b')
@@ -63,13 +67,13 @@ def main():
         # (a) status table rows
         rows = 0
         for row in re.findall(r'<tr[^>]*>.*?</tr>', t, flags=re.S):
-            m = re.search(r'<t[dh][^>]*>\s*(?:<strong>|</?em>)?\s*OP(\d+)', row)
+            cells = re.findall(r'<td[^>]*>(.*?)</td>', row, flags=re.S)
+            if len(cells) < 2:
+                continue
+            m = re.match(r'\s*OP(\d+)\b', strip_tags(cells[0]))
             if not m:
                 continue
             op = 'OP' + m.group(1)
-            cells = re.findall(r'<td[^>]*>(.*?)</td>', row, flags=re.S)
-            if not cells:
-                continue
             rows += 1
             st = classify(cells[-1])
             if st is None:
@@ -80,14 +84,16 @@ def main():
                 errors.append(f'{rel}: unknown OP {op} in the status table')
             elif st != allowed[op]:
                 errors.append(f'{rel}: table says {op} = {st}, canonical = {allowed[op]}')
-        if rel in ('Forb_Survey.html', 'News/Forb_News_Survey.html') and rows != 12:
+        if rel in SURVEYS and rows != 12:
             errors.append(f'{rel}: expected 12 OP table rows, found {rows}')
 
         # (b) bracket tags: "OPn ... [WORD"
-        for m in re.finditer(r'(?<!PA-)OP(\d+)[^\[\]]{0,200}\[\s*([A-Z][A-Z ]{2,14})', t):
+        for m in re.finditer(r'(?<!PA-)OP(\d+)(?:(?!OP\d|</div)[^\[\]]){0,200}\[\s*([A-Z][A-Z ]{2,14})', t):
             op, word = 'OP' + m.group(1), m.group(2).strip().title()
             st = classify(word)
             if st is None:
+                if word.lower() in ('unresolved', 'closed', 'solved', 'withdrawn '):
+                    errors.append(f'{rel}: unknown/retired status tag [{word}] near {op}')
                 continue
             checked += 1
             if op in allowed and st != allowed[op]:
@@ -95,7 +101,16 @@ def main():
 
         # (c) prose "OPn ... is/are/= STATUS"
         plain = re.sub(r'<[^>]+>', ' ', t)
-        for m in re.finditer(r'(?<!PA-)OP(\d+)(?:(?!OP\d)[^.<]){0,80}?\b(?:is|are|=)\s+(?:now\s+)?(' + '|'.join(STATUSES) + r')\b', plain):
+        pat = (r'(?<!PA-)OP(\d+)(?:(?!OP\d)[^.<]){0,80}?(?:(?<![A-Za-z])(?:is|are|was|were|=|has been|have been)\s+)'
+               r'(?:now\s+)?(' + '|'.join(STATUSES) + r')\b')
+        for m in re.finditer(pat, plain, flags=re.I):
+            op, st = 'OP' + m.group(1), m.group(2).capitalize()
+            checked += 1
+            if op in allowed and st != allowed[op]:
+                errors.append(f'{rel}: prose says {op} is {st}, canonical = {allowed[op]}')
+
+        # (c2) Japanese prose "OPn は STATUS"
+        for m in re.finditer(r'(?<!PA-)OP(\d+)[^。<.]{0,60}?(?:は|が)\s*(' + '|'.join(STATUSES) + r')\b', plain):
             op, st = 'OP' + m.group(1), m.group(2)
             checked += 1
             if op in allowed and st != allowed[op]:

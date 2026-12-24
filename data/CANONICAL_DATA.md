@@ -56,4 +56,6 @@ reproduce each number.
 ## 4. Open-problem status
 
 Single source of truth: `data/op_status.json`. `scripts/verify_op_consistency.py`
-reads it and checks every HTML file.
+reads it and checks all 28 HTML files (7 papers + 7 News, English and `ja/`):
+status table rows, bracket tags, English prose (`is/are/was/were/has been/=
+STATUS`), Japanese prose (`OPn は/が STATUS`), and OP12 numbering.

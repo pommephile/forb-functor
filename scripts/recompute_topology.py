@@ -9,9 +9,11 @@ https://raw.githubusercontent.com/cmusphinx/cmudict/master/cmudict.dict
 (cached in data/cmudict.dict; no commit hash is pinned — run `git log -1`
 on the cmudict repository yourself if you need one).
 
-With --check (or by default when the canonical constants below are set),
-the printed counts are compared with data/CANONICAL_DATA.md and a mismatch
-exits 1.  The BOC row is an arithmetic recount of the published 17-vector
+The printed counts are always compared with the hard-coded expected values
+below (which match data/CANONICAL_DATA.md): words, phonemes, tokens, bigram
+types, forbidden bigrams, simple-graph edges, simple-graph cycle rank and the
+beta0 sequence.  A mismatch exits 1; --check is accepted for compatibility
+and has no effect.  |E_k|, beta1 and the beta1/|V| column are not checked.  The BOC row is an arithmetic recount of the published 17-vector
 list (not a database query); the atomic/Standard Model/nuclear rows of the
 paper are not computed here.
 
@@ -20,6 +22,7 @@ Conventions:
     from word spellings; only the first pronunciation of each spelling is used.
   * Bigram graph: vertices = 39 phonemes, undirected non-loop edges = distinct
     adjacent phoneme pairs observed.
+  * Simple-graph cycle rank: |E| - |V| + (number of connected components).
   * de Bruijn graph G_k (k = 2..6): vertices = all distinct (k-1)-grams
     occurring in the corpus; edges = all distinct k-grams (undirected for
     connectivity).  beta0 = number of connected components; beta1 = E - V + beta0.
@@ -82,12 +85,32 @@ def debruijn_stats(words, k):
         if a != b:
             parent[a] = b
     b0 = len({find(v) for v in V})
-    return len(V), len(E), b0, len(E) - len(V) + b0
+    return len(V), len(E), b0, len(E) - len(V) + b0 if V else 0
+
+
+def components(nodes, edges):
+    """Number of connected components of the undirected graph (nodes, edges)."""
+    parent = {v: v for v in nodes}
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for a, bb in edges:
+        ra, rb = find(a), find(bb)
+        if ra != rb:
+            parent[ra] = rb
+    return len({find(v) for v in nodes})
 
 
 def main():
     args = [a for a in sys.argv[1:] if a != '--check']
     path = args[0] if args else CACHE
+    if args and not os.path.exists(path):
+        print(f'input file not found: {path} (no download is attempted for an explicit path)')
+        sys.exit(2)
     if not os.path.exists(path):
         print('downloading cmudict ...', flush=True)
         urllib.request.urlretrieve(URL, path)
@@ -97,21 +120,24 @@ def main():
     big = {tuple(ps[i:i + 2]) for ps in words.values() for i in range(len(ps) - 1)}
     und = {frozenset(b) for b in big if b[0] != b[1]}
     loops = {b for b in big if b[0] == b[1]}
-    simple_beta1 = len(und) - len(ph) + 1 if ph else 0
+    n_comp = components(ph, [tuple(e) for e in und]) if ph else 0
+    simple_beta1 = len(und) - len(ph) + n_comp if ph else 0
     got = dict(words=len(words), phonemes=len(ph), tokens=toks,
                bigram_types=len(big), forbidden=len(ph) ** 2 - len(big),
                simple_edges=len(und), simple_beta1=simple_beta1)
     print(f"words={got['words']} phonemes={got['phonemes']} tokens={got['tokens']}")
     print(f"bigram types={got['bigram_types']} forbidden={got['forbidden']} "
           f"({100 * got['forbidden'] / len(ph) ** 2:.1f}%)")
-    print(f"simple graph: |V|={len(ph)} |E|={len(und)} loops={len(loops)} cycle_rank={simple_beta1}")
+    print(f"simple graph: |V|={len(ph)} |E|={len(und)} loops={len(loops)} "
+          f"components={n_comp} cycle_rank={simple_beta1}")
     prev = None
     b0s = []
     for k in (2, 3, 4, 5, 6):
         V, E, b0, b1 = debruijn_stats(words, k)
         b0s.append(b0)
-        ratio = '' if prev is None else f'{b0 / prev:.2f}'
-        print(f'G{k}: |V|={V} |E|={E} beta0={b0} beta1={b1} beta1/|V|={b1 / V:.2f} '
+        ratio = '' if prev is None else (f'{b0 / prev:.2f}' if prev else 'n/a')
+        density = f'{b1 / V:.2f}' if V else 'n/a'
+        print(f'G{k}: |V|={V} |E|={E} beta0={b0} beta1={b1} beta1/|V|={density} '
               f'beta0_ratio={ratio}')
         prev = b0
     print(f'BOC (recount, not computed from data): Q7 V=128 E=448 beta1={7 * 64 - 128 + 1}; '
