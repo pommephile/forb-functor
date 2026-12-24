@@ -34,13 +34,13 @@
     },
     "OP7": {
       "title": "Feature-compressed LLM decoding",
-      "status": "Partial",
-      "note": "Token-level decoding reported in Forb_LLM_Constrained_Decoding.html; feature compression not attempted; the reported rates are under revision (see review B11)."
+      "status": "Open",
+      "note": "The June token-level experiment is withdrawn (metric circularity, averaging, corpus size; see revised Forb_LLM_Constrained_Decoding.html). No valid measurement exists."
     },
     "OP8": {
       "title": "LLM topological fingerprinting",
       "status": "Open",
-      "note": "No fingerprinting experiment exists; the earlier 'Implemented' pointer to LLM 5.3 was an OP7 section."
+      "note": "No experiment exists."
     },
     "OP9": {
       "title": "Neural pruning / free energy unification",
