@@ -38,7 +38,7 @@ Sizes below are file size in KiB rounded down.
 
 ## Checks
 
-- `python3 scripts/verify_op_consistency.py` — every OP status mention in all 28 HTML files (English + `ja/`) is checked against `data/op_status.json` (table rows, bracket tags, English and Japanese prose; retired status words rejected).
+- `python3 scripts/verify_op_consistency.py` — every OP status mention in all 28 HTML files (English + `ja/`) is checked against `data/op_status.json` (table rows, bracket tags, status-tag spans, English and Japanese prose; retired or malformed status words rejected — exact rules in the script docstring).
 - `python3 scripts/verify_external.py` — optional Qwen-Max audit (needs `DASHSCOPE_API_KEY`).
 - `scripts/pre-commit` — runs the local check (and the external check when the key is set).
 

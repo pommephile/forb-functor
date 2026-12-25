@@ -64,8 +64,7 @@ stands: (1) the Cantor dimension dichotom<strong>y</strong>
 (Theorem 1, OP10, under the Gelfond–Schneider hypothesis); (2) the coalgebra and the directed bigram graph describe the same forbidden bigram set, and FCA describes its feature-level image <span class="math">𝔉₂</span> (maximal forbidden boxes, images of minimal consistent empty-extent attribute sets; parent paper Theorem 4.1), while the Dowker complex is not part of that correspondence; (3) canonical data: BOC/CLOC chemistry 123.68M
 compounds, 111 of 128 r-vectors observed, 17 absent (UniForb), 43 SMARTS;
 English phonotactics cmudict 126,038 word spellings, 39 phonemes, 250
-forbidden bigrams (16.4%); (4) graph invariants recomputed: BOC allowed-bigram
-graph 111 vertices, 362 edges, cycle rank 252; English 39 vertices, 700
+forbidden bigrams (16.4%); (4) graph invariants recomputed: BOC allowed-profile graph (Hamming adjacency on Q₇) 111 vertices, 362 edges, cycle rank 252; English 39 vertices, 700
 (non-loop) edges, cycle rank 662, de Bruijn component sequence
 β₀ = (1, 1, 260, 5,358, 25,362) for k = 2…6; (5) forbidden k-gram sets define
 strictly local (SL<sub>k</sub>) classes, not LT<sub>k</sub>; the locality
@@ -82,12 +81,14 @@ and the OP table.
 <p>
 The parent paper [8] maps a combinatorial symbol system (CSS) — a finite sign
 set, a binary feature encoding, and a finite observed corpus — to the Boolean
-algebra of feature patterns that never appear. Three descriptions of the
-observed-bigram object are equivalent: the coalgebra of observed transitions,
-the directed bigram graph <span class="math">D<sub>C</sub></span>, and the
-formal concept lattice of the bigram–feature incidence relation; the inclusion-minimal consistent empty-extent attribute sets correspond bijectively to
-the maximal forbidden boxes, which are the irreducible forbidden constraints
-(parent paper Theorem 4.1, Proposition 4.7). The June survey also asserted a
+algebra of feature patterns that never appear. Two descriptions of the
+observed-bigram object are equivalent — the coalgebra of observed transitions
+and the directed bigram graph <span class="math">D<sub>C</sub></span> — and the
+formal concept lattice of the bigram–feature incidence relation gives its
+feature-level description: the inclusion-minimal consistent empty-extent
+attribute sets correspond bijectively to the maximal forbidden boxes, which are
+the irreducible forbidden constraints (parent paper Theorem 4.1,
+Proposition 4.7). The June survey also asserted a
 fourth, topological equivalence via a Dowker complex. That assertion is
 withdrawn: the Dowker complex is a separate object and is not equivalent to
 the bigram set (parent paper §4.2).
@@ -215,8 +216,7 @@ de Bruijn graph G<sub>k</sub> has:
 Under the June threshold convention (θ = 5, first k with
 β₀(G<sub>k+1</sub>)/β₀(G<sub>k</sub>) &gt; θ) the first jump is 260× at
 3 → 4, i.e. the horizon is summarised as k = 3 (this is not an "LT" statement;
-forbidden k-grams give SL<sub>k</sub>). The ratio is not monotone, and the
-component counts at k = 5, 6 are dominated by trailing n-grams of short words.
+forbidden k-grams give SL<sub>k</sub>). The ratio is not monotone, and the component counts at k = 5, 6 may be dominated by trailing n-grams of short words (a hypothesis, not backed by a count here).
 Without a null model the jump cannot be attributed to linguistic structure;
 OP12 is Open. (The earlier "LT₃" wording and the 9.2× figure came from a
 coarser computation and are retired.)

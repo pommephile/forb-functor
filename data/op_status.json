@@ -8,57 +8,57 @@
       "where": "Forbidden_Pattern_Functor.html Theorem 3.3 (i.i.d. sampling)"
     },
     "OP2": {
-      "title": "Feature dimension lower bound",
+      "title": "Lower bound on feature dimension n",
       "status": "Conjectural",
       "note": "Survey Theorem 4 is unproved; an injectivity argument gives only a sufficient condition (n >= ceil(log2|S|)). Status is CONJECTURAL; the title stays 'Feature dimension lower bound' (an earlier 'Injectivity suffices' title was not adopted)."
     },
     "OP3": {
-      "title": "Betti numbers -> grammar expressivity",
+      "title": "Betti numbers of the forbidden pattern complex",
       "status": "Conjectural",
       "note": "G independence is conjectured; the claimed resolution via Forb_Topological_Grammar has been withdrawn. Numbers recomputed 2026-12-24 (graph cycle ranks; no beta2 claimed)."
     },
     "OP4": {
-      "title": "Connection to Chomsky hierarchy",
+      "title": "Connection to the Chomsky hierarchy",
       "status": "Open",
       "note": "Main/OP11 numbering. The locality-horizon problem that the Survey and Topology paper also called OP4 is now OP12."
     },
     "OP5": {
-      "title": "n-gram extension (k >= 3)",
+      "title": "Extension to higher-order n-grams (k ≥ 3)",
       "status": "Open",
       "note": "The trigram claim depends on a manuscript not included in this repository; withdrawn until that manuscript is included."
     },
     "OP6": {
-      "title": "Protein domain forbidden pairs",
+      "title": "Computational implementation for protein domains",
       "status": "Unimplemented",
       "note": "Pipeline designed only."
     },
     "OP7": {
-      "title": "Feature-compressed LLM decoding",
+      "title": "Forb-constrained decoding for neural language models",
       "status": "Open",
       "note": "The June token-level experiment is withdrawn (metric circularity, averaging, corpus size; see revised Forb_LLM_Constrained_Decoding.html). No valid measurement exists."
     },
     "OP8": {
-      "title": "LLM topological fingerprinting",
+      "title": "Topological fingerprinting of language models",
       "status": "Open",
       "note": "No experiment exists."
     },
     "OP9": {
-      "title": "Neural pruning / free energy unification",
+      "title": "Unification with neural pruning and the free energy principle",
       "status": "Open"
     },
     "OP10": {
-      "title": "Transcendental necessary and sufficient condition",
+      "title": "Transcendental invariants of the Forb functor",
       "status": "Resolved",
       "where": "OP11_Categorical_Unification.html Theorem 2.1; Forb_Survey.html Theorem 1",
       "note": "Gelfond-Schneider applicability is an explicit assumption in the proof."
     },
     "OP11": {
-      "title": "Forb-Mandelbrot categorical unification",
+      "title": "Forb–Mandelbrot categorical unification",
       "status": "Withdrawn",
       "note": "The bifunctor B is not well-defined (both projections assign different values to the same pair) and the Emergence isomorphism is not established; kept as an analogy only."
     },
     "OP12": {
-      "title": "Locality horizon (de Bruijn Betti sequence)",
+      "title": "Locality horizon (de Bruijn β₀ sequence)",
       "status": "Open",
       "note": "Moved from the Survey/Topology OP4 to resolve the double definition of OP4. Forbidden k-gram constraints are strictly local (SL_k), not LT_k; the earlier LT3 claim is retracted; the beta0 sequence (1,1,260,5,358,25,362) is an empirical summary and needs a null model."
     }

@@ -113,7 +113,7 @@ Shin UOTA<br>
 <p style="font-size:0.85em;color:#666;">注: 本日本語版は英語版（<a href="../Forbidden_Pattern_Functor.html">English</a>）の要約訳であり、英語版が正本。表・枠の一部（FINDING 1, 7, 8, 13–16、Indus/Linear A の表、Proto-Elamite の分類表、候補規則 R1–R5 の表など）は英語版にある。</p>
 <div class="abstract">
 <strong>要旨。</strong>
-<em>禁止パターン関手</em> <span class="math-inline">UniForb, BiForb: CSS → BoolAlg</span> を提案する。これは組合せ記号体系 — 有限の記号集合 <span class="math-inline">S</span>、<span class="math-inline">n</span> ビットの特徴写像 <span class="math-inline">F: S → {0,1}ⁿ</span>、有限のコーパス <span class="math-inline">C ⊂ S*</span> の三つ組 — から、コーパスに一度も現れない特徴パターンのブール代数への写像である。UniForb（単一記号）と BiForb（順序付き隣接対）が共変関手であること（Theorem 3.1）とコーパスについて反単調であること（Theorem 3.2）を示す。余代数と有向 bigram グラフは同じ禁止 bigram 集合の二つの記述で、形式概念分析（FCA）はその特徴水準の集合 <span class="math-inline">𝔉₂</span> を極大禁止矩形（極小な整合的空外延属性集合の像）として記述する（Proposition 4.7、Theorem 4.1）。Dowker 複体による位相的等価という以前の主張は撤回する。この構成は strictly local（SL）制約の特殊化である（6月版は「locally testable」と呼んでいたが誤り）。本稿で分析する領域は二つ: BOC/CLOC 化学（1億2368万化合物、128 r-vector 上の UniForb で 111 観測・17 不在）と英語の音素配列（cmudict、綴り126,038語、音素39、禁止 bigram 250、16.4%）。Proto-Elamite のケーススタディ（§6.3）は、期待頻度 ≥ 1 のスクリーンを通る禁止 bigram 503本 — 多重検定を補正した有意性の主張ではない — と、数詞の共起パターンを共有する M 記号の22クラスタを報告する。Indus と Linear A は将来の応用として論じ、ここでは実装しない。未解決問題は §7、Conjecture なのは OP2 の特徴次元の問い。Forb(C) の i.i.d. 収束は Theorem 3.3 で証明する。貢献は §1.1 で概観する伝統の関手的統一と、上の実証分析である。
+<em>禁止パターン関手</em> <span class="math-inline">UniForb, BiForb: CSS → BoolAlg</span> を提案する。これは組合せ記号体系 — 有限の記号集合 <span class="math-inline">S</span>、<span class="math-inline">n</span> ビットの特徴写像 <span class="math-inline">F: S → {0,1}ⁿ</span>、有限のコーパス <span class="math-inline">C ⊂ S*</span> の三つ組 — から、コーパスに一度も現れない特徴パターンのブール代数への写像である。UniForb（単一記号）と BiForb（順序付き隣接対）が共変関手であること（Theorem 3.1）とコーパスについて反単調であること（Theorem 3.2）を示す。余代数と有向 bigram グラフは同じ禁止 bigram 集合の二つの記述で、形式概念分析（FCA）はその特徴水準の集合 <span class="math-inline">𝔉₂</span> を極大禁止矩形（極小な整合的空外延属性集合の像）として記述する（Proposition 4.7、Theorem 4.1）。Dowker 複体による位相的等価という以前の主張は撤回する。この構成は strictly local（SL）制約の特殊化である（6月版は「locally testable」と呼んでいたが誤り）。本稿で分析する領域は二つ: BOC/CLOC 化学（1億2368万化合物、128 r-vector 上の UniForb で 111 観測・17 不在）と英語の音素配列（cmudict、綴り126,038語、音素39、禁止 bigram 250、16.4%）。Proto-Elamite のケーススタディ（§6.3）は、期待頻度 ≥ 1 のスクリーンを通る禁止 bigram 503本 — 多重検定を補正した有意性の主張ではない — と、数詞の共起パターンを共有する M 記号の22クラスタを報告する。Indus と Linear A は将来の応用として論じ、ここでは実装しない。未解決問題は §7、そのうち OP2 の特徴次元の問いは Conjectural。Forb(C) の i.i.d. 収束は Theorem 3.3 で証明する。貢献は §1.1 で概観する伝統の関手的統一と、上の実証分析である。
 </div>
 
 <div class="toc">
@@ -122,7 +122,7 @@ Shin UOTA<br>
 <li><a href="#s1">はじめに — 負の事実から学ぶ</a>
 <li><a href="#s2">組合せ記号体系 — 形式的定義</a>
 <li><a href="#s3">禁止パターン関手</a>
-<li><a href="#s4">三つの同値な記述</a>
+<li><a href="#s4">記述どうしの対応</a>
 <li><a href="#s5">PAC 学習との接続</a>
 <li><a href="#s6">応用</a>
 <li><a href="#s7">未解決問題</a>
@@ -143,7 +143,7 @@ Shin UOTA<br>
 この論文の提案は、概念としては単純である。記号、特徴、コーパスの三つ組には、そのコーパスで観測されない特徴パターンのブール代数が付随する。この対応は二つの共変関手 UniForb と BiForb にほかならず、関手則を満たす。系として、記号系の翻訳に対して整合的に振る舞い、コーパスを増やしても禁止パターンは減るだけである（反単調）。さらに禁止集合は i.i.d. 標本からほとんど確実に収束する（Theorem 3.3）。
 </p>
 <p>
-内容の順序は次のとおり。§2 で CSS と圏を定め、§3 で UniForb/BiForb を定義して関手性・反単調・収束を示す。§4 で三つの同値な記述を扱い、§5 で正例からの学習（Angluin、Gold）との関係を述べる。§6 で化学・音素配列・Proto-Elamite・タンパク質・LLM・神経・超越性不変量の順に応用を見る。§7 は未解決問題（正本は data/op_status.json）、§8 は結論、§9 は限界を示す。注意: 提供している成果は、孤立した実例の収集ではなく、既存の伝統を一つの関手的な枠組みに結合する点にある。
+内容の順序は次のとおり。§2 で CSS と圏を定め、§3 で UniForb/BiForb を定義して関手性・反単調・収束を示す。§4 で三つの記述とその対応を扱い、§5 で正例からの学習（Angluin、Gold）との関係を述べる。§6 で化学・音素配列・Proto-Elamite・タンパク質・LLM・神経・超越性不変量の順に応用を見る。§7 は未解決問題（正本は data/op_status.json）、§8 は結論、§9 は限界を示す。注意: 提供している成果は、孤立した実例の収集ではなく、既存の伝統を一つの関手的な枠組みに結合する点にある。
 </p>
 
 <h2>§1.1 先行研究と近接領域</h2>
@@ -347,9 +347,9 @@ CSS 対象 <span class="math-inline">(S, F, C)</span> と <span class="math-inli
 </div>
 
 <!-- ============================================================ -->
-<h2 id="s4">4. 三つの同値な記述</h2>
+<h2 id="s4">4. 記述どうしの対応</h2>
 <p>
-禁止パターンの空間には三つの独立な数学的記述がある。この節でそれぞれを定義し、同じ情報を別の表現で持つことを示す。
+禁止パターンの空間には三つの数学的記述がある。この節でそれぞれを定義し、余代数と有向グラフは同じ禁止 bigram 集合を、FCA はその特徴水準の像を記述することを示す。
 </p>
 
 <h3>4.1 余代数による記述</h3>
@@ -747,7 +747,7 @@ i.i.d. 標本では <span class="math-inline">Forb(C_k)</span> が確率0の制�
 </p>
 </div>
 <div class="open-problem">
-<div class="num">OP4 — Chomsky 階層との接続。</div>
+<div class="num">OP4 — Chomsky 階層との接続。 <strong>[OPEN]</strong></div>
 <p>
 正規言語や文脈自由言語のクラスを、Forb 複体の位相・余代数的な性質で特徴づけられるか。
 </p>
@@ -777,7 +777,7 @@ Pfam + UniProt で実装し、生物物理的に不可能なドメイン対を�
 </p>
 </div>
 <div class="open-problem">
-<div class="num">OP9 — 神経の刈り込みと自由エネルギーの統一。</div>
+<div class="num">OP9 — 神経の刈り込みと自由エネルギーの統一。 <strong>[OPEN]</strong></div>
 <p>
 §6.7 の三つの対応は ILLUSTRATIVE な類推で、形式的な定理はない。
 </p>
@@ -815,11 +815,10 @@ Pfam + UniProt で実装し、生物物理的に不可能なドメイン対を�
 <li><strong>実証的な検証</strong>（§6）: 同じパイプラインが 1億2368万の有機化合物（化学、単一 r-vector）と 126K の CMUdict 語綴り（音韻論、音素 bigram）で同じように働き、どちらでも候補の制約を出す。未解読文字（Proto-Elamite のケーススタディ）にも適用した。タンパク質ドメイン構造は設計のみ（OP6 = Unimplemented）で、LLM 出力の指紋は提案のみ（OP8 = Open）。</li>
 <li><strong>LLM への応用</strong>（§6.5–6.6）: Forb 制約付き復号は固定したコーパス <span class="math-inline">C</span> 上の形式水準のハードマスク（Finding 9、DEFINITIONAL）で、<span class="math-inline">C</span> に現れないトークン対を除くだけ。安全・真実・モデル品質の保証は主張せず、RLHF との比較もしない。6月の復号実験は撤回（OP7 = Open）。指紋は実験なし（OP8 = Open）。</li>
 <li><strong>神経の相同</strong>（§6.7）: 三つの神経科学の枠組みとの類似は ILLUSTRATIVE である。</li>
-<li><strong>特徴水準の圧縮</strong>（§4.3）: Forb の制約は極大禁止矩形すなわち極小な整合的空外延属性集合（pseudo-intent ではない）で、特徴水準のブール制約の目録を作る。</li>
 <li><strong>超越的不変量</strong>（§6.8）: CLOC の Cantor 次元 <span class="math-inline">log₂(17)/5 ≈ 0.8175</span> は 17 が2のべきでないので超越（Theorem 6.2）。これは <span class="math-inline">log₂ 17</span> の算術的な事実である。<span class="math-inline">𝔉</span> の許容集合は <span class="math-inline">Q₇</span> の支配集合で、そのサイクル階数は 252、<span class="math-inline">β₀ = 1</span>、<span class="math-inline">β₂ = 0</span>。</li>
 </ol>
 <p>
-貢献は<em>統一</em>である。構成要素 — 余代数（Sweedler 1969; Rutten 2000）、有向グラフ、形式概念分析（Ganter &amp; Wille 1999）、strictly local 言語（McNaughton &amp; Papert 1971）— は確立されたもの;（Dowker 複体は言及するが同値には入らない）。新規性は、領域に依存しない定式化の関手性、禁止 bigram 集合の水準での三記述の同値（Theorem 4.1）、二つの実証分析（BOC 化学、英語音素配列）と Proto-Elamite のケーススタディにある。
+貢献は<em>統一</em>である。構成要素 — 余代数（Sweedler 1969; Rutten 2000）、有向グラフ、形式概念分析（Ganter &amp; Wille 1999）、strictly local 言語（McNaughton &amp; Papert 1971）— は確立されたもの;（Dowker 複体は言及するが同値には入らない）。新規性は、領域に依存しない定式化の関手性、禁止 bigram 集合の水準での余代数と有向グラフの対応、および特徴水準の像の FCA 記述（Theorem 4.1）、二つの実証分析（BOC 化学、英語音素配列）と Proto-Elamite のケーススタディにある。
 </p>
 
 <!-- ============================================================ -->
@@ -833,7 +832,7 @@ Pfam + UniProt で実装し、生物物理的に不可能なドメイン対を�
 <li><strong>文字・タンパク質の実装はない。</strong>化学と音韻論は作業リポジトリで実行した（解析コードはこのアーカイブに同梱していない）。Indus、Linear A、タンパク質は設計のみ（Proto-Elamite は §6.3 の分析がある）。</li>
 <li><strong>特徴設計は領域に依存する。</strong>関手は領域中立だが、特徴写像 <span class="math-inline">F: S → {0,1}ⁿ</span> はそうではない。</li>
 <li><strong>未発表の枠組みへの依存。</strong>BOC（Uota、未発表）の r-vector と EEE 生成子に乗っている。化学の主張は BOC の妥当性に条件づきである。</li>
-<li><strong>先行する数学の枠組みの統合は未完。</strong>Theorem 4.1 は三記述の同値を示すが全ての装置を統合しない（余代数の双模倣理論、Dowker 複体の持続ホモロジー、FCA の対話的な属性探索は未扱い）。</li>
+<li><strong>先行する数学の枠組みの統合は未完。</strong>Theorem 4.1 は二記述の対応と特徴水準の像を示すが全ての装置を統合しない（余代数の双模倣理論、Dowker 複体の持続ホモロジー、FCA の対話的な属性探索は未扱い）。</li>
 <li><strong>コードとデータ。</strong>参照実装と CMUdict パイプラインはこのアーカイブに同梱していない（英語版 §9 参照）。正本は <code>data/CANONICAL_DATA.md</code>。BOC の化合物データ、CDLI の元データ、PA の列挙データは同梱しない。</li>
 <li><strong>形式水準のマスクは真実性や安全の保証ではない。</strong>Forb 制約付き復号は <span class="math-inline">C</span> の bigram に従う形を強いるだけで、事実の誤りは止めない。モデルの学習データについての主張も、<span class="math-inline">C</span> がそのデータでない限りしない。6月版の training-corpus や RLHF 比較の文言は撤回した。</li>
 <li><strong>LLM の指紋は提案のみ。</strong>§6.6 は設計で、実験はない（OP8 = Open）。</li>
