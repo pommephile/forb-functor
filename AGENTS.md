@@ -10,7 +10,7 @@ Sizes below are file size in KiB rounded down.
 
 | File | Size |
 |------|:---:|
-| `Forbidden_Pattern_Functor.html` | 151KB |
+| `Forbidden_Pattern_Functor.html` | 152KB |
 | `OP11_Categorical_Unification.html` | 14KB |
 | `Forb_PA_Godel.html` | 16KB |
 | `Forb_Survey.html` | 18KB |

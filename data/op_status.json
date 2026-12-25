@@ -23,7 +23,7 @@
       "note": "Main/OP11 numbering. The locality-horizon problem that the Survey and Topology paper also called OP4 is now OP12."
     },
     "OP5": {
-      "title": "n-gram extension (k >= 2)",
+      "title": "n-gram extension (k >= 3)",
       "status": "Open",
       "note": "The trigram claim depends on a manuscript not included in this repository; withdrawn until that manuscript is included."
     },

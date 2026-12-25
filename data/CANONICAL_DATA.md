@@ -1,8 +1,9 @@
 # Canonical data for the Forb series (2026-12-24)
 
-One value per fact. Every paper and News item quotes these values; no other
-value appears in the repository. Provenance is fixed here so that a reader can
-reproduce each number.
+One value per fact. Every paper and News item quotes these values; numbers that
+are only auxiliary (rule exception counts, sign-inventory sizes) are listed in
+§5 so that nothing quoted in the papers is missing here. Provenance is fixed
+here so that a reader can reproduce each number.
 
 ## 1. BOC/CLOC chemistry
 
@@ -51,9 +52,21 @@ reproduce each number.
 ## 3. Other domains
 
 - Peano Arithmetic: 36 Π₁ sentences; r_min(PA) ≤ 25, Con(PA) at rank 25.
-- Proto-Elamite: 1,585 CDLI tablets; 503 forbidden bigrams; 22 sign-function
-  classes. (The claim of statistical significance is withdrawn; see OP status
-  table in `data/op_status.json`.)
+- Proto-Elamite: 1,585 CDLI tablets (Susa, 3100–2900 BCE, CDLI August 2022 bulk
+  dump, 3.5 million ATF lines); 1,813 distinct sign types (466 with frequency
+  ≥ 5); 503 forbidden bigrams (expected-frequency ≥ 1 screen; significance claim
+  withdrawn); 22 sign-function classes (numeral co-occurrence profiles). There
+  is no OP entry for Proto-Elamite: the 503 screen and the 22 classes are
+  discussed in the main paper §6.3 and §9.
+
+## 5. Auxiliary numbers quoted in the papers
+
+- English phonotactics candidate rules (main paper §1.3): R1 HH before a
+  consonant 234 tokens; R2 ZH before voiceless stops 3; R3 T/D + SH/ZH:
+  T+SH 10, D+SH 42, D+ZH 0, T+ZH 0; R4 heterorganic voiceless stop clusters
+  2,677 tokens, 6 pairs; R5 obstruent voicing agreement 3,122 tokens, 89 types.
+- 503 of the 466² − 9,791 = 207,365 unobserved bigram pairs pass the
+  expected-frequency ≥ 1 screen; 4 have expected frequency ≥ 5.
 
 ## 4. Open-problem status
 

@@ -120,9 +120,10 @@ an <span class="math-inline">n</span>-bit feature map <span class="math-inline">
 algebra of feature patterns that never occur in the corpus.
 We prove that UniForb (single signs) and BiForb (adjacent ordered pairs) are
 covariant functors (Theorem 3.1) and antitone in the corpus (Theorem 3.2).
-Coalgebra, directed bigram graph and formal concept analysis are three
-descriptions of the same forbidden bigram set, with minimal empty-extent
-attribute sets as the feature-compressed constraints (Proposition 4.7,
+Coalgebra and the directed bigram graph are two descriptions of the same
+forbidden bigram set, and formal concept analysis describes its feature-level
+set <span class="math-inline">𝔉₂</span> through maximal forbidden boxes
+(images of minimal consistent empty-extent attribute sets) (Proposition 4.7,
 Theorem 4.1); the earlier claim of a topological equivalence through a Dowker
 complex is withdrawn. The construction specialises strictly local (SL)
 constraints (it was called "locally testable" in the June version; that was
@@ -334,9 +335,10 @@ a complete lattice of <em>concepts</em> from a formal context — a binary relat
 between objects and attributes. In FCA a formal context yields a concept lattice, and the
 <em>pseudo-intents</em> form a canonical basis of implications (Duquenne–Guigues).
 The Forb reading is <strong>not</strong> via pseudo-intents: the extracted
-constraints are the <em>minimal empty-extent attribute sets</em> of the bigram
-context (Proposition 4.7). The two notions differ — pseudo-intents with empty
-extent neither coincide with the minimal empty-extent sets nor enumerate them
+constraints are the <em>maximal forbidden boxes</em> of the bigram context, i.e.
+the images of the minimal <em>consistent</em> empty-extent attribute sets
+(Proposition 4.7). The two notions differ — pseudo-intents with empty extent
+neither coincide with the minimal consistent empty-extent sets nor enumerate them
 (counterexample in §4.3). What carries over is the idea of a canonical basis of
 attribute implications; the objects are bigrams obtained from a corpus and the
 attributes are feature conditions on the first and the second sign.
@@ -353,7 +355,8 @@ attributes are feature conditions on the first and the second sign.
 <p>
 <strong>Contribution type:</strong> Specialisation + convergence analysis.
 Forb restricts the FCA view to the sequential bigram context (reading its
-constraints as minimal empty-extent attribute sets, not as pseudo-intents),
+constraints as minimal consistent empty-extent attribute sets — equivalently
+maximal forbidden boxes — not as pseudo-intents),
 with the added structure of a corpus-size monotonicity theorem and a convergence
 theorem (Theorem 3.3).
 </p>
@@ -1155,7 +1158,7 @@ valid in the context can be derived.
 </div>
 
 <div class="proposition">
-<div class="label">Proposition 4.7 — FCA Encoding: Minimal Empty-Extent Attribute Sets <span class="status-tag status-DEDUCTIVE">DEDUCTIVE</span></div>
+<div class="label">Proposition 4.7 — FCA Encoding: Maximal Forbidden Boxes from Consistent Empty-Extent Sets <span class="status-tag status-DEDUCTIVE">DEDUCTIVE</span></div>
 <p>
 Let <span class="math-inline">K_C = (G, M, I)</span> be the context of
 Definition 4.5 (objects = observed bigrams, attributes = feature conditions),
@@ -2446,7 +2449,7 @@ topology and formal language theory.
 </div>
 
 <div class="open-problem">
-<div class="num">OP4 — Connection to Chomsky's Universal Grammar.</div>
+<div class="num">OP4 — Connection to the Chomsky hierarchy. <strong>[OPEN]</strong></div>
 <p>
 Can the Chomsky hierarchy — in particular, the class of regular or
 context-free languages — be characterised in terms of the topological
@@ -2457,11 +2460,11 @@ offering a new angle on the Universal Grammar hypothesis (Chomsky 1965).
 </div>
 
 <div class="open-problem">
-<div class="num">OP5 — Extension to Higher-Order n-grams (k ≥ 2). <strong>[OPEN — the trigram claim rests on a manuscript not included in this repository]</strong></div>
+<div class="num">OP5 — Extension to Higher-Order n-grams (k ≥ 3). <strong>[OPEN — the trigram claim rests on a manuscript not included in this repository]</strong></div>
 <p>
 The present paper restricts to bigrams (<span class="math-inline">k = 2</span>).
 Extending to <span class="math-inline">k</span>-grams for
-<span class="math-inline">k ≥ 2</span> is conceptually straightforward
+<span class="math-inline">k ≥ 3</span> is conceptually straightforward
 but computationally demanding. The forbidden <span class="math-inline">k</span>-grams are the
 non-present k-edges of the order-k de Bruijn graph (see the Topology paper).
 The functorial formulation should generalise to
@@ -2475,10 +2478,12 @@ essential.
 </div>
 
 <div class="open-problem">
-<div class="num">OP6 — Computational Implementation for Protein Domains.</div>
+<div class="num">OP6 — Computational Implementation for Protein Domains. <strong>[UNIMPLEMENTED — design only]</strong></div>
 <p>
-While the BOC (chemistry) and English phonotactics pipelines are fully
-implemented and verified, the protein domain architecture application
+The BOC (chemistry) and English phonotactics pipelines were run in the working
+repository (the analysis code is not deposited in this archive; the English
+candidate rules all carry measured exceptions, §1.3). The protein domain
+architecture application
 remains at the design stage. A proof-of-concept implementation using
 Pfam + UniProt would test whether biophysically impossible domain
 combinations can be systematically enumerated, and whether any
@@ -2519,7 +2524,7 @@ output.
 </div>
 
 <div class="open-problem">
-<div class="num">OP9 — Unification with Neural Pruning and the Free Energy Principle.</div>
+<div class="num">OP9 — Unification with Neural Pruning and the Free Energy Principle. <strong>[OPEN]</strong></div>
 <p>
 §6.7 identifies a structural homology between the Forb functor and three
 neuroscientific frameworks: Changeux &amp; Danchin's selective stabilisation,
@@ -2592,10 +2597,12 @@ from a descriptive tool into an inferential one — the constraints
 extracted from a large finite corpus are guaranteed to approximate the
 true grammar of the underlying distribution.</li>
 
-<li><strong>Three descriptions of one object</strong> (Theorem 4.1): the
-coalgebraic, directed-bigram-graph and FCA descriptions of the forbidden bigram
-set carry the same information; the Dowker complex is not part of this
-equivalence.</li>
+<li><strong>Two descriptions of one object, one of its feature-level image</strong>
+(Theorem 4.1): the coalgebraic and directed-bigram-graph descriptions of the
+forbidden bigram set carry the same information, and the FCA description (maximal
+forbidden boxes of minimal consistent empty-extent sets) is the feature-level
+reading of <span class="math-inline">𝔉₂</span>; the Dowker complex is not part of
+this equivalence.</li>
 
 <li><strong>PAC-learning connection</strong> (Theorem 5.2): Forb satisfies
 Angluin's condition for identification from positive data, evading
@@ -2617,13 +2624,11 @@ guarantee is claimed, and no comparison with RLHF is made; the June decoding
 experiments are withdrawn (OP7 = Open). Fingerprinting LLM output is a
 proposal with no experiment (OP8 = Open).</li>
 
-<li><strong>Neural homology</strong> (§6.7): The Forb functor exhibits structural
-homology with three neuroscientific frameworks — Changeux &amp; Danchin's
-selective stabilisation, Olshausen &amp; Field's sparse coding, and
-Friston's free energy principle. All three describe operations that are
-antitone in experience and sparse in their output, suggesting that Forb
-may serve as a minimal mathematical model of the brain's negative-learning
-mechanisms.</li>
+<li><strong>Neural homology</strong> (§6.7): We note structural analogies with
+three neuroscientific frameworks — Changeux &amp; Danchin's selective
+stabilisation, Olshausen &amp; Field's sparse coding, and Friston's free energy
+principle. These are marked ILLUSTRATIVE in §6.7; no claim is made that Forb
+models the brain's negative-learning mechanisms.</li>
 
 <li><strong>Fractal dimension and transcendental invariants</strong> (§6.8):
 The forbidden set <span class="math-inline">F</span>, when embedded in the
@@ -2684,7 +2689,7 @@ minimal sufficient <span class="math-inline">n</span> a priori.</li>
 <li><strong>Bigram restriction.</strong> The present framework only analyses
 adjacent bigrams. Long-range dependencies — constraints between non-adjacent
 signs — are invisible to Forb₂. Extending to <span class="math-inline">k</span>-grams
-for <span class="math-inline">k ≥ 2</span> would capture longer-range structure
+for <span class="math-inline">k ≥ 3</span> would capture longer-range structure
 but introduces a combinatorial explosion (Open Problem 5).</li>
 
 <li><strong>Statistical significance at small corpora.</strong> For small
@@ -2720,8 +2725,9 @@ are conditional on the validity of BOC, which is an unpublished
 manuscript.</li>
 
 <li><strong>Incomplete integration of prior mathematical frameworks.</strong>
-The equivalence proof (Theorem 4.1) establishes that coalgebra, the directed
-bigram graph, and FCA encode the same forbidden bigram set, but it does not
+The equivalence proof (Theorem 4.1) establishes that the coalgebra and the
+directed bigram graph describe the same forbidden bigram set and that FCA
+describes its feature-level image (maximal forbidden boxes), but it does not
 integrate their full theoretical apparatus; the Dowker complex is not part of
 that equivalence. Specifically: (a) the coalgebraic
 bisimulation theory (Rutten 2000) could provide a notion of

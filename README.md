@@ -6,7 +6,7 @@ Research series by Shin UOTA. Two covariant functors (UniForb for single signs, 
 
 ## Scope
 
-Two empirical analyses: BOC/CLOC chemistry (123.68M compounds; UniForb: 111 observed, 17 absent r-vectors of 128; Axiom A) and English phonotactics (cmudict, 126,038 word spellings; BiForb: 250 forbidden bigrams of 1,521). Also a Proto-Elamite case study (OP status: see `data/op_status.json`). The physical "tower" and the LLM decoding experiment are withdrawn (kept as an exploratory note and a retraction note). Indus and Linear A are future work, not implemented.
+Two empirical analyses: BOC/CLOC chemistry (123.68M compounds; UniForb: 111 observed, 17 absent r-vectors of 128; Axiom A) and English phonotactics (cmudict, 126,038 word spellings; BiForb: 250 forbidden bigrams of 1,521). Also a Proto-Elamite case study (analysed in §6.3; no OP entry — see the limitations §9). The physical "tower" and the LLM decoding experiment are withdrawn (kept as an exploratory note and a retraction note). Indus and Linear A are future work, not implemented.
 
 ## 日本語版（ja/）
 
@@ -26,7 +26,7 @@ Canonical numbers: `data/CANONICAL_DATA.md`. OP status: `data/op_status.json`.
 
 | Paper | Focus |
 |-------|-------|
-| `Forbidden_Pattern_Functor.html` | Core functor theory (151 KB) |
+| `Forbidden_Pattern_Functor.html` | Core functor theory (152 KB) |
 | `Forb_Functor_Tower.html` | Exploratory: tower of CSS objects (June empirical claims withdrawn) |
 | `Forb_Topological_Grammar.html` | Graph invariants and locality sequence (recomputed 2026-12-24) |
 | `Forb_Survey.html` | Survey and status of the open problems |
