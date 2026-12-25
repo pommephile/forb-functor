@@ -134,7 +134,7 @@ Shin UOTA<br>
 
 <h2 id="s1">1. はじめに — 負の事実から学ぶ</h2>
 <p>
-この論文は、化学の有機化合物の分類で見つかった操作 — 可能な機能基の組合せを数え上げ、1億2368万化合物において一度も現れなかったものを取り出す — から出発する。得られた禁止集合は、結果として化学の公理A（§1.2）を生んだ。同じ操作が、英語の音素配列（§1.3）や未解読の文字体系にも当てはまることが分かった。本稿の中心的な数学的主張は、余代数（§4.1）と有向 bigram グラフ（§4.2）が同じ禁止 bigram 集合の情報を持ち、形式概念格子（§4.3）がその特徴水準の像 <span class="math-inline">𝔉₂</span> を極大禁止矩形として記述することである。
+この論文は、化学の有機化合物の分類で見つかった操作 — 可能な機能基の組合せを数え上げ、1億2368万化合物において一度も現れなかったものを取り出す — から出発する。得られた禁止集合は、結果として化学の公理A（§1.2）を生んだ。同じ操作が、英語の音素配列（§1.3）や未解読の文字体系にも当てはまることが分かった。本稿の中心的な数学的主張は、余代数（§4.1）と有向 bigram グラフ（§4.2）が同じ禁止 bigram 集合の情報を持ち、形式概念格子（§4.3）が特徴水準の禁止集合 <span class="math-inline">𝔉₂ = X₂ ∖ U₂</span> を極大禁止矩形として記述することである。
 </p>
 <p>
 その操作は有機化学で見つかったが、背後にある数学は特定の領域に依存しない。7 電子効果素子（EEE）の禁止組合せを1億2368万化合物で数えると公理A が得られ（§1.2）、同じ手順を英語音素配列（6 ビットの調音特徴符号化）に当てると CMU 音素辞典の禁止 bigram（1,521 中 250、16.4%）が抽出され、特徴水準の候補規則が辞書全体で試された（例外数を測る）。同じ数学は未解読文字（Indus、Linear A、Proto-Elamite — 後者は禁止 bigram 503本と記号クラスタ22個、§6.3）とタンパク質ドメイン構造（§6.4、設計のみ）にも適用できる。
@@ -349,7 +349,7 @@ CSS 対象 <span class="math-inline">(S, F, C)</span> と <span class="math-inli
 <!-- ============================================================ -->
 <h2 id="s4">4. 記述どうしの対応</h2>
 <p>
-禁止パターンの空間には三つの数学的記述がある。この節でそれぞれを定義し、余代数と有向グラフは同じ禁止 bigram 集合を、FCA はその特徴水準の像を記述することを示す。
+禁止パターンの空間には三つの数学的記述がある。この節でそれぞれを定義し、余代数と有向グラフは同じ禁止 bigram 集合を、FCA は特徴水準の禁止集合 𝔉₂ を（観測された特徴対 U₂ から直接に）記述することを示す。
 </p>
 
 <h3>4.1 余代数による記述</h3>
@@ -430,7 +430,7 @@ CSS <span class="math-inline">(S, F, C)</span> に対し形式文脈 <span class
 </p>
 <ul style="margin:6px 0;">
 <li>最小の空外延属性集合: <span class="math-inline">{1a,1b}</span>、<span class="math-inline">{1b,2b}</span>、<span class="math-inline">{2a,2b}</span>;</li>
-<li>pseudo-intent（再帰的定義）: <span class="math-inline">{1b}</span>、<span class="math-inline">{2b}</span>、<span class="math-inline">{1a,1b,2a}</span>、<span class="math-inline">{1a,2a,2b}</span>。空外延なのは後ろの二つ;</li>
+<li>pseudo-intent（再帰的定義）: <span class="math-inline">{1b}</span>、<span class="math-inline">{2b}</span>、<span class="math-inline">{1a,1b,2a}</span>、<span class="math-inline">{1a,2a,2b}</span>。空外延なのは後ろの二つ。</li>
 <li>禁止 bigram 自身の特徴集合 <span class="math-inline">{1b,2b}</span> は pseudo-intent <em>でない</em>。部分集合 <span class="math-inline">Q = {2b}</span> が pseudo-intent で閉包 <span class="math-inline">Q'' = {1a,2b} ⊄ {1b,2b}</span> だから。</li>
 </ul>
 <p>
@@ -452,7 +452,7 @@ CSS <span class="math-inline">(S, F, C)</span> について: (1) と (2) は禁�
 <p><em>証明。</em>(1) ⇔ (2) は定義: どちらも順序付き対 <span class="math-inline">(s₁,s₂)</span> について <span class="math-inline">count((s₁,s₂),C) = 0</span> と言う。(3): Proposition 4.7 が極小な整合的空外延属性集合を極大禁止矩形 <span class="math-inline">[P] ⊆ 𝔉₂</span> に一対一で写す。ただし <span class="math-inline">𝔉₂ = X₂ ∖ U₂</span> は定義による。∎
 </p>
 <p style="font-size:0.85em;color:#888;">
-<em>主張しないこと。</em>(a) <span class="math-inline">L(K_C)</span> の pseudo-intent は最小禁止制約を数え上げない（上の反例）。(d) 特徴射影 <span class="math-inline">(s₁,s₂) ↦ (F(s₁),F(s₂))</span> は、禁止 bigram 集合を <span class="math-inline">𝔉₂</span> へ一般に全射で写さない。<strong>反例</strong>: <span class="math-inline">S = {a,b}</span> で両記号の特徴ベクトルが 0、コーパス <span class="math-inline">{aa}</span>。禁止 bigram <span class="math-inline">ab, ba, bb</span> はすべて <span class="math-inline">(0,0)</span> に写るが、<span class="math-inline">𝔉₂ = {(0,1),(1,0),(1,1)}</span> である。<span class="math-inline">F</span> が単射ならこの等式が成り立つ。(b) Dowker 複体 <span class="math-inline">K(R_C)</span> は別の対象（Definition 4.3）で、その 1単体は共通の後続を持つ対であって観測 bigram ではなく、bigram 集合との同値は主張しない。(c) 以前の版の図（「K(C) の欠けた辺」と「pseudo-intent」）は両方とも誤りで撤回した。
+<em>主張しないこと。</em>(a) <span class="math-inline">L(K_C)</span> の pseudo-intent は最小禁止制約を数え上げない（上の反例）。(b) 特徴射影 <span class="math-inline">(s₁,s₂) ↦ (F(s₁),F(s₂))</span> は、禁止 bigram 集合を <span class="math-inline">𝔉₂</span> へ一般に全射で写さない。<strong>反例</strong>: <span class="math-inline">S = {a,b}</span> で両記号の特徴ベクトルが 0、コーパス <span class="math-inline">{aa}</span>。禁止 bigram <span class="math-inline">ab, ba, bb</span> はすべて <span class="math-inline">(0,0)</span> に写るが、<span class="math-inline">𝔉₂ = {(0,1),(1,0),(1,1)}</span> である。<span class="math-inline">F</span> が <span class="math-inline">{0,1}ⁿ</span> への全単射なら等式が成り立ち、単射のときは像が <span class="math-inline">𝔉₂ ∩ F(S)²</span> に等しいだけである。(c) Dowker 複体 <span class="math-inline">K(R_C)</span> は別の対象（Definition 4.3）で、その 1単体は共通の後続を持つ対であって観測 bigram ではなく、bigram 集合との同値は主張しない。(d) 以前の版の図（「K(C) の欠けた辺」と「pseudo-intent」）は両方とも誤りで撤回した。
 </p>
 </div>
 
@@ -783,7 +783,7 @@ Pfam + UniProt で実装し、生物物理的に不可能なドメイン対を�
 </p>
 </div>
 <div class="open-problem">
-<div class="num">OP10 — 超越性の必要十分条件。 <strong>[RESOLVED（中核） — §6.8.2、Theorem 6.2。副問題 (a)–(e) は開]</strong></div>
+<div class="num">OP10 — Forb 関手の超越的不変量。 <strong>[RESOLVED（中核） — §6.8.2、Theorem 6.2。副問題 (a)–(e) は開]</strong></div>
 <p>
 <span class="math-inline">D_C(𝔉)</span> は <span class="math-inline">|𝔉|</span> が2のべきなら有理、それ以外は超越（Gelfond–Schneider の仮定下）。開いているのは (a) 既知の超越数クラス（Kontsevich–Zagier の period か Liouville 数か）、(b) Cantor 次元以外の位相的不変量はあるか（box-counting 次元 0.76/1.54 は撤回）、(c) 非ブール特徴空間への一般化、(d) i.i.d. 仮定なしの <span class="math-inline">Forb_∞</span> の存在、(e) 許容領域の Betti 数とフラクタル次元の関係。
 </p>
@@ -810,7 +810,7 @@ Pfam + UniProt で実装し、生物物理的に不可能なドメイン対を�
 <li><strong>関手的定式化</strong>（Theorem 3.1）: UniForb と BiForb は組合せ記号体系の圏からブール代数の圏への共変関手である。</li>
 <li><strong>単調性</strong>（Theorem 3.2）: Forb はコーパスについて反単調で、データが増えると禁止パターンは消えるだけ。</li>
 <li><strong>収束</strong>（Theorem 3.3）: i.i.d. 標本の下で、抽出された制約は真の分布の確率0制約の集合へほとんど確実に収束する。記述的な道具から推論の道具へ。</li>
-<li><strong>一つの対象の二つの記述と特徴水準の像</strong>（Theorem 4.1）: 余代数と有向 bigram グラフは同じ禁止 bigram 集合の情報を持ち、FCA の記述（極小な整合的空外延集合からの極大禁止矩形）はその特徴水準の像 <span class="math-inline">𝔉₂</span> の読みである（Dowker 複体はその同値に含まれない）。</li>
+<li><strong>一つの対象の二つの記述と、特徴水準の禁止集合の記述</strong>（Theorem 4.1）: 余代数と有向 bigram グラフは同じ禁止 bigram 集合の情報を持ち、FCA の記述（極小な整合的空外延集合からの極大禁止矩形）は特徴水準の禁止集合 <span class="math-inline">𝔉₂ = X₂ ∖ U₂</span> の読みである（Dowker 複体はその対応に含まれない）。</li>
 <li><strong>PAC 学習との接続</strong>（Theorem 5.2）: Forb は有限仮説空間に限ることで Angluin の条件を自明に満たし、Gold の不可能性定理を回避する。</li>
 <li><strong>実証的な検証</strong>（§6）: 同じパイプラインが 1億2368万の有機化合物（化学、単一 r-vector）と 126K の CMUdict 語綴り（音韻論、音素 bigram）で同じように働き、どちらでも候補の制約を出す。未解読文字（Proto-Elamite のケーススタディ）にも適用した。タンパク質ドメイン構造は設計のみ（OP6 = Unimplemented）で、LLM 出力の指紋は提案のみ（OP8 = Open）。</li>
 <li><strong>LLM への応用</strong>（§6.5–6.6）: Forb 制約付き復号は固定したコーパス <span class="math-inline">C</span> 上の形式水準のハードマスク（Finding 9、DEFINITIONAL）で、<span class="math-inline">C</span> に現れないトークン対を除くだけ。安全・真実・モデル品質の保証は主張せず、RLHF との比較もしない。6月の復号実験は撤回（OP7 = Open）。指紋は実験なし（OP8 = Open）。</li>
@@ -818,7 +818,7 @@ Pfam + UniProt で実装し、生物物理的に不可能なドメイン対を�
 <li><strong>超越的不変量</strong>（§6.8）: CLOC の Cantor 次元 <span class="math-inline">log₂(17)/5 ≈ 0.8175</span> は 17 が2のべきでないので超越（Theorem 6.2）。これは <span class="math-inline">log₂ 17</span> の算術的な事実である。<span class="math-inline">𝔉</span> の許容集合は <span class="math-inline">Q₇</span> の支配集合で、そのサイクル階数は 252、<span class="math-inline">β₀ = 1</span>、<span class="math-inline">β₂ = 0</span>。</li>
 </ol>
 <p>
-貢献は<em>統一</em>である。構成要素 — 余代数（Sweedler 1969; Rutten 2000）、有向グラフ、形式概念分析（Ganter &amp; Wille 1999）、strictly local 言語（McNaughton &amp; Papert 1971）— は確立されたもの;（Dowker 複体は言及するが同値には入らない）。新規性は、領域に依存しない定式化の関手性、禁止 bigram 集合の水準での余代数と有向グラフの対応、および特徴水準の像の FCA 記述（Theorem 4.1）、二つの実証分析（BOC 化学、英語音素配列）と Proto-Elamite のケーススタディにある。
+貢献は<em>統一</em>である。構成要素 — 余代数（Sweedler 1969; Rutten 2000）、有向グラフ、形式概念分析（Ganter &amp; Wille 1999）、strictly local 言語（McNaughton &amp; Papert 1971）— は確立されたもの（Dowker 複体は言及するが同値には入らない）。新規性は、領域に依存しない定式化の関手性、禁止 bigram 集合の水準での余代数と有向グラフの対応、および特徴水準の禁止集合 𝔉₂ の FCA 記述（Theorem 4.1）、二つの実証分析（BOC 化学、英語音素配列）と Proto-Elamite のケーススタディにある。
 </p>
 
 <!-- ============================================================ -->
@@ -832,7 +832,7 @@ Pfam + UniProt で実装し、生物物理的に不可能なドメイン対を�
 <li><strong>文字・タンパク質の実装はない。</strong>化学と音韻論は作業リポジトリで実行した（解析コードはこのアーカイブに同梱していない）。Indus、Linear A、タンパク質は設計のみ（Proto-Elamite は §6.3 の分析がある）。</li>
 <li><strong>特徴設計は領域に依存する。</strong>関手は領域中立だが、特徴写像 <span class="math-inline">F: S → {0,1}ⁿ</span> はそうではない。</li>
 <li><strong>未発表の枠組みへの依存。</strong>BOC（Uota、未発表）の r-vector と EEE 生成子に乗っている。化学の主張は BOC の妥当性に条件づきである。</li>
-<li><strong>先行する数学の枠組みの統合は未完。</strong>Theorem 4.1 は二記述の対応と特徴水準の像を示すが全ての装置を統合しない（余代数の双模倣理論、Dowker 複体の持続ホモロジー、FCA の対話的な属性探索は未扱い）。</li>
+<li><strong>先行する数学の枠組みの統合は未完。</strong>Theorem 4.1 は二記述の対応と特徴水準の禁止集合 𝔉₂ の FCA 記述を示すが全ての装置を統合しない（余代数の双模倣理論、Dowker 複体の持続ホモロジー、FCA の対話的な属性探索は未扱い）。</li>
 <li><strong>コードとデータ。</strong>参照実装と CMUdict パイプラインはこのアーカイブに同梱していない（英語版 §9 参照）。正本は <code>data/CANONICAL_DATA.md</code>。BOC の化合物データ、CDLI の元データ、PA の列挙データは同梱しない。</li>
 <li><strong>形式水準のマスクは真実性や安全の保証ではない。</strong>Forb 制約付き復号は <span class="math-inline">C</span> の bigram に従う形を強いるだけで、事実の誤りは止めない。モデルの学習データについての主張も、<span class="math-inline">C</span> がそのデータでない限りしない。6月版の training-corpus や RLHF 比較の文言は撤回した。</li>
 <li><strong>LLM の指紋は提案のみ。</strong>§6.6 は設計で、実験はない（OP8 = Open）。</li>

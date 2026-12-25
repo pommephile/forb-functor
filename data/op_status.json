@@ -10,7 +10,7 @@
     "OP2": {
       "title": "Lower bound on feature dimension n",
       "status": "Conjectural",
-      "note": "Survey Theorem 4 is unproved; an injectivity argument gives only a sufficient condition (n >= ceil(log2|S|)). Status is CONJECTURAL; the title stays 'Feature dimension lower bound' (an earlier 'Injectivity suffices' title was not adopted)."
+      "note": "Survey Theorem 4 is unproved; an injectivity argument gives only a sufficient condition (n >= ceil(log2|S|)). Status is CONJECTURAL. Title: 'Lower bound on feature dimension n'. The Survey table uses the short name 'Feature dimension lower bound (injectivity suffices; ...)' for the same entry."
     },
     "OP3": {
       "title": "Betti numbers of the forbidden pattern complex",

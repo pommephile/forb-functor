@@ -1,9 +1,10 @@
 # Canonical data for the Forb series (2026-12-24)
 
 One value per fact. Every paper and News item quotes these values; numbers that
-are only auxiliary (rule exception counts, sign-inventory sizes) are listed in
-§5 so that nothing quoted in the papers is missing here. Provenance is fixed
-here so that a reader can reproduce each number.
+are only auxiliary (rule exception counts, sign-inventory sizes, entropy and
+dimension scores) are listed in §5 as well. Sections 1–3 fix the main values and
+§5 the auxiliary ones; provenance is fixed here so that a reader can reproduce
+each number.
 
 ## 1. BOC/CLOC chemistry
 
@@ -65,19 +66,24 @@ Single source of truth: `data/op_status.json`. `scripts/verify_op_consistency.py
 reads it and checks all 28 HTML files (7 papers + 7 News, English and `ja/`):
 - table status cells: exactly one status word (case-insensitive), no NOT, no
   retired word;
-- status-tag spans whose class names a status: text must match the class and,
-  when the span is in an OP heading, the canonical status;
+- status-tag spans (any attribute order): text must match the class and, when
+  the span is in an OP heading, the canonical status; a status word in a span
+  whose class is not a status class is an error;
 - bracket tags: one UPPERCASE canonical word, no NOT (unknown, retired,
-  mixed-case, full-width and non-ASCII tags are rejected);
+  mixed-case and non-ASCII tags are rejected; full-width ［］ and 【】 brackets
+  after OPn are always errors);
 - English prose, block by block: `OPn ... CONNECTOR STATUS` with CONNECTOR =
   is/are/was/were/has been/have been/remains/remained/considered/fully/marked/
-  listed as/becomes/became/→/=/—/, /: /( , optional "now"/"partially"
-  (partially → Partial), plus the "STATUS: OPn" form; retired words after a
-  connector are errors;
+  listed as/becomes/became/got/→/=/—/–/-/, /: /( , optional "now"/"partially"
+  (partially → Partial), negation ("is not Open" is an error) and curly quotes,
+  plus the "STATUS: OPn" form and "OP 12" written with a space; retired words
+  after a connector are errors;
 - Japanese prose: `OPn は/が/を/も/の状態：/：/＝/（ STATUS` with Japanese status
   words mapped (`解決`/`解決済み`→Resolved, `撤回`/`撤回済み`→Withdrawn, `予想`,
   `未実装`; `未解決`/`閉じた`/`保留`/`完了`/`決着` rejected), `部分的に解決`→Partial,
-  and English retired words after Japanese particles;
+  and English retired words after Japanese particles; 、 and で as connectors;
+  a history marker skips only its own clause (a status claimed after it is still
+  checked); an unrecognised hiragana predicate after は/が is an error;
 - OP12 numbering of the locality horizon.
 
 ## 5. Auxiliary numbers quoted in the papers
@@ -91,8 +97,9 @@ reads it and checks all 28 HTML files (7 papers + 7 News, English and `ja/`):
   ordered pairs; 9,791 observed; 217,156 − 9,791 = 207,365 unobserved, of which
   503 pass the expected-frequency ≥ 1 screen and 4 have expected frequency ≥ 5.
 - English bigrams: 1,521 possible, 1,271 observed, 250 forbidden, 18 self-bigrams
-  → 1,271 − 18 = 1,253 non-self ordered bigrams; 39·40/2 = 780 undirected pairs
-  (718 non-loop pairs + 18 loops).
+  → 1,271 − 18 = 1,253 non-self ordered bigrams; 780 = 39·40/2 possible
+  undirected pairs, of which 718 are observed (700 non-loop pairs + 18 loops;
+  equivalently |E| = 700 without the 18 self-bigrams).
 - de Bruijn sequence (cmudict, Table of Topology §3): k=2 |V|=39 |E|=1,271 β₀=1
   β₁=1,233 β₁/|V|=31.62; k=3 1,271 / 17,719 / 1 / 16,449 / 12.94; k=4 17,719 /
   77,824 / 260 / 60,365 / 3.41; k=5 77,824 / 126,557 / 5,358 / 54,091 / 0.70;
@@ -102,4 +109,10 @@ reads it and checks all 28 HTML files (7 papers + 7 News, English and `ja/`):
   Standard Model 0.836, nuclear 0.148 (those three carried over, unverified).
 - Script readiness table (main paper §6.3): Indus 417 signs, ~2,900
   inscriptions; Linear A ~100 syllabic + ideograms, ~1,427 items (GORILA).
-
+- D_C = log₂|𝔉|/k (main paper §6.8, Survey): BOC/CLOC log₂17/5 = 0.817493;
+  English log₂63/6 = 0.9962133; linear-chain (4 signs) log₂3/2 = 0.7924813;
+  identity 1.000000.
+- Smallest sub-cube free coordinates of the 17 BOC forbidden vectors:
+  {0,2,3,5,6}, k = 5, so |𝔉|/2ⁿ = 17/32 = 53.1%; frontier (BOC) 66 of 128 =
+  51.6%.
+- Decoding probability under the uniform limit (Survey): P(0 | λ = 1) = 0.37.

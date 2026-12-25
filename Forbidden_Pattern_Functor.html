@@ -169,7 +169,7 @@ the empirical analyses above.
   <li>4.1 <a href="#s4-1">Coalgebraic Formulation</a></li>
   <li>4.2 <a href="#s4-2">Directed Bigram Graph (and Dowker Complex)</a></li>
   <li>4.3 <a href="#s4-3">Formal Concept Analysis (FCA) Formulation</a></li>
-  <li>4.4 <a href="#s4-4">Equivalence of the Coalgebra, Graph and FCA Descriptions</a></li>
+  <li>4.4 <a href="#s4-4">Correspondence of the Three Descriptions</a></li>
   </ol>
 </li>
 <li><a href="#s5">Connection to PAC Learning</a>
@@ -180,7 +180,7 @@ the empirical analyses above.
 </li>
 <li><a href="#s6">Applications</a>
   <ol style="list-style-type:none;padding-left:18px;">
-    <li>6.1 <a href="#s6-1">Chemistry — BOC Axiom A at Scale</a></li>
+    <li>6.1 <a href="#s6-1">Chemistry — BOC Axiom A</a></li>
     <li>6.2 <a href="#s6-2">English Phonotactics — Empirical Verification</a></li>
     <li>6.3 <a href="#s6-3">Undeciphered Scripts — Indus, Linear A, Proto-Elamite</a></li>
     <li>6.4 <a href="#s6-4">Protein Domain Architectures</a></li>
@@ -951,15 +951,13 @@ further qualification.
 </div>
 
 <!-- ============================================================ -->
-<!-- SECTION 4: THREE EQUIVALENT FORMULATIONS -->
+<!-- SECTION 4: DESCRIPTIONS: COALGEBRA, GRAPH AND FCA -->
 <!-- ============================================================ -->
 
 <h2 id="s4">4. Descriptions: Coalgebra, Graph and FCA</h2>
 
 <p>
-The forbidden-pattern space admits three mathematical descriptions; two describe the same forbidden bigram set and the third describes its feature-level image. This section defines each
-formulation and proves they are equivalent — they encode the same information
-under different representational conventions.
+The forbidden-pattern space admits three mathematical descriptions; two describe the same forbidden bigram set and the third describes the feature-level forbidden set 𝔉₂ = X₂ ∖ U₂ directly from the observed feature pairs. This section defines each formulation and states how they correspond: the coalgebra and the graph are two descriptions of the forbidden bigram set, and the FCA description concerns 𝔉₂.
 </p>
 
 <h3 id="s4-1">4.1 Coalgebraic Formulation</h3>
@@ -1252,10 +1250,10 @@ counterexample is checked by direct enumeration
 </p>
 </div>
 
-<h3 id="s4-4">4.4 Commutativity — Equivalence of the Three Formulations</h3>
+<h3 id="s4-4">4.4 Commutativity — Correspondence of the Three Descriptions</h3>
 
 <div class="theorem">
-<div class="label">Theorem 4.1 — Equivalence of the Coalgebraic, Graph and FCA Descriptions <span class="status-tag status-DEDUCTIVE">DEDUCTIVE</span></div>
+<div class="label">Theorem 4.1 — Two Descriptions of the Forbidden Bigram Set and the FCA Description of 𝔉₂ <span class="status-tag status-DEDUCTIVE">DEDUCTIVE</span></div>
 <p>
 For a CSS <span class="math-inline">(S, F, C)</span>: (1) and (2) are two
 descriptions of the forbidden bigram set, and (3) is the corresponding
@@ -1293,8 +1291,7 @@ Counterexample: <span class="math-inline">S = {a,b}</span> with both signs
 having feature vector 0 and corpus <span class="math-inline">{aa}</span>: the
 forbidden sign pairs <span class="math-inline">ab, ba, bb</span> all project to
 <span class="math-inline">(0,0)</span>, while
-<span class="math-inline">𝔉₂ = {(0,1),(1,0),(1,1)}</span>. Equality holds when
-<span class="math-inline">F</span> is injective. (c) The Dowker complex
+<span class="math-inline">𝔉₂ = {(0,1),(1,0),(1,1)}</span>. When <span class="math-inline">F</span> is injective the projection image equals 𝔉₂ ∩ F(S)², and equality with 𝔉₂ holds only when F is a bijection onto {0,1}ⁿ (or S = {0,1}ⁿ). (c) The Dowker complex
 <span class="math-inline">K(R_C)</span> is a different object (Definition 4.3):
 its 1-simplices are pairs with a common successor, not observed bigrams, and
 no equivalence with the bigram set is asserted. (d) The diagram drawn in the
@@ -2024,7 +2021,7 @@ and formal language theory — is an open question (see OP9).
 <!-- SECTION 6.8: FRACTAL DIMENSION AND TRANSCENDENTAL INVARIANTS -->
 <!-- ============================================================ -->
 
-<h2 id="s6-8">6.8 Fractal Dimension and Transcendental Invariants of the Forbidden Set</h2>
+<h3 id="s6-8">6.8 Fractal Dimension and Transcendental Invariants of the Forbidden Set</h3>
 
 <p style="font-size:0.85em;color:#666;"><strong>Finding numbering:</strong> FINDING 1–9 and 11–12 are in §§1–6.7, FINDING 13 is in §6.7.3, and FINDINGS 14–16 are in this section; FINDING 10 was retired in the 2026-12-24 revision.</p>
 
@@ -2039,7 +2036,7 @@ algebraic inputs, a phenomenon structurally parallel to the emergence of <span c
 at the boundary of the Mandelbrot set.
 </p>
 
-<h3 id="s6-8-1">6.8.1 Cantor Dimension of the Forbidden Set</h3>
+<h4 id="s6-8-1">6.8.1 Cantor Dimension of the Forbidden Set</h4>
 
 <p>
 Let <span class="math-inline">𝔉 = 𝔉(S,F,C) ⊆ {0,1}ⁿ</span> be the set of
@@ -2081,7 +2078,7 @@ Cantor-like sparse structure with non-integer effective dimension.
 </p>
 </div>
 
-<h3 id="s6-8-2">6.8.2 The Transcendental Dimension Theorem</h3>
+<h4 id="s6-8-2">6.8.2 The Transcendental Dimension Theorem</h4>
 
 <p>
 The numerical value of <span class="math-inline">D_C(F)</span> is not merely
@@ -2164,7 +2161,7 @@ output carries a quantity that cannot be expressed as the root of any polynomial
 with integer coefficients.
 </p>
 
-<h3 id="s6-8-3">6.8.3 The Surface Theorem — Forbidden Patterns as a Dominating-Set Frontier</h3>
+<h4 id="s6-8-3">6.8.3 The Surface Theorem — Forbidden Patterns as a Dominating-Set Frontier</h4>
 
 <p>
 The embedding of the forbidden set <span class="math-inline">F</span> in the
@@ -2221,7 +2218,7 @@ number is withdrawn. Only the count 66 is kept (recounted).
 </p>
 </div>
 
-<h3 id="s6-8-4">6.8.4 Betti Numbers of the Allowed Region</h3>
+<h4 id="s6-8-4">6.8.4 Betti Numbers of the Allowed Region</h4>
 
 <p>
 The allowed subgraph of <span class="math-inline">Q₇</span> (vertices = allowed
@@ -2266,7 +2263,7 @@ Betti numbers may appear in the Vietoris–Rips complex at scale
 co-occurrences (OP3).
 </p>
 
-<h3 id="s6-8-5">6.8.5 Structural Parallel with the Mandelbrot Set</h3>
+<h4 id="s6-8-5">6.8.5 Structural Parallel with the Mandelbrot Set</h4>
 
 <p>
 The emergence of a transcendental invariant from an algebraic construction is
@@ -2308,7 +2305,7 @@ genericity statement.
 </p>
 </div>
 
-<h3 id="s6-8-6">6.8.6 Generality and Limits of the Transcendental Statement</h3>
+<h4 id="s6-8-6">6.8.6 Generality and Limits of the Transcendental Statement</h4>
 
 <p>
 The Transcendental Dimension Theorem (Theorem 6.2) applies not only to CLOC but
@@ -2593,7 +2590,7 @@ from a descriptive tool into an inferential one — the constraints
 extracted from a large finite corpus are guaranteed to approximate the
 true grammar of the underlying distribution.</li>
 
-<li><strong>Two descriptions of one object, one of its feature-level image</strong>
+<li><strong>Two descriptions of one object, plus a description of the feature-level forbidden set 𝔉₂</strong>
 (Theorem 4.1): the coalgebraic and directed-bigram-graph descriptions of the
 forbidden bigram set carry the same information, and the FCA description (maximal
 forbidden boxes of minimal consistent empty-extent sets) is the feature-level
@@ -2647,7 +2644,7 @@ formal concept analysis (Ganter &amp; Wille 1999), and strictly local
 languages (McNaughton &amp; Papert 1971); the Dowker complex (Dowker 1952) is
 mentioned but is not part of the equivalence — are well-established.
 The novel contribution is the functorial formulation that makes the
-domain-neutrality precise, the correspondence between the coalgebra and directed-graph descriptions of the forbidden bigram set and the FCA description of its feature-level image (Theorem 4.1; the Dowker complex is not part of it), and two empirical analyses (BOC chemistry,
+domain-neutrality precise, the correspondence between the coalgebra and directed-graph descriptions of the forbidden bigram set and the FCA description of the feature-level forbidden set 𝔉₂ = X₂ ∖ U₂ (Theorem 4.1; the Dowker complex is not part of it), and two empirical analyses (BOC chemistry,
 English phonotactics) plus one Proto-Elamite case study. Protein domains are
 designed only, not implemented (OP6 = Unimplemented).
 </p>
@@ -2719,9 +2716,7 @@ are conditional on the validity of BOC, which is an unpublished
 manuscript.</li>
 
 <li><strong>Incomplete integration of prior mathematical frameworks.</strong>
-The equivalence proof (Theorem 4.1) establishes that the coalgebra and the
-directed bigram graph describe the same forbidden bigram set and that FCA
-describes its feature-level image (maximal forbidden boxes), but it does not
+The correspondence proof (Theorem 4.1) establishes that the coalgebra and the directed bigram graph describe the same forbidden bigram set and that FCA describes the feature-level forbidden set 𝔉₂ = X₂ ∖ U₂ (maximal forbidden boxes), but it does not
 integrate their full theoretical apparatus; the Dowker complex is not part of
 that equivalence. Specifically: (a) the coalgebraic
 bisimulation theory (Rutten 2000) could provide a notion of

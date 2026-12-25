@@ -7,24 +7,28 @@ Checks (all must pass; exit 1 otherwise):
   2. every OP status table row agrees with the canonical status; its status
      cell must hold exactly one status word (case-insensitive), must not contain
      NOT, and must not contain a retired word;
-  3. status-tag spans whose class is status-RESOLVED/OPEN/... must have matching
-     text, and when the span sits in an OP heading (div.num / div.label starting
-     with "OPn") the status must match op_status.json;
+  3. status-tag spans (any attribute order): a span with class status-tag and a
+     status-* class must have matching text; when the span sits in an OP heading
+     (div.num/div.label starting with "OPn") the status must match op_status.json;
+     a status word in a span whose class is not a status class is an error;
   4. bracket tags "OPn ... [WORD ...]" must be a single UPPERCASE canonical word
-     without NOT; unknown, retired, mixed-case, negated, full-width-bracket or
-     non-ASCII tags are errors;
+     without NOT; unknown, retired, mixed-case, negated or non-ASCII tags are
+     errors, and full-width / 【】 brackets after OPn are always errors;
   5. prose is checked block by block (paragraph/li/td/h/div), for:
      - English: "OPn ... CONNECTOR STATUS", CONNECTOR = is/are/was/were/has been/
-       have been/remains/remained/considered/fully/marked/listed as/becomes/
-       became/→/=/—/, /: /( ; optional "now" and "partially" (→ Partial);
+       has now been/have been/remains/remained/considered/fully/marked/listed
+       as/becomes/became/got/→/=/—/–/-/, /: /( ; optional "now", "partially"
+       (→ Partial), a negation ("is not Open" is an error), and curly quotes;
        the form "STATUS: OPn" as well; retired words (unresolved, unsolved,
-       closed, solved, settled, done, fixed) after any connector are errors;
-     - Japanese: "OPn は/が/を/も/の状態：/：/＝/（ STATUS" with Japanese status
-       words mapped (解決/解決済み→Resolved, 撤回/撤回済み→Withdrawn, 予想,
-       未実装; 未解決/閉じた/保留/完了/決着 are rejected), "部分的に解決"→Partial;
-       Japanese particles followed by an English retired word are errors;
-       quotations ending in と印づけていた/と書いていた/と記していた etc. are
-       skipped as reported history;
+       closed, solved, settled, done, fixed, completed, finished) after any
+       connector are errors; "OP 12" with a space is normalised;
+     - Japanese: "OPn は/が/を/も/で/、/の状態：/：/＝/（ STATUS" with Japanese
+       status words mapped (解決/解決済み→Resolved, 撤回/撤回済み→Withdrawn, 予想,
+       未実装; 未解決/閉じた/保留/完了/決着 rejected), "部分的に解決"→Partial;
+       Japanese particles followed by an English retired word are errors; a
+       history marker (…と印づけていた etc.) skips its own clause but any status
+       claimed after it in the same sentence is still checked; an unrecognised
+       hiragana predicate after は/が is an error;
   6. the locality-horizon problem is numbered OP12 (not OP4);
   7. Survey and Survey News (English and ja/) each carry 12 OP rows.
 
@@ -53,7 +57,7 @@ STATUSES = ('Withdrawn', 'Conjectural', 'Partial', 'Unimplemented', 'Resolved', 
 UPPER_STATUS = {s.upper() for s in STATUSES}
 STATUS_RE = re.compile(r'\b(' + '|'.join(STATUSES) + r')\b')
 STATUS_RE_I = re.compile(r'\b(' + '|'.join(STATUSES) + r')\b', re.I)
-RETIRED_WORDS = ('UNRESOLVED', 'UNSOLVED', 'CLOSED', 'SOLVED', 'SETTLED', 'DONE', 'FIXED')
+RETIRED_WORDS = ('UNRESOLVED', 'UNSOLVED', 'CLOSED', 'SOLVED', 'SETTLED', 'DONE', 'FIXED', 'COMPLETED', 'FINISHED')
 RETIRED_TAGS = RETIRED_WORDS
 RETIRED_RE_I = re.compile(r'\b(' + '|'.join(RETIRED_WORDS) + r')\b', re.I)
 JA_STATUS = {'解決済み': 'Resolved', '解決': 'Resolved', '撤回済み': 'Withdrawn', '撤回': 'Withdrawn',
@@ -121,18 +125,31 @@ def main():
         if rel in SURVEYS and rows != 12:
             errors.append(f'{rel}: expected 12 OP table rows, found {rows}')
 
-        # (a2) status-tag spans: class suffix and text must agree, and agree with the nearby OP
-        for m in re.finditer(r'<span class="status-tag status-([A-Za-z]+)">([^<]*)</span>', t):
-            cls, txt = m.group(1), m.group(2).strip()
+        # (a2) status-tag spans (any attribute order): class suffix and text must agree,
+        # and when the span sits in an OP heading the status must match the canonical one
+        for m in re.finditer(r'<span([^>]*)>([^<]*)</span>', t):
+            cm = re.search(r'class="([^"]*)"', m.group(1))
+            if not cm or 'status-tag' not in cm.group(1).split():
+                continue
+            classes = cm.group(1).split()
+            sufs = [c[len('status-'):] for c in classes if c.startswith('status-') and c != 'status-tag']
+            txt = m.group(2).strip()
+            st_txt = classify_ci(txt)
+            if not sufs:
+                if st_txt is not None:
+                    errors.append(f'{rel}: status-tag span has no status-* class but text {txt!r}')
+                continue
+            cls = sufs[0]
             if cls.upper() not in UPPER_STATUS:
+                if st_txt is not None:
+                    errors.append(f'{rel}: status-tag span class status-{cls} is not a status but text is {txt!r}')
                 continue
             norm = cls.capitalize()
-            st_txt = classify_ci(txt)
             if st_txt != norm:
                 errors.append(f'{rel}: status-tag span says status-{cls} but text is {txt!r}')
                 continue
             head = t[max(0, m.start() - 400):m.start()]
-            cut = max(head.rfind('<div class="label">'), head.rfind('<div class="num"'))
+            cut = max(head.rfind('<div class="label"'), head.rfind('<div class="num"'))
             if cut >= 0:
                 head = head[cut:]
             mm = re.match(r'\s*OP(\d+)\b', strip_tags(head))
@@ -141,7 +158,7 @@ def main():
             if op and op in allowed and norm != allowed[op]:
                 errors.append(f'{rel}: status-tag span near {op} says {norm}, canonical = {allowed[op]}')
 
-        # (b) bracket tags: "OPn ... [WORD" — must be a canonical word in UPPERCASE, not negated
+        # (b) bracket tags: "OPn ... [WORD" — one canonical UPPERCASE word, no NOT, ASCII brackets only
         for m in re.finditer(r'(?<!PA-)OP(\d+)(?:(?!OP\d|</div)[^\[\]]){0,200}\[\s*([A-Za-z]{2,15})', t):
             op, word = 'OP' + m.group(1), m.group(2).strip()
             st = classify_ci(word)
@@ -154,49 +171,50 @@ def main():
             checked += 1
             if op in allowed and st != allowed[op]:
                 errors.append(f'{rel}: tag [{word}] says {op} = {st}, canonical = {allowed[op]}')
-        for m in re.finditer(r'(?<!PA-)OP(\d+)(?:(?!OP\d|</div)[^\[\]［］]){0,200}[\[［]\s*([^\]］]{1,12})', t):
-            w = m.group(2).strip()
-            if not re.match(r'^[\x00-\x7F]', w):
-                errors.append(f'{rel}: non-ASCII or malformed status tag [{w}] near OP{m.group(1)}')
+        for m in re.finditer(r'(?<!PA-)OP(\d+)(?:(?!OP\d|</div)[^\[\]［］【】]){0,200}[［【]\s*([^］】]{1,14})', t):
+            errors.append(f'{rel}: full-width / 【】 status tag [{m.group(2).strip()}] near OP{m.group(1)}')
 
-        # (c) prose, checked per block (paragraph / list item / cell)
+        # (c) prose, checked block by block (paragraph / list item / cell / heading)
         blocks = re.split(r'(?is)</(?:p|li|td|th|h\d|div|tr)>', t)
-        CONN = (r'(?:is|are|was|were|has been|have been|remains|remained|considered|fully|marked|listed as|'
-                r'becomes|became|→|=|—|,\s*|:\s*|\(\s*)')
+        CONN = (r'(?:is|are|was|were|has been|has now been|have been|remains|remained|considered|fully|marked|'
+                r'listed as|becomes|became|got|→|=|—|–|-|,\s*|:\s*|\(\s*)')
         st_alt = '|'.join(STATUSES)
         for blk in [b for b in blocks if '<tr' not in b]:
             plain_prose = re.sub(r'<[^>]+>', ' ', blk)
             if 'OP' not in plain_prose:
                 continue
+            plain_prose = re.sub(r'(?<!PA-)OP\s+(\d+)', r'OP\1', plain_prose)
+            raw_prose = plain_prose
+            plain_prose = re.sub(r'OP\d+[^。<]{0,40}(?:と印づけていた|と書いていた|と記していた|と主張していた|と扱っていた|とみなしていた)', ' ', plain_prose)
             # status written before the OP number ("Resolved: OP8")
             for m in re.finditer(r'(?<![A-Za-z])(' + st_alt + r')\s*:\s*(?<!PA-)OP(\d+)', plain_prose, flags=re.I):
                 op, st = 'OP' + m.group(2), m.group(1).capitalize()
                 checked += 1
                 if op in allowed and st != allowed[op]:
                     errors.append(f'{rel}: prose says {op} is {st}, canonical = {allowed[op]}')
-            W = r'(?:(?!OP\d|\.\s).){0,100}?'
+            W = r'(?:(?!OP\d|\.\s+(?=[A-Z])).){0,100}?'
             pat = (r'(?<!PA-)OP(\d+)' + W + r'(?<![A-Za-z])' + CONN +
-                   r'\s*(?:,\s*now\s+|now\s+)?((?:partially\s+)?(?:' + st_alt + r'))\b')
+                   r'\s*(?:,\s*now\s+|now\s+)?(not\s+)?[“"\'’‘]?((?:partially\s+)?(?:' + st_alt + r'))\b')
             for m in re.finditer(pat, plain_prose, flags=re.I):
                 op = 'OP' + m.group(1)
-                st = 'Partial' if m.group(2).lower().startswith('partially') else m.group(2).capitalize()
+                if m.group(2):
+                    errors.append(f'{rel}: negated status for {op}: {m.group(0)[-40:]!r}')
+                    continue
+                st = 'Partial' if m.group(3).lower().startswith('partially') else m.group(3).capitalize()
                 checked += 1
                 if op in allowed and st != allowed[op]:
                     errors.append(f'{rel}: prose says {op} is {st}, canonical = {allowed[op]}')
             ret = (r'(?<!PA-)OP(\d+)' + W + r'(?<![A-Za-z])' + CONN +
-                   r'\s*(?:now\s+)?(' + '|'.join(RETIRED_WORDS) + r')\b')
+                   r'\s*(?:now\s+)?(?:not\s+)?(' + '|'.join(RETIRED_WORDS) + r')\b')
             for m in re.finditer(ret, plain_prose, flags=re.I):
                 errors.append(f'{rel}: retired/unknown status word {m.group(2)!r} in prose for OP{m.group(1)}')
 
             # (c2) Japanese prose
             ja_alt = '|'.join(JA_STATUS)
-            jpat = (r'(?<!PA-)OP(\d+)(?:(?!OP\d)[^。<.\n]){0,40}?(?:は|が|を|も|の状態[:：]|：|＝|（)\s*[「『]?\s*'
+            jpat = (r'(?<!PA-)OP(\d+)(?:(?!OP\d)[^。<.\n]){0,40}?(?:は|が|を|も|で|の状態[:：]|：|＝|（|、)\s*[「『]?\s*'
                     r'(?:部分的に|既に|すでに|完全に)?\s*(?:(' + st_alt + r')\b|(' + '|'.join(RETIRED_WORDS) + r')\b|(' + ja_alt + r'))')
             for m in re.finditer(jpat, plain_prose, flags=re.I):
                 op = 'OP' + m.group(1)
-                tail = plain_prose[m.end():m.end() + 24]
-                if any(mk in tail for mk in ('と印づけていた', 'と書いていた', 'と記していた', 'と主張していた', 'と扱っていた', 'とみなしていた')):
-                    continue  # reported (past) claim quoted as history
                 word = m.group(2) or m.group(3) or m.group(4)
                 is_partial = '部分的に' in plain_prose[max(0, m.start()):m.end()]
                 if m.group(2):
@@ -212,6 +230,20 @@ def main():
                 checked += 1
                 if op in allowed and st != allowed[op]:
                     errors.append(f'{rel}: prose says {op} is {st} ({word}), canonical = {allowed[op]}')
+
+            # Japanese sentence with a history marker: check any status claimed after the marker
+            for m in re.finditer(r'OP(\d+)[^。]{0,60}?と(?:印づけていた|書いていた|記していた|主張していた|扱っていた|みなしていた)[^。]{0,15}?[がけけれど、][^。]{0,30}?((?:部分的に)?(?:' + '|'.join(JA_STATUS) + r'))', raw_prose):
+                op, word = 'OP' + m.group(1), m.group(2)
+                st = JA_STATUS[word]
+                checked += 1
+                if st is not None and op in allowed and st != allowed[op]:
+                    errors.append(f'{rel}: prose says {op} is {st} ({word}) after a historical note, canonical = {allowed[op]}')
+            # unknown Japanese status-like predicate after the topic particle (e.g. は解けた)
+            for m in re.finditer(r'OP(\d+)[^。]{0,20}?(?:は|が)[^。]{0,6}?([ぁ-ん]{1,4}[ただ])(?=[。、）])', plain_prose):
+                w = m.group(2)
+                if w in ('すべて', 'もとの', 'ためだ', 'ことだ'):
+                    continue
+                errors.append(f'{rel}: unrecognised Japanese status-like word {w!r} for OP{m.group(1)} (write the canonical status word)')
 
         # (d) locality still numbered OP4
         for row in re.findall(r'<tr[^>]*>.*?</tr>', t, flags=re.S):
